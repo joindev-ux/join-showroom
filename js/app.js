@@ -226,6 +226,7 @@ function toggleCmp(id) {
 const dlg = $('dlg');
 function simHTML(u) {
   const p = P.pagos; if (!p || !p.mostrar || !P.mostrarPrecios || off(u) || !u.precio) return '';
+  if (u.soloContado) return `<div class="sim" id="sim"><b>Forma de pago</b><p style="margin:8px 0 0">Esta unidad se vende solo al contado: <b>${money(u.precioContado || u.precio)}</b>${u.precioContado && p.descuentoContado ? ' (' + p.descuentoContado + '% off sobre lista)' : ''}.</p></div>`;
   const opts = [1, 6, 12, 18, 24, 36, 48, 60].filter(n => n <= p.cuotasMaximas);
   return `<div class="sim" id="sim"><b>Simulá tu plan de pago</b>
   <label for="sAnt">Anticipo: <span id="sAntV">${p.anticipoMinimo}%</span><input type="range" id="sAnt" min="${p.anticipoMinimo}" max="90" step="5" value="${p.anticipoMinimo}"></label>
@@ -235,7 +236,7 @@ function simHTML(u) {
   <p class="note" style="margin:0">${esc(p.nota)}</p></div>`;
 }
 function calcSim(u) {
-  if (!$('sim')) return;
+  if (!$('sAnt')) return;
   const a = +$('sAnt').value, n = +$('sCuo').value, ant = u.precio * a / 100, sal = u.precio - ant;
   $('sAntV').textContent = a + '%'; $('oAnt').textContent = money(ant); $('oSal').textContent = money(sal); $('oCuo').textContent = money(sal / n);
 }

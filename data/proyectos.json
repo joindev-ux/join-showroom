@@ -37,7 +37,7 @@
   "barrio": "Saavedra",
   "direccion": "Besares 3764",
   "entrega": "Entrega julio 2027",
-  "showroom": false,
+  "showroom": true,
   "estado": "En construcción",
   "unidades": 17,
   "niveles": 4,
