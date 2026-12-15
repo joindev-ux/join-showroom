@@ -16,7 +16,7 @@
  "imagenesConceptuales": false,
  "leyendaImagenes": "Imagen ilustrativa",
  "imagenManifiesto": "assets/img/alsina/pileta.jpg",
- "imagenPortada": "assets/img/alsina/fachada.jpg",
+ "imagenPortada": "assets/img/alsina/portada.jpg",
  "vistas": [
   {
    "id": "fachada",
