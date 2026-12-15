@@ -44,7 +44,7 @@ const PISOS = [...new Set(U.map(u => u.piso))].sort((a, b) => a - b);
 const waLink = txt => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`;
 
 // ---------- textos del proyecto ----------
-$('pMarca').textContent = P.marca; if (P.marca.length > 5) $('pMarca').style.fontSize = `clamp(48px, ${Math.round(46 / P.marca.length * 10) / 10}vw, 124px)`; $('pNom').textContent = (P.proyecto || '').toLocaleUpperCase('es'); $('pNom').hidden = !P.proyecto; $('pSub').textContent = P.submarca; $('pTit').textContent = P.titular;
+$('pMarca').textContent = P.marca; if (P.marca.length > 5) $('pMarca').style.fontSize = `clamp(48px, ${Math.round(46 / P.marca.length * 10) / 10}vw, 124px)`; $('pNom').innerHTML = P.proyecto ? '<span class="de">de</span> ' + esc(P.proyecto.toLocaleUpperCase('es')) : ''; $('pNom').hidden = !P.proyecto; $('pSub').textContent = P.submarca; $('pTit').textContent = P.titular;
 $('pDir').textContent = P.direccion; $('pBarrio').textContent = `${P.barrio}, ${P.ciudad}`; $('pEnt').textContent = P.entrega;
 const HAY = U.some(u => u.estado === 'disponible');
 document.title = 'JOIN | Showroom';
