@@ -35,6 +35,7 @@ const ST = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida
 const off = u => u.estado === 'vendida' || u.estado === 'no-disponible';
 const SC = { disponible: 'var(--ult)', reservada: 'var(--hor)', vendida: '#2c2c2a', 'no-disponible': '#2c2c2a' };
 const PC = { disponible: 'p-d', reservada: 'p-r', vendida: 'p-v', 'no-disponible': 'p-v' };
+const fmt = n => Number(n).toLocaleString('es-AR');
 const money = n => (D.moneda || 'USD') + ' ' + Math.round(n).toLocaleString('es-AR');
 const price = u => off(u) ? '–' : P.mostrarPrecios ? money(u.precio) : 'Consultar';
 const byId = id => U.find(u => u.id === id);
@@ -164,7 +165,7 @@ function drawFloor() {
   }
   $('plan').innerHTML = s;
   const pl = P.plantas?.[floor]; $('fPlano').hidden = !pl; $('fPlano').dataset.src = pl || '';
-  $('flist').innerHTML = fl.map(u => `<li data-id="${esc(u.id)}" tabindex="0"><b>${esc(u.id)}</b><span>${esc(u.t.nombre)} · ${u.tot} m² · ${esc(u.t.orientacion)}</span><span><i class="dot" style="background:${SC[u.estado]}"></i>${ST[u.estado]}</span></li>`).join('');
+  $('flist').innerHTML = fl.map(u => `<li data-id="${esc(u.id)}" tabindex="0"><b>${esc(u.id)}</b><span>${esc(u.t.nombre)} · ${fmt(u.tot)} m² · ${esc(u.t.orientacion)}</span><span><i class="dot" style="background:${SC[u.estado]}"></i>${ST[u.estado]}</span></li>`).join('');
 }
 function setFloor(f) { if (PISOS.includes(f)) { floor = f; drawBld(); drawFloor(); } }
 
@@ -176,7 +177,7 @@ function card(u) {
   const on = cmp.includes(u.id);
   return `<article class="card${off(u) ? ' sold' : ''}"><div class="top"><span class="id">${esc(u.id)}</span><span class="pill ${PC[u.estado]}">${ST[u.estado]}</span></div>${unitPlan(u.t, false)}
   <div><b>${esc(u.t.nombre)}</b><div class="mut" style="font-size:15px">Piso ${u.piso} · ${esc(u.t.orientacion)}</div></div>
-  <div class="row"><span>Superficie total</span><b>${u.tot} m²</b></div><div class="row"><span>Precio</span><span>${price(u)}</span></div>
+  <div class="row"><span>Superficie total</span><b>${fmt(u.tot)} m²</b></div><div class="row"><span>Precio</span><span>${price(u)}</span></div>
   <div class="acts"><button class="pri" data-open="${esc(u.id)}">Ver unidad</button><button class="${on ? 'on' : ''}" data-cmp="${esc(u.id)}" aria-pressed="${on}">${on ? 'Comparando' : 'Comparar'}</button></div></article>`;
 }
 function drawGrid() {
@@ -194,8 +195,8 @@ function drawCmp() {
   if (!L.length) { $('cmp').innerHTML = '<div class="empty">Todavía no elegiste unidades para comparar.</div>'; return; }
   const mx = k => Math.max(1, ...L.map(u => u[k] || 0));
   const bars = (t, k, f) => `<h3>${t}</h3>` + L.map(u => `<div class="bar"><b>${esc(u.id)}</b><div><i style="width:${(u[k] || 0) / mx(k) * 100}%"></i></div><span>${u[k] ? f(u) : '–'}</span></div>`).join('');
-  $('cmp').innerHTML = `<div class="cmp">${L.map(u => `<div class="card"><div class="top"><span class="id">${esc(u.id)}</span><button class="x" data-cmp="${esc(u.id)}" aria-label="Quitar ${esc(u.id)}">×</button></div>${unitPlan(u.t, false)}<b>${esc(u.t.nombre)}</b><div class="row"><span>Piso</span><b>${u.piso}</b></div><div class="row"><span>Orientación</span><b>${esc(u.t.orientacion)}</b></div><div class="row"><span>Cubierta</span><b>${u.cub != null ? u.cub + ' m²' : '–'}</b></div><div class="row"><span>${esc(u.t.exteriorTipo)}</span><b>${u.ext != null ? u.ext + ' m²' : '–'}</b></div><div class="row"><span>Estado</span><b>${ST[u.estado]}</b></div></div>`).join('')}</div>
-  <div class="bars">${bars('Superficie total', 'tot', u => u.tot + ' m²')}${P.mostrarPrecios ? bars('Precio', 'precio', u => money(u.precio)) + bars('Precio por m² total', 'ppm', u => money(u.ppm)) : ''}</div>`;
+  $('cmp').innerHTML = `<div class="cmp">${L.map(u => `<div class="card"><div class="top"><span class="id">${esc(u.id)}</span><button class="x" data-cmp="${esc(u.id)}" aria-label="Quitar ${esc(u.id)}">×</button></div>${unitPlan(u.t, false)}<b>${esc(u.t.nombre)}</b><div class="row"><span>Piso</span><b>${u.piso}</b></div><div class="row"><span>Orientación</span><b>${esc(u.t.orientacion)}</b></div><div class="row"><span>Cubierta</span><b>${u.cub != null ? fmt(u.cub) + ' m²' : '–'}</b></div><div class="row"><span>${esc(u.t.exteriorTipo)}</span><b>${u.ext != null ? fmt(u.ext) + ' m²' : '–'}</b></div><div class="row"><span>Estado</span><b>${ST[u.estado]}</b></div></div>`).join('')}</div>
+  <div class="bars">${bars('Superficie total', 'tot', u => fmt(u.tot) + ' m²')}${P.mostrarPrecios ? bars('Precio', 'precio', u => money(u.precio)) + bars('Precio por m² total', 'ppm', u => money(u.ppm)) : ''}</div>`;
 }
 function toggleCmp(id) {
   if (cmp.includes(id)) cmp = cmp.filter(x => x !== id); else { if (cmp.length >= 3) cmp.shift(); cmp.push(id); }
@@ -225,7 +226,7 @@ function openUnit(id) {
   dlg.innerHTML = `<div class="dl"><div class="pl">${unitPlan(u.t, true)}</div><div class="tx">
   <div class="hd"><div><span class="id" id="dId">${esc(u.id)}</span><div style="margin-top:8px"><span class="pill ${PC[u.estado]}">${ST[u.estado]}</span></div></div><button class="x" data-close aria-label="Cerrar">×</button></div>
   <h3>${esc(u.t.nombre)} · Piso ${u.piso}</h3>
-  <table class="spec"><tr><td>Orientación</td><td>${esc(u.t.orientacion)}</td></tr>${u.cub != null ? `<tr><td>Superficie cubierta</td><td>${u.cub} m²</td></tr><tr><td>${esc(u.t.exteriorTipo)}</td><td>${u.ext} m²</td></tr>` : ''}<tr><td>Superficie total</td><td>${u.tot} m²</td></tr><tr><td>Precio de lista</td><td>${off(u) ? 'No disponible' : price(u)}</td></tr>${!off(u) && u.precioContado && P.mostrarPrecios ? `<tr><td>Contado${P.pagos?.descuentoContado ? ' (' + P.pagos.descuentoContado + '% off)' : ''}</td><td>${money(u.precioContado)}</td></tr>` : ''}</table>
+  <table class="spec"><tr><td>Orientación</td><td>${esc(u.t.orientacion)}</td></tr>${u.cub != null && u.cub !== u.tot ? `<tr><td>Superficie cubierta</td><td>${fmt(u.cub)} m²</td></tr>` : ''}${u.ext != null ? `<tr><td>${esc(u.t.exteriorTipo)}</td><td>${fmt(u.ext)} m²</td></tr>` : ''}<tr><td>Superficie total</td><td>${fmt(u.tot)} m²</td></tr><tr><td>Precio de lista</td><td>${off(u) ? 'No disponible' : price(u)}</td></tr>${!off(u) && u.precioContado && P.mostrarPrecios ? `<tr><td>Contado${P.pagos?.descuentoContado ? ' (' + P.pagos.descuentoContado + '% off)' : ''}</td><td>${money(u.precioContado)}</td></tr>` : ''}</table>
   ${u.t.caracteristicas ? `<p style="margin:0">${u.t.caracteristicas.map(esc).join(' · ')}</p>` : ''}${u.t.nota ? `<p class="note" style="margin:0">${esc(u.t.nota)}</p>` : ''}
   ${simHTML(u)}
   <div class="btns"><a class="btn pri" id="dWa" target="_blank" rel="noopener" href="${waLink(`Hola, quiero consultar por la unidad ${u.id} de ${P.nombre}.`)}">Consultar por WhatsApp</a><button class="btn" data-cmp="${esc(u.id)}">${on ? 'Quitar de comparar' : 'Comparar'}</button>${u.ficha ? `<a class="btn" href="${esc(u.ficha)}" download="Gascon847-ficha-${esc(u.id)}.jpg">Descargar ficha</a>` : ''}${u.tour360 ? `<button class="btn" id="d360b">Recorrido 360°</button>` : ''}</div>
