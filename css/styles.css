@@ -33,7 +33,9 @@ nav a.cta{background:var(--ink);color:var(--bg);border-radius:999px;padding:10px
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
 .patio{font-size:clamp(64px,8.6vw,124px);font-weight:900;font-stretch:115%;letter-spacing:-.05em;line-height:.82;margin:0}
+.pnom{font-size:clamp(30px,3.6vw,52px);font-weight:500;letter-spacing:-.02em;line-height:1;margin:14px 0 0 2px}
 .by{font-weight:700;font-size:15px;margin:10px 0 28px 4px;word-spacing:.3em}
+.pm{display:block;font-size:11px;font-weight:800;letter-spacing:.12em}
 .hero h1{font-size:clamp(32px,4.2vw,52px);font-weight:700;font-stretch:100%;margin-bottom:22px}
 .facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 26px;padding:0;list-style:none}
 .facts b{display:block;font-size:22px;font-stretch:110%}

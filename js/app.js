@@ -44,7 +44,7 @@ const PISOS = [...new Set(U.map(u => u.piso))].sort((a, b) => a - b);
 const waLink = txt => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`;
 
 // ---------- textos del proyecto ----------
-$('pMarca').textContent = P.marca; if (P.marca.length > 5) $('pMarca').style.fontSize = `clamp(48px, ${Math.round(46 / P.marca.length * 10) / 10}vw, 124px)`; $('pSub').textContent = P.submarca; $('pTit').textContent = P.titular;
+$('pMarca').textContent = P.marca; if (P.marca.length > 5) $('pMarca').style.fontSize = `clamp(48px, ${Math.round(46 / P.marca.length * 10) / 10}vw, 124px)`; $('pNom').textContent = P.proyecto || ''; $('pNom').hidden = !P.proyecto; $('pSub').textContent = P.submarca; $('pTit').textContent = P.titular;
 $('pDir').textContent = P.direccion; $('pBarrio').textContent = `${P.barrio}, ${P.ciudad}`; $('pEnt').textContent = P.entrega;
 const HAY = U.some(u => u.estado === 'disponible');
 document.title = 'JOIN | Showroom';
@@ -65,12 +65,12 @@ $('cEm').textContent = C.email; $('cEm').href = 'mailto:' + C.email;
 $('cWa').addEventListener('click', () => track('contact', { canal: 'whatsapp' }));
 
 const fin = p => /finaliz|entregad/i.test(p.entrega);
-$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy">` : ''}<b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug ? 'Estás en este showroom' : p.showroom ? 'Ver showroom' : fin(p) ? 'Ver fotos y ubicación' : 'Ver proyecto · showroom próximamente'}<br>${esc(p.entrega)}</span></button>`).join('');
+$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy">` : ''}<small class="pm">PATIO</small><b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug ? 'Estás en este showroom' : p.showroom ? 'Ver showroom' : fin(p) ? 'Ver fotos y ubicación' : 'Ver proyecto · showroom próximamente'}<br>${esc(p.entrega)}</span></button>`).join('');
 const dP = $('dP');
 function openProj(p) {
   const addr = `${p.direccion}, ${p.cp ? p.cp + ' ' : ''}${p.barrio === 'CABA' ? 'Cdad. Autónoma de Buenos Aires' : p.barrio + ', Buenos Aires'}, Argentina`;
   const fotos = (p.fotos || []).map(f => `<figure class="ph"><img src="${esc(f)}" alt="${esc(p.nombre)}"><figcaption class="tag">${esc(p.tipoImagen === 'Foto' ? 'Foto' : 'Imagen ilustrativa')}</figcaption></figure>`).join('');
-  dP.innerHTML = `<div class="dpw"><div class="hd"><div><h2>${esc(p.nombre)}</h2><p class="mut" style="margin:6px 0 0">${esc(p.direccion)} · ${esc(p.barrio)}</p></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+  dP.innerHTML = `<div class="dpw"><div class="hd"><div><p class="pm" style="margin:0 0 4px">PATIO · BY JOIN</p><h2>${esc(p.nombre)}</h2><p class="mut" style="margin:6px 0 0">${esc(p.direccion)} · ${esc(p.barrio)}</p></div><button class="x" data-close aria-label="Cerrar">×</button></div>
   <ul class="facts"><li><b>${esc(p.entrega)}</b><span>${fin(p) ? 'Obra terminada' : 'Entrega estimada'}</span></li>${p.unidades ? `<li><b>${p.unidades}</b><span>Unidades</span></li>` : ''}${p.niveles ? `<li><b>${p.niveles}</b><span>Niveles</span></li>` : ''}</ul>
   <div class="gal" tabindex="0" aria-label="Fotos">${fotos}${(p.fotos || []).length < 2 ? `<div class="ph more">Más fotos próximamente</div>` : ''}</div>
   <div class="dmap"><iframe title="Mapa de ${esc(addr)}" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(addr)}&z=16&output=embed"></iframe></div>

@@ -1,9 +1,9 @@
 {
  "_nota": "Datos del brochure de Crámer (dic 2026). Dirección Crámer 3691 y estado de obra según el usuario. Coordenadas pendientes.",
  "slug": "cramer",
- "marca": "CRÁMER",
- "submarca": "3691 · BY JOIN",
- "nombre": "Crámer 3691",
+ "marca": "PATIO",
+ "submarca": "BY JOIN",
+ "nombre": "PATIO Crámer",
  "titular": "Saavedra, a pasos de Cabildo.",
  "subtitulo": "El proyecto.",
  "direccion": "Av. Crámer 3691",
@@ -201,5 +201,6 @@
    }
   }
  },
- "imagenPortada": "assets/img/cramer/fachada.jpg"
+ "imagenPortada": "assets/img/cramer/fachada.jpg",
+ "proyecto": "Crámer"
 }
