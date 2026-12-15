@@ -76,6 +76,14 @@ svg text{font-family:Archivo,Arial,sans-serif}
 .floors button.on{background:var(--cru);color:var(--car);border-color:var(--cru)}
 #plan{width:100%;height:auto;display:block}
 #plan .u{cursor:pointer}
+#plan.key{border-radius:4px;overflow:hidden}
+#plan.key .u path{opacity:.22;transition:opacity .15s}
+#plan.key .u text{fill:#151515;opacity:.75;pointer-events:none}
+#plan.key .u.off path{opacity:.12}
+#plan.key .u:hover path,#plan.key .u:focus path{opacity:.45;outline:none}
+#plan.key .u.sel path{opacity:.6}
+#plan.key .u.sel text{fill:#fff;opacity:1}
+#plan.key .u:focus{outline:none}
 .ulist{list-style:none;padding:0;margin:14px 0 0}
 .ulist li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
 .ulist li:hover{color:#fff}

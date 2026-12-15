@@ -77,7 +77,8 @@
   "fotos": [
    "assets/img/proyectos/paroissien.jpg"
   ],
-  "tipoImagen": "Foto"
+  "tipoImagen": "Foto",
+  "cp": "C1430CCE"
  },
  {
   "slug": "correa",
@@ -93,6 +94,7 @@
   "fotos": [
    "assets/img/proyectos/correa.jpg"
   ],
-  "tipoImagen": "Foto"
+  "tipoImagen": "Foto",
+  "cp": "C1429DSB"
  }
 ]

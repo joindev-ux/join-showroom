@@ -68,7 +68,7 @@ const fin = p => /finaliz|entregad/i.test(p.entrega);
 $('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy">` : ''}<b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug ? 'Estás en este showroom' : p.showroom ? 'Ver showroom' : fin(p) ? 'Ver fotos y ubicación' : 'Ver proyecto · showroom próximamente'}<br>${esc(p.entrega)}</span></button>`).join('');
 const dP = $('dP');
 function openProj(p) {
-  const addr = `${p.direccion}, ${p.barrio === 'CABA' ? '' : p.barrio + ', '}Buenos Aires, Argentina`;
+  const addr = `${p.direccion}, ${p.cp ? p.cp + ' ' : ''}${p.barrio === 'CABA' ? 'Cdad. Autónoma de Buenos Aires' : p.barrio + ', Buenos Aires'}, Argentina`;
   const fotos = (p.fotos || []).map(f => `<figure class="ph"><img src="${esc(f)}" alt="${esc(p.nombre)}"><figcaption class="tag">${esc(p.tipoImagen === 'Foto' ? 'Foto' : 'Imagen ilustrativa')}</figcaption></figure>`).join('');
   dP.innerHTML = `<div class="dpw"><div class="hd"><div><h2>${esc(p.nombre)}</h2><p class="mut" style="margin:6px 0 0">${esc(p.direccion)} · ${esc(p.barrio)}</p></div><button class="x" data-close aria-label="Cerrar">×</button></div>
   <ul class="facts"><li><b>${esc(p.entrega)}</b><span>${fin(p) ? 'Obra terminada' : 'Entrega estimada'}</span></li>${p.unidades ? `<li><b>${p.unidades}</b><span>Unidades</span></li>` : ''}${p.niveles ? `<li><b>${p.niveles}</b><span>Niveles</span></li>` : ''}</ul>
@@ -142,7 +142,7 @@ function unitPlan(t, big) {
 // ---------- corte del edificio ----------
 const K = P.corte, FH = Math.min(64, 520 / (K.pisos + 1)), G = 590;
 const side = u => u.lado ? (u.lado === 'frente' ? 'f' : 'c') : K.frente.includes(u.letra) ? 'f' : 'c';
-let floor = PISOS[Math.min(2, PISOS.length - 1)];
+let floor = PISOS[Math.min(2, PISOS.length - 1)], selU = null;
 // Corte esquemático: bloque de departamentos al frente (frente + contrafrente)
 // y jardín con piscina y quincho al fondo del lote.
 const BX0 = 60, BX1 = K.jardin ? 540 : 940, BMID = K.jardin ? 300 : 560, TOP = Math.max(...PISOS);
@@ -178,6 +178,15 @@ function drawFloor() {
   $('floors').innerHTML = PISOS.map(f => `<button data-f="${f}" class="${f === floor ? 'on' : ''}" aria-pressed="${f === floor}">${f === 0 ? 'PB' : f}</button>`).join('');
   $('ftitle').textContent = floor === 0 ? 'Planta baja' : 'Piso ' + floor;
   const fl = U.filter(u => u.piso === floor);
+  const KP = P.plantaClave, kg = KP && KP.grupos[KP.pisos[floor]];
+  if (kg) {
+    const fs = Math.round(kg.w / 34);
+    let s = `<rect width="${kg.w}" height="${kg.h}" fill="#fff"/><image href="${esc(kg.img)}" width="${kg.w}" height="${kg.h}"/>`;
+    fl.forEach(u => { const a = kg.u[u.letra]; if (!a) return; const on = u.id === selU, sold = off(u);
+      s += `<g class="u k${on ? ' sel' : ''}${sold ? ' off' : ''}" tabindex="0" role="button" data-id="${esc(u.id)}" aria-label="Unidad ${esc(u.id)}${on ? ' (elegida)' : ''}"><path d="${a.d}" fill="${sold ? '#6e6e6b' : SC[u.estado]}"/><text x="${a.cx}" y="${a.cy + fs / 3}" text-anchor="middle" font-size="${fs}" font-weight="800">${esc(u.id)}</text></g>`; });
+    const pl = $('plan'); pl.setAttribute('viewBox', `0 0 ${kg.w} ${kg.h}`); pl.innerHTML = s; pl.classList.add('key');
+  } else {
+  $('plan').setAttribute('viewBox', '0 0 680 220'); $('plan').classList.remove('key');
   let s = `<text x="10" y="214" fill="var(--hor)" font-size="13">← Calle</text><rect x="200" y="20" width="44" height="180" fill="#2a2a28"/><text x="222" y="114" fill="var(--hor)" font-size="12" text-anchor="middle" transform="rotate(-90 222 110)">Escalera · ascensor</text>`;
   s += `${K.jardin ? '<rect x="440" y="20" width="230" height="180" fill="#1d2a1b"/><rect x="470" y="70" width="140" height="56" fill="#2f6fa8"/><rect x="620" y="40" width="44" height="140" fill="#2a2a28"/>' : '<rect x="440" y="20" width="230" height="180" fill="#222220"/>'}<text x="540" y="160" text-anchor="middle" fill="var(--hor)" font-size="13">${esc(K.fondoPlanta || '')}</text>`;
   for (const sd of ['f', 'c']) {
@@ -186,6 +195,7 @@ function drawFloor() {
     g.forEach(u => { const h = 180 * u.tot / tot; s += `<g class="u" tabindex="0" role="button" data-id="${esc(u.id)}" aria-label="Unidad ${esc(u.id)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${SC[u.estado]}" stroke="#151515" stroke-width="2"/><text x="${x + 12}" y="${y + 28}" font-size="22" font-weight="800" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}">${esc(u.id)}</text><text x="${x + 12}" y="${y + 48}" font-size="13" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}">${esc(u.t.nombre)}</text></g>`; y += h; });
   }
   $('plan').innerHTML = s;
+  }
   const pl = P.plantas?.[floor]; $('fPlano').hidden = !pl; $('fPlano').dataset.src = pl || '';
   $('flist').innerHTML = fl.map(u => `<li data-id="${esc(u.id)}" tabindex="0"><b>${esc(u.id)}</b><span>${esc(u.t.nombre)} · ${fmt(u.tot)} m² · ${esc(u.t.orientacion)}</span><span><i class="dot" style="background:${SC[u.estado]}"></i>${ST[u.estado]}</span></li>`).join('');
 }
@@ -244,6 +254,7 @@ function calcSim(u) {
 }
 function openUnit(id) {
   const u = byId(id); if (!u) return;
+  selU = u.id; if (u.piso !== floor && PISOS.includes(u.piso)) setFloor(u.piso); else drawFloor();
   const i = U.indexOf(u), on = cmp.includes(id), prev = U[(i - 1 + U.length) % U.length], next = U[(i + 1) % U.length];
   dlg.innerHTML = `<div class="dl"><div class="pl">${unitPlan(u.t, true)}</div><div class="tx">
   <div class="hd"><div><span class="id" id="dId">${esc(u.id)}</span><div style="margin-top:8px"><span class="pill ${PC[u.estado]}">${ST[u.estado]}</span></div></div><button class="x" data-close aria-label="Cerrar">×</button></div>
