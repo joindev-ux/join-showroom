@@ -1,5 +1,5 @@
 {
- "_nota": "Superficies según fichas. Precios en USD según lista vigente; sujetos a cambios sin previo aviso. Algunas unidades se venden solo al contado.",
+ "_nota": "Superficies según fichas. Precios en USD según lista vigente; sujetos a cambios sin previo aviso.",
  "moneda": "USD",
  "tipologias": {
   "M": {
@@ -346,13 +346,12 @@
    "total": 47.1,
    "cubierta": 40.4,
    "exterior": 6.7,
-   "estado": "disponible",
-   "precio": 120065,
-   "precioContado": 96052,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-3A.jpg",
-   "ficha": "assets/planos/alsina/ficha-3A.jpg",
-   "soloContado": true
+   "ficha": "assets/planos/alsina/ficha-3A.jpg"
   },
   {
    "id": "3B",
@@ -638,13 +637,12 @@
    "total": 29.5,
    "cubierta": 27.1,
    "exterior": 2.4,
-   "estado": "disponible",
-   "precio": 86288,
-   "precioContado": 69030,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-6C.jpg",
-   "ficha": "assets/planos/alsina/ficha-6C.jpg",
-   "soloContado": true
+   "ficha": "assets/planos/alsina/ficha-6C.jpg"
   },
   {
    "id": "6D",
@@ -684,13 +682,12 @@
    "total": 46.4,
    "cubierta": 40.4,
    "exterior": 6.0,
-   "estado": "disponible",
-   "precio": 129000,
-   "precioContado": 103200,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-7A.jpg",
-   "ficha": "assets/planos/alsina/ficha-7A.jpg",
-   "soloContado": true
+   "ficha": "assets/planos/alsina/ficha-7A.jpg"
   },
   {
    "id": "7B",
@@ -700,13 +697,12 @@
    "total": 46.3,
    "cubierta": 45.0,
    "exterior": 1.3,
-   "estado": "disponible",
-   "precio": 129000,
-   "precioContado": 103200,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-7B.jpg",
-   "ficha": "assets/planos/alsina/ficha-7B.jpg",
-   "soloContado": true
+   "ficha": "assets/planos/alsina/ficha-7B.jpg"
   },
   {
    "id": "7C",
@@ -1121,24 +1117,12 @@
    "total": 56.4,
    "cubierta": 43.7,
    "exterior": 12.7,
-   "estado": "disponible",
-   "precio": 156250,
-   "precioContado": 125000,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-11B.jpg",
-   "ficha": "assets/planos/alsina/ficha-11B.jpg",
-   "financiacion": [
-    {
-     "anticipo": 62500,
-     "cuotas": 24,
-     "cuota": 3906
-    },
-    {
-     "anticipo": 62500,
-     "cuotas": 36,
-     "cuota": 2813
-    }
-   ]
+   "ficha": "assets/planos/alsina/ficha-11B.jpg"
   },
   {
    "id": "11C",
