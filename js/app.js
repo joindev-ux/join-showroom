@@ -86,7 +86,7 @@ $('projs').addEventListener('click', e => { const b = e.target.closest('.proj');
 const V = P.vistas, img = $('vImg');
 $('vTag').hidden = true;
 const fach = V.find(v => /fachada/i.test(v.id + ' ' + v.titulo)) || V[0];
-img.src = P.imagenPortada || fach.imagen; img.alt = P.nombre + ' · ' + fach.titulo;
+img.src = P.imagenPortada || fach.imagen; img.style.objectPosition = P.portadaFoco || ''; img.alt = P.nombre + ' · ' + fach.titulo;
 if (HOME) {
   // Pantalla de inicio: sin proyecto elegido.
   const H = C.inicio || {};

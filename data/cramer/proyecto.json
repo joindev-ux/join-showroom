@@ -201,6 +201,7 @@
    }
   }
  },
- "imagenPortada": "assets/img/cramer/fachada.jpg",
+ "imagenPortada": "assets/img/cramer/portada.jpg",
+ "portadaFoco": "22% 50%",
  "proyecto": "Crámer"
 }
