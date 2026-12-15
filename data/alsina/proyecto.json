@@ -1,0 +1,118 @@
+{
+ "_nota": "Fichas de Alsina 1888 (pisos 1 a 11) y brochure NEBIA. Faltan orientación, precios y coordenadas; la numeración de pisos del brochure (hasta 12°) no coincide con las fichas (hasta 11°).",
+ "slug": "alsina",
+ "marca": "PATIO",
+ "proyecto": "Alsina",
+ "submarca": "BY JOIN",
+ "nombre": "PATIO Alsina",
+ "titular": "Congreso, en el centro de todo.",
+ "subtitulo": "El proyecto.",
+ "direccion": "Alsina 1888",
+ "barrio": "Congreso",
+ "ciudad": "Buenos Aires",
+ "entrega": "Marzo 2027",
+ "ubicacion": null,
+ "descripcion": "Monoambientes y 2 ambientes con balcón en Alsina 1888, Congreso, a pasos del Congreso de la Nación. En planta baja, 2 locales comerciales; en la terraza, pileta con solárium y SUM con parrilla. En el último piso, unidades con terraza propia.",
+ "imagenesConceptuales": false,
+ "leyendaImagenes": "Imagen ilustrativa",
+ "imagenManifiesto": "assets/img/alsina/pileta.jpg",
+ "imagenPortada": "assets/img/alsina/fachada.jpg",
+ "vistas": [
+  {
+   "id": "fachada",
+   "titulo": "Fachada",
+   "imagen": "assets/img/alsina/fachada.jpg"
+  },
+  {
+   "id": "esquina",
+   "titulo": "Esquina",
+   "imagen": "assets/img/alsina/fachada-esquina.jpg"
+  },
+  {
+   "id": "locales",
+   "titulo": "Locales comerciales",
+   "imagen": "assets/img/alsina/locales.jpg"
+  },
+  {
+   "id": "hall",
+   "titulo": "Hall de acceso",
+   "imagen": "assets/img/alsina/hall.jpg"
+  },
+  {
+   "id": "living",
+   "titulo": "Living",
+   "imagen": "assets/img/alsina/living.jpg"
+  },
+  {
+   "id": "pileta",
+   "titulo": "Pileta en terraza",
+   "imagen": "assets/img/alsina/pileta.jpg"
+  }
+ ],
+ "transiciones": {},
+ "tour360": "",
+ "brochure": "assets/docs/alsina-1888-brochure.pdf",
+ "amenities": [
+  "Pileta de natación en terraza con solárium",
+  "SUM con parrilla",
+  "Laundry",
+  "Hall de acceso",
+  "2 locales comerciales en planta baja"
+ ],
+ "terminaciones": [
+  "Porcelanatos Ilva 60×60",
+  "Carpinterías de aluminio A30 con vidrio laminado",
+  "Mesadas de granito",
+  "Cielorrasos de hormigón visto",
+  "Puertas de madera",
+  "Artefactos Ferrum y griferías FV",
+  "Conexión para aire acondicionado",
+  "Puerta principal de chapa"
+ ],
+ "opcionales": [
+  "Carpinterías de doble vidrio",
+  "Losa radiante eléctrica",
+  "Piso flotante de madera",
+  "Hidromasaje"
+ ],
+ "avance": [
+  {
+   "etapa": "Proyecto",
+   "fecha": "",
+   "estado": "hecho"
+  },
+  {
+   "etapa": "Obra",
+   "fecha": "En construcción",
+   "estado": "actual"
+  },
+  {
+   "etapa": "Entrega",
+   "fecha": "Mar 2027",
+   "estado": ""
+  }
+ ],
+ "plantas": {},
+ "corte": {
+  "pisos": 11,
+  "frente": [
+   "A",
+   "B"
+  ],
+  "contrafrente": [
+   "C",
+   "D",
+   "E"
+  ],
+  "plantaBaja": [
+   "Locales comerciales · acceso"
+  ],
+  "jardin": false,
+  "fondoPlanta": "Pulmón de manzana",
+  "azotea": "Pileta · solárium · SUM"
+ },
+ "pagos": {
+  "mostrar": false
+ },
+ "mostrarPrecios": false
+}

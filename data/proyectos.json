@@ -48,12 +48,12 @@
   "tipoImagen": "Render"
  },
  {
-  "slug": "nebia",
+  "slug": "alsina",
   "nombre": "Alsina",
   "barrio": "Congreso",
   "direccion": "Alsina 1888",
   "entrega": "Entrega marzo 2027",
-  "showroom": false,
+  "showroom": true,
   "estado": "En construcción",
   "unidades": 50,
   "niveles": 11,
