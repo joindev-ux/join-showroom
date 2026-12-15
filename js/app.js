@@ -47,7 +47,7 @@ const waLink = txt => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt
 $('pMarca').textContent = P.marca; if (P.marca.length > 5) $('pMarca').style.fontSize = `clamp(48px, ${Math.round(46 / P.marca.length * 10) / 10}vw, 124px)`; $('pSub').textContent = P.submarca; $('pTit').textContent = P.titular;
 $('pDir').textContent = P.direccion; $('pBarrio').textContent = `${P.barrio}, ${P.ciudad}`; $('pEnt').textContent = P.entrega;
 const HAY = U.some(u => u.estado === 'disponible');
-document.title = P.nombre + ' · Showroom JOIN';
+document.title = 'JOIN | Showroom';
 $('nDisp').textContent = HAY ? U.filter(u => u.estado === 'disponible').length + ' de ' + U.length : U.length; $('nDispL').textContent = HAY ? 'Unidades disponibles' : 'Unidades';
 $('legend').innerHTML = [...new Set(U.map(u => u.estado))].map(e => `<span><i style="background:${SC[e]}${e !== 'disponible' ? ';border:1px solid #555' : ''}"></i>${ST[e]}</span>`).join('') + '<span class="mut">Esquema, no a escala.</span>';
 if (!HAY) { $('fDisp').checked = false; $('fDisp').closest('label').hidden = true; }
