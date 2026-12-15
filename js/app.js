@@ -57,8 +57,21 @@ $('cWa').textContent = '+' + C.whatsapp.replace(/^54(9)(11)(\d{4})(\d{4})$/, '54
 $('cEm').textContent = C.email; $('cEm').href = 'mailto:' + C.email;
 $('cWa').addEventListener('click', () => track('contact', { canal: 'whatsapp' }));
 
-$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}"><b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug ? 'En este showroom' : p.showroom ? 'Ver showroom' : 'Showroom próximamente'} · ${esc(p.entrega)}</span></button>`).join('');
-$('projs').addEventListener('click', e => { const b = e.target.closest('.proj'); if (b && b.dataset.slug === P.slug) location.hash = 'elegir'; });
+const fin = p => /finaliz|entregad/i.test(p.entrega);
+$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy">` : ''}<b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug ? 'Estás en este showroom' : fin(p) ? 'Ver fotos y ubicación' : 'Ver proyecto · showroom próximamente'}<br>${esc(p.entrega)}</span></button>`).join('');
+const dP = $('dP');
+function openProj(p) {
+  const addr = `${p.direccion}, ${p.barrio === 'CABA' ? '' : p.barrio + ', '}Buenos Aires, Argentina`;
+  const fotos = (p.fotos || []).map(f => `<figure class="ph"><img src="${esc(f)}" alt="${esc(p.nombre)}"><figcaption class="tag">${esc(p.tipoImagen === 'Foto' ? 'Foto' : 'Imagen ilustrativa')}</figcaption></figure>`).join('');
+  dP.innerHTML = `<div class="dpw"><div class="hd"><div><h2>${esc(p.nombre)}</h2><p class="mut" style="margin:6px 0 0">${esc(p.direccion)} · ${esc(p.barrio)}</p></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+  <ul class="facts"><li><b>${esc(p.entrega)}</b><span>${fin(p) ? 'Obra terminada' : 'Entrega estimada'}</span></li>${p.unidades ? `<li><b>${p.unidades}</b><span>Unidades</span></li>` : ''}${p.niveles ? `<li><b>${p.niveles}</b><span>Niveles</span></li>` : ''}</ul>
+  <div class="gal" tabindex="0" aria-label="Fotos">${fotos}${(p.fotos || []).length < 2 ? `<div class="ph more">Más fotos próximamente</div>` : ''}</div>
+  <div class="dmap"><iframe title="Mapa de ${esc(addr)}" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(addr)}&z=16&output=embed"></iframe></div>
+  <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}">Abrir en Google Maps</a><a class="btn pri" target="_blank" rel="noopener" href="${waLink('Hola, quiero información sobre ' + p.nombre + ' (' + p.direccion + ').')}">Consultar por WhatsApp</a></div></div>`;
+  dP.showModal(); track('view_project', { proyecto: p.slug });
+}
+dP.addEventListener('click', e => { if (e.target === dP || e.target.closest('[data-close]')) dP.close(); });
+$('projs').addEventListener('click', e => { const b = e.target.closest('.proj'); if (!b) return; if (b.dataset.slug === P.slug) location.hash = 'elegir'; else openProj(PROJ.find(p => p.slug === b.dataset.slug)); });
 
 // ---------- visor con transiciones en video ----------
 // Cada vista es un render fijo. Si existe un video "a>b" se reproduce al pasar de a a b
@@ -299,6 +312,6 @@ $('form').addEventListener('submit', async e => {
 
 // ---------- arranque ----------
 drawBld(); drawFloor(); drawGrid(); drawCmp();
-const fromHash = () => { const m = location.hash.match(/^#u-(.+)$/); if (m && byId(decodeURIComponent(m[1]))) { const u = byId(decodeURIComponent(m[1])); setFloor(u.piso); openUnit(u.id); } };
+const fromHash = () => { const pm = location.hash.match(/^#proyecto-(.+)$/); if (pm) { const pr = PROJ.find(p => p.slug === pm[1] && p.slug !== P.slug); if (pr) openProj(pr); return; } const m = location.hash.match(/^#u-(.+)$/); if (m && byId(decodeURIComponent(m[1]))) { const u = byId(decodeURIComponent(m[1])); setFloor(u.piso); openUnit(u.id); } };
 addEventListener('hashchange', fromHash); fromHash();
 })();

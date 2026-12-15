@@ -8,7 +8,12 @@
   "showroom": true,
   "estado": "",
   "unidades": 26,
-  "niveles": null
+  "niveles": null,
+  "imagen": "assets/img/proyectos/gascon.jpg",
+  "fotos": [
+   "assets/img/proyectos/gascon.jpg"
+  ],
+  "tipoImagen": "Render"
  },
  {
   "slug": "cramer",
@@ -19,7 +24,12 @@
   "showroom": false,
   "estado": "En construcción",
   "unidades": 14,
-  "niveles": 4
+  "niveles": 4,
+  "imagen": "assets/img/proyectos/cramer.jpg",
+  "fotos": [
+   "assets/img/proyectos/cramer.jpg"
+  ],
+  "tipoImagen": "Render"
  },
  {
   "slug": "besares",
@@ -30,7 +40,12 @@
   "showroom": false,
   "estado": "En construcción",
   "unidades": 17,
-  "niveles": 4
+  "niveles": 4,
+  "imagen": "assets/img/proyectos/besares.jpg",
+  "fotos": [
+   "assets/img/proyectos/besares.jpg"
+  ],
+  "tipoImagen": "Render"
  },
  {
   "slug": "nebia",
@@ -41,7 +56,12 @@
   "showroom": false,
   "estado": "En construcción",
   "unidades": 50,
-  "niveles": 11
+  "niveles": 11,
+  "imagen": "assets/img/proyectos/nebia.jpg",
+  "fotos": [
+   "assets/img/proyectos/nebia.jpg"
+  ],
+  "tipoImagen": "Render"
  },
  {
   "slug": "paroissien",
@@ -52,7 +72,12 @@
   "showroom": false,
   "estado": "Construido",
   "unidades": 19,
-  "niveles": 6
+  "niveles": 6,
+  "imagen": "assets/img/proyectos/paroissien.jpg",
+  "fotos": [
+   "assets/img/proyectos/paroissien.jpg"
+  ],
+  "tipoImagen": "Foto"
  },
  {
   "slug": "correa",
@@ -63,6 +88,11 @@
   "showroom": false,
   "estado": "Construido",
   "unidades": 8,
-  "niveles": 6
+  "niveles": 6,
+  "imagen": "assets/img/proyectos/correa.jpg",
+  "fotos": [
+   "assets/img/proyectos/correa.jpg"
+  ],
+  "tipoImagen": "Foto"
  }
 ]

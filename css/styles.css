@@ -184,3 +184,18 @@ dialog::backdrop{background:rgba(21,21,21,.7)}
 .sim .out b{display:block;font-size:clamp(14px,3.8vw,18px);font-stretch:100%;white-space:nowrap}
 .sim .out span{font-size:13px;color:var(--mut)}
 .frame360{width:100%;aspect-ratio:16/9;border:0;display:block}
+
+/* tarjetas de proyecto y ficha de proyecto */
+.proj img{width:calc(100% + 32px);margin:-16px -16px 10px;aspect-ratio:4/5;object-fit:cover;max-width:none}
+.proj{cursor:pointer}
+.proj:hover b{text-decoration:underline}
+#dP{max-width:min(980px,calc(100vw - 24px))}
+.dpw{padding:20px;display:grid;gap:16px}
+.dpw .hd{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.dpw .facts{margin:0}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal>*{flex:0 0 min(320px,80%);scroll-snap-align:start}
+.gal img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.gal .more{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);color:var(--mut);padding:20px;text-align:center}
+.dmap{aspect-ratio:16/8;background:var(--soft)}
+.dmap iframe{width:100%;height:100%;border:0;display:block}
