@@ -16,7 +16,7 @@
  "imagenesConceptuales": false,
  "leyendaImagenes": "Imagen ilustrativa",
  "imagenManifiesto": "assets/img/besares/balcones-noche.jpg",
- "imagenPortada": "assets/img/besares/fachada.jpg",
+ "imagenPortada": "assets/img/besares/portada.jpg",
  "vistas": [
   {
    "id": "fachada",
