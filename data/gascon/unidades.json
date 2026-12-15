@@ -94,7 +94,7 @@
    "ambientes": 3,
    "cubierta": 68,
    "semicubierta": 8,
-   "orientacion": "Patio",
+   "orientacion": "Contrafrente",
    "ancho": 8,
    "largo": 8.6,
    "ambientesPlano": [
@@ -141,7 +141,7 @@
      4.2
     ],
     [
-     "Balcón al patio",
+     "Balcón al jardín",
      0,
      -1.4,
      8,
@@ -155,7 +155,7 @@
    "ambientes": 2,
    "cubierta": 50,
    "semicubierta": 6,
-   "orientacion": "Patio",
+   "orientacion": "Contrafrente",
    "ancho": 6.4,
    "largo": 8,
    "ambientesPlano": [
@@ -188,7 +188,7 @@
      2.1
     ],
     [
-     "Balcón al patio",
+     "Balcón al jardín",
      0,
      -1.3,
      6.4,
@@ -263,7 +263,7 @@
    "ambientes": 2,
    "cubierta": 52,
    "semicubierta": 24,
-   "orientacion": "Patio",
+   "orientacion": "Contrafrente",
    "ancho": 6.4,
    "largo": 8,
    "ambientesPlano": [

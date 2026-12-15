@@ -44,7 +44,7 @@ const waLink = txt => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt
 $('pMarca').textContent = P.marca; $('pSub').textContent = P.submarca; $('pTit').textContent = P.titular;
 $('pDir').textContent = P.direccion; $('pBarrio').textContent = `${P.barrio}, ${P.ciudad}`; $('pEnt').textContent = P.entrega;
 $('nDisp').textContent = U.filter(u => u.estado === 'disponible').length + ' de ' + U.length;
-$('pDesc').textContent = P.descripcion; $('pConc').hidden = !P.imagenesConceptuales;
+$('pDesc').textContent = P.descripcion; $('pConc').hidden = !(P.imagenesConceptuales || P.leyendaImagenes); $('pConc').textContent = P.imagenesConceptuales ? 'Imágenes conceptuales.' : (P.leyendaImagenes || '') + 's.';
 $('pAmen').innerHTML = P.amenities.map(a => `<li>${esc(a)}</li>`).join('');
 $('pAv').innerHTML = P.avance.map(a => `<div class="${a.estado === 'hecho' ? 'done' : a.estado === 'actual' ? 'now' : ''}"><b>${esc(a.etapa)}</b>${esc(a.fecha)}</div>`).join('');
 if (P.brochure) $('pBro').href = P.brochure; else { $('pBro').removeAttribute('href'); $('pBro').setAttribute('aria-disabled', 'true'); $('pBro').style.opacity = .45; $('pBro').title = 'Brochure pendiente'; }
@@ -61,7 +61,7 @@ $('projs').addEventListener('click', e => { const b = e.target.closest('.proj');
 // y al terminar queda el render de b. Sin video, se hace un fundido.
 const V = P.vistas, img = $('vImg'), vid = $('vVid');
 let cur = 0, busy = false;
-$('vTag').hidden = !P.imagenesConceptuales;
+$('vTag').hidden = !(P.imagenesConceptuales || P.leyendaImagenes); $('vTag').textContent = P.imagenesConceptuales ? 'Imagen conceptual' : (P.leyendaImagenes || '');
 $('vTabs').innerHTML = V.map((v, i) => `<button data-i="${i}">${esc(v.titulo)}</button>`).join('');
 function paintTabs() { [...$('vTabs').children].forEach((b, i) => { b.classList.toggle('on', i === cur); b.setAttribute('aria-pressed', i === cur); }); img.alt = V[cur].titulo; }
 img.src = V[0].imagen; paintTabs();
@@ -113,23 +113,30 @@ function unitPlan(t, big) {
 const K = P.corte, FH = Math.min(64, 520 / (K.pisos + 1)), G = 590;
 const side = l => K.frente.includes(l) ? 'f' : 'c';
 let floor = PISOS[Math.min(2, PISOS.length - 1)];
+// Corte esquemático: bloque de departamentos al frente (frente + contrafrente)
+// y jardín con piscina y quincho al fondo del lote.
+const BX0 = 60, BX1 = 540, BMID = 300;
 function drawBld() {
-  let s = `<rect x="0" y="${G}" width="1000" height="50" fill="#2a2a28"/><text x="60" y="${G + 32}" fill="var(--hor)" font-size="16">${esc(P.direccion.split(' ')[0])} · frente</text><text x="940" y="${G + 32}" text-anchor="end" fill="var(--hor)" font-size="16">Contrafrente</text>`;
-  s += `<rect x="400" y="${G - FH}" width="200" height="${FH}" fill="#1c1c1b"/><text x="500" y="${G - 12}" text-anchor="middle" fill="var(--hor)" font-size="15">Patio</text><rect x="494" y="${G - FH * 3.9}" width="12" height="${FH * 3.9}" fill="#5b4a3a"/>`;
-  [[500, 4.7, 90], [455, 3.9, 60], [548, 3.75, 58], [500, 3.2, 64]].forEach(([x, k, r], i) => s += `<circle cx="${x}" cy="${G - FH * k}" r="${r}" fill="${['#3f6b3a', '#4d7c44', '#355d31', '#5a8a4f'][i]}"/>`);
-  K.plantaBaja.forEach((t, i) => { const x = i ? 600 : 60; s += `<rect x="${x}" y="${G - FH}" width="340" height="${FH}" fill="#222220" stroke="#3a3a38"/><text x="${x + 170}" y="${G - FH / 2 + 5}" text-anchor="middle" fill="var(--hor)" font-size="15">${esc(t)}</text>`; });
+  let s = `<rect x="0" y="${G}" width="1000" height="50" fill="#2a2a28"/><text x="60" y="${G + 32}" fill="var(--hor)" font-size="16">${esc(P.direccion.split(' ')[0])} · frente</text><text x="940" y="${G + 32}" text-anchor="end" fill="var(--hor)" font-size="16">Fondo del lote</text>`;
+  // jardín, piscina y quincho
+  s += `<rect x="${BX1}" y="${G - 14}" width="${940 - BX1}" height="14" fill="#2f4a2b"/><rect x="${BX1 + 40}" y="${G - 12}" width="200" height="12" fill="#2f6fa8"/><text x="${BX1 + 140}" y="${G - 24}" text-anchor="middle" fill="var(--hor)" font-size="15">Jardín · piscina</text>`;
+  s += `<rect x="820" y="${G - FH}" width="120" height="${FH}" fill="#222220" stroke="#3a3a38"/><text x="880" y="${G - FH / 2 + 5}" text-anchor="middle" fill="var(--hor)" font-size="15">Quincho</text>`;
+  [[BX1 + 300, 2.3, 34], [BX1 + 330, 2.0, 26], [BX1 + 20, 2.6, 30]].forEach(([x, k, r], i) => s += `<rect x="${x - 4}" y="${G - FH * k}" width="8" height="${FH * k}" fill="#5b4a3a"/><circle cx="${x}" cy="${G - FH * k}" r="${r}" fill="${['#3f6b3a', '#4d7c44', '#355d31'][i]}"/>`);
+  // planta baja
+  s += `<rect x="${BX0}" y="${G - FH}" width="${BX1 - BX0}" height="${FH}" fill="#222220" stroke="#3a3a38"/><text x="${(BX0 + BX1) / 2}" y="${G - FH / 2 + 5}" text-anchor="middle" fill="var(--hor)" font-size="15">${esc(K.plantaBaja[0])}</text>`;
   for (const f of PISOS) {
     const y = G - FH * (f + 1), fl = U.filter(u => u.piso === f);
     for (const sd of ['f', 'c']) {
-      const g = fl.filter(u => side(u.letra) === sd), x0 = sd === 'f' ? 60 : 600, full = (sd === 'f' ? K.frente : K.contrafrente).length;
-      const w = 340 / full;
+      const g = fl.filter(u => side(u.letra) === sd), x0 = sd === 'f' ? BX0 : BMID, span = (sd === 'f' ? BMID - BX0 : BX1 - BMID), full = (sd === 'f' ? K.frente : K.contrafrente).length;
+      const w = span / full;
       g.forEach((u, i) => {
-        const ww = g.length < full ? w * full * .72 : w, xx = x0 + i * w;
-        s += `<g class="u${f === floor ? '' : ' dim'}" tabindex="0" role="button" data-id="${esc(u.id)}" aria-label="Unidad ${esc(u.id)}, ${ST[u.estado]}"><rect x="${xx + 3}" y="${y + 3}" width="${ww - 6}" height="${FH - 6}" fill="${SC[u.estado]}"/><text x="${xx + 14}" y="${y + FH / 2 + 7}" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}" font-size="20" font-weight="800">${esc(u.id)}</text></g>`;
-        if (g.length < full) s += `<text x="${xx + ww + 12}" y="${y + FH / 2 + 6}" fill="var(--hor)" font-size="14">terraza</text>`;
+        const ww = g.length < full ? span * .72 : w, xx = x0 + i * w;
+        s += `<g class="u${f === floor ? '' : ' dim'}" tabindex="0" role="button" data-id="${esc(u.id)}" aria-label="Unidad ${esc(u.id)}, ${ST[u.estado]}"><rect x="${xx + 3}" y="${y + 3}" width="${ww - 6}" height="${FH - 6}" fill="${SC[u.estado]}"/><text x="${xx + 12}" y="${y + FH / 2 + 7}" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}" font-size="19" font-weight="800">${esc(u.id)}</text></g>`;
+        if (g.length < full) s += `<text x="${xx + ww + 4}" y="${y + FH / 2 + 5}" fill="var(--hor)" font-size="12">terraza</text>`;
       });
     }
   }
+  s += `<rect x="${BX0}" y="${G - FH * (K.pisos + 1) - 22}" width="${BX1 - BX0}" height="20" fill="#222220"/><text x="${(BX0 + BX1) / 2}" y="${G - FH * (K.pisos + 1) - 7}" text-anchor="middle" fill="var(--hor)" font-size="13">Terraza · jacuzzi · parrilla</text>`;
   [0, ...PISOS].forEach(f => s += `<g class="fl" data-f="${f}"><text x="44" y="${G - FH * (f + 1) + FH / 2 + 6}" text-anchor="end" fill="${f === floor ? '#EAE8E1' : 'var(--hor)'}" font-size="16" font-weight="${f === floor ? 800 : 400}">${f === 0 ? 'PB' : f}</text></g>`);
   $('bld').innerHTML = s;
 }
@@ -139,9 +146,10 @@ function drawFloor() {
   $('floors').innerHTML = PISOS.map(f => `<button data-f="${f}" class="${f === floor ? 'on' : ''}" aria-pressed="${f === floor}">${f}</button>`).join('');
   $('ftitle').textContent = 'Piso ' + floor;
   const fl = U.filter(u => u.piso === floor);
-  let s = `<text x="10" y="214" fill="var(--hor)" font-size="13">← Calle</text><rect x="220" y="20" width="44" height="180" fill="#2a2a28"/><text x="242" y="114" fill="var(--hor)" font-size="12" text-anchor="middle" transform="rotate(-90 242 110)">Escalera · ascensor</text><rect x="264" y="20" width="176" height="180" fill="#1d2a1b"/><circle cx="352" cy="110" r="46" fill="#3f6b3a"/><circle cx="330" cy="90" r="26" fill="#4d7c44"/><text x="352" y="190" text-anchor="middle" fill="var(--hor)" font-size="13">Patio</text>`;
+  let s = `<text x="10" y="214" fill="var(--hor)" font-size="13">← Calle</text><rect x="200" y="20" width="44" height="180" fill="#2a2a28"/><text x="222" y="114" fill="var(--hor)" font-size="12" text-anchor="middle" transform="rotate(-90 222 110)">Escalera · ascensor</text>`;
+  s += `<rect x="440" y="20" width="230" height="180" fill="#1d2a1b"/><rect x="470" y="70" width="140" height="56" fill="#2f6fa8"/><rect x="620" y="40" width="44" height="140" fill="#2a2a28"/><text x="540" y="160" text-anchor="middle" fill="var(--hor)" font-size="13">Vista al jardín</text>`;
   for (const sd of ['f', 'c']) {
-    const g = fl.filter(u => side(u.letra) === sd), x = sd === 'f' ? 20 : 440, w = sd === 'f' ? 200 : 220;
+    const g = fl.filter(u => side(u.letra) === sd), x = sd === 'f' ? 20 : 244, w = sd === 'f' ? 180 : 196;
     const tot = g.reduce((a, u) => a + u.tot, 0); let y = 20;
     g.forEach(u => { const h = 180 * u.tot / tot; s += `<g class="u" tabindex="0" role="button" data-id="${esc(u.id)}" aria-label="Unidad ${esc(u.id)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${SC[u.estado]}" stroke="#151515" stroke-width="2"/><text x="${x + 12}" y="${y + 28}" font-size="22" font-weight="800" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}">${esc(u.id)}</text><text x="${x + 12}" y="${y + 48}" font-size="13" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}">${esc(u.t.nombre)}</text></g>`; y += h; });
   }

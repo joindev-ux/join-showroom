@@ -1,5 +1,5 @@
 {
- "_nota": "Textos de marca reales; amenities, avance, coordenadas y pagos son de ejemplo hasta confirmar. Los videos de transición actuales son de muestra (zoom y fundido), hasta tener los del estudio de renders.",
+ "_nota": "Renders reales de Gascón 847 (dic 2026). Amenities según renders; avance, coordenadas y pagos son de ejemplo hasta confirmar. Las transiciones en video quedan vacías hasta tener los clips del estudio.",
  "slug": "gascon",
  "marca": "PATIO",
  "submarca": "BY JOIN",
@@ -14,32 +14,54 @@
   "lng": -58.4215,
   "aproximada": true
  },
- "descripcion": "PATIO by JOIN reinterpreta el patio porteño como espacio de encuentro, intimidad, naturaleza y relación con el exterior. Dos volúmenes, uno al frente y otro al contrafrente, se miran a través de un patio verde.",
- "imagenesConceptuales": true,
+ "descripcion": "Un edificio de siete pisos sobre Gascón, en Almagro, que mira hacia adentro: al contrafrente, un jardín con piscina y un quincho con parrilla. Unidades luminosas con balcón aterrazado y, arriba, una terraza con jacuzzi y parrilla.",
+ "imagenesConceptuales": false,
  "vistas": [
   {
-   "id": "patio",
-   "titulo": "Patio central",
-   "imagen": "assets/img/patio-1.jpg"
+   "id": "fachada",
+   "titulo": "Fachada",
+   "imagen": "assets/img/gascon/fachada-4x3.jpg"
   },
   {
-   "id": "galeria",
-   "titulo": "Galería",
-   "imagen": "assets/img/patio-2.jpg"
+   "id": "jardin",
+   "titulo": "Jardín y piscina",
+   "imagen": "assets/img/gascon/jardin.jpg"
+  },
+  {
+   "id": "quincho",
+   "titulo": "Quincho",
+   "imagen": "assets/img/gascon/quincho.jpg"
+  },
+  {
+   "id": "living-1",
+   "titulo": "Living",
+   "imagen": "assets/img/gascon/living-1.jpg"
+  },
+  {
+   "id": "living-2",
+   "titulo": "Living y cocina",
+   "imagen": "assets/img/gascon/living-2.jpg"
+  },
+  {
+   "id": "terraza",
+   "titulo": "Terraza",
+   "imagen": "assets/img/gascon/terraza.jpg"
   }
  ],
  "transiciones": {
-  "patio>galeria": "assets/video/gascon/patio-a-galeria.mp4",
-  "galeria>patio": "assets/video/gascon/galeria-a-patio.mp4"
+  "fachada>jardin": "",
+  "jardin>quincho": "",
+  "quincho>living-1": "",
+  "living-1>living-2": "",
+  "living-2>terraza": ""
  },
  "tour360": "",
  "brochure": "",
  "amenities": [
-  "Patio central parquizado",
-  "Terraza común con parrilla",
-  "Laundry",
-  "Bicicletero",
-  "Cocheras opcionales"
+  "Jardín con piscina",
+  "Quincho con parrilla",
+  "Terraza con jacuzzi y parrilla",
+  "Balcones con verde"
  ],
  "avance": [
   {
@@ -75,7 +97,7 @@
   ],
   "plantaBaja": [
    "Hall · acceso",
-   "Laundry · bicicletero"
+   "Jardín · piscina · quincho"
   ]
  },
  "pagos": {
@@ -84,5 +106,6 @@
   "cuotasMaximas": 24,
   "nota": "Ejemplo: saldo en cuotas fijas hasta la entrega. Confirmar condiciones reales."
  },
- "mostrarPrecios": true
+ "mostrarPrecios": true,
+ "leyendaImagenes": "Imagen ilustrativa"
 }
