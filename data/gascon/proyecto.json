@@ -1,0 +1,88 @@
+{
+ "_nota": "Textos de marca reales; amenities, avance, coordenadas y pagos son de ejemplo hasta confirmar. Los videos de transición actuales son de muestra (zoom y fundido), hasta tener los del estudio de renders.",
+ "slug": "gascon",
+ "marca": "PATIO",
+ "submarca": "BY JOIN",
+ "nombre": "PATIO Gascón",
+ "titular": "La ciudad hacia adentro.",
+ "direccion": "Gascón 847",
+ "barrio": "Almagro",
+ "ciudad": "Buenos Aires",
+ "entrega": "Julio 2028",
+ "ubicacion": {
+  "lat": -34.6045,
+  "lng": -58.4215,
+  "aproximada": true
+ },
+ "descripcion": "PATIO by JOIN reinterpreta el patio porteño como espacio de encuentro, intimidad, naturaleza y relación con el exterior. Dos volúmenes, uno al frente y otro al contrafrente, se miran a través de un patio verde.",
+ "imagenesConceptuales": true,
+ "vistas": [
+  {
+   "id": "patio",
+   "titulo": "Patio central",
+   "imagen": "assets/img/patio-1.jpg"
+  },
+  {
+   "id": "galeria",
+   "titulo": "Galería",
+   "imagen": "assets/img/patio-2.jpg"
+  }
+ ],
+ "transiciones": {
+  "patio>galeria": "assets/video/gascon/patio-a-galeria.mp4",
+  "galeria>patio": "assets/video/gascon/galeria-a-patio.mp4"
+ },
+ "tour360": "",
+ "brochure": "",
+ "amenities": [
+  "Patio central parquizado",
+  "Terraza común con parrilla",
+  "Laundry",
+  "Bicicletero",
+  "Cocheras opcionales"
+ ],
+ "avance": [
+  {
+   "etapa": "Proyecto",
+   "fecha": "2025",
+   "estado": "hecho"
+  },
+  {
+   "etapa": "Aprobación",
+   "fecha": "2026",
+   "estado": "actual"
+  },
+  {
+   "etapa": "Obra",
+   "fecha": "2027",
+   "estado": ""
+  },
+  {
+   "etapa": "Entrega",
+   "fecha": "Jul 2028",
+   "estado": ""
+  }
+ ],
+ "corte": {
+  "pisos": 7,
+  "frente": [
+   "A",
+   "B"
+  ],
+  "contrafrente": [
+   "C",
+   "D"
+  ],
+  "plantaBaja": [
+   "Hall · acceso",
+   "Laundry · bicicletero"
+  ]
+ },
+ "pagos": {
+  "mostrar": true,
+  "anticipoMinimo": 30,
+  "cuotasMaximas": 24,
+  "nota": "Ejemplo: saldo en cuotas fijas hasta la entrega. Confirmar condiciones reales."
+ },
+ "mostrarPrecios": true
+}

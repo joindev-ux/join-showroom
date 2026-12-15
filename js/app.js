@@ -1,0 +1,280 @@
+// Showroom JOIN: lee data/<proyecto>/*.json y arma toda la página.
+(async () => {
+const C = window.JOIN_CONFIG || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- medición opcional ----------
+function track(ev, data) {
+  try { window.gtag && gtag('event', ev, data || {}); window.fbq && fbq('track', ev === 'generate_lead' ? 'Lead' : 'Contact', data || {}); } catch (e) {}
+}
+if (C.gaId) {
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.gaId); document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', C.gaId);
+}
+if (C.metaPixelId) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', C.metaPixelId); fbq('track', 'PageView');
+}
+
+// ---------- datos ----------
+let PROJ, P, D;
+try {
+  PROJ = await getJSON('data/proyectos.json');
+  const slug = C.proyectoInicial || PROJ.find(p => p.showroom).slug;
+  [P, D] = await Promise.all([getJSON(`data/${slug}/proyecto.json`), getJSON(`data/${slug}/unidades.json`)]);
+} catch (e) {
+  document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="band">No se pudieron cargar los datos (${esc(e.message)}). Si abriste el archivo directo, usá un servidor local: ver README.</p>`);
+  return;
+}
+const T = D.tipologias;
+const U = D.unidades.map(u => { const t = T[u.tipologia]; return { ...u, t, tot: t.cubierta + t.semicubierta, ppm: Math.round(u.precio / (t.cubierta + t.semicubierta)) }; });
+const ST = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida' };
+const SC = { disponible: 'var(--ult)', reservada: 'var(--hor)', vendida: '#2c2c2a' };
+const PC = { disponible: 'p-d', reservada: 'p-r', vendida: 'p-v' };
+const money = n => (D.moneda || 'USD') + ' ' + Math.round(n).toLocaleString('es-AR');
+const price = u => u.estado === 'vendida' ? '–' : P.mostrarPrecios ? money(u.precio) : 'Consultar';
+const byId = id => U.find(u => u.id === id);
+const PISOS = [...new Set(U.map(u => u.piso))].sort((a, b) => a - b);
+const waLink = txt => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`;
+
+// ---------- textos del proyecto ----------
+$('pMarca').textContent = P.marca; $('pSub').textContent = P.submarca; $('pTit').textContent = P.titular;
+$('pDir').textContent = P.direccion; $('pBarrio').textContent = `${P.barrio}, ${P.ciudad}`; $('pEnt').textContent = P.entrega;
+$('nDisp').textContent = U.filter(u => u.estado === 'disponible').length + ' de ' + U.length;
+$('pDesc').textContent = P.descripcion; $('pConc').hidden = !P.imagenesConceptuales;
+$('pAmen').innerHTML = P.amenities.map(a => `<li>${esc(a)}</li>`).join('');
+$('pAv').innerHTML = P.avance.map(a => `<div class="${a.estado === 'hecho' ? 'done' : a.estado === 'actual' ? 'now' : ''}"><b>${esc(a.etapa)}</b>${esc(a.fecha)}</div>`).join('');
+if (P.brochure) $('pBro').href = P.brochure; else { $('pBro').removeAttribute('href'); $('pBro').setAttribute('aria-disabled', 'true'); $('pBro').style.opacity = .45; $('pBro').title = 'Brochure pendiente'; }
+$('dataNote').textContent = D._nota || '';
+$('cWa').textContent = '+' + C.whatsapp.replace(/^54(9)(11)(\d{4})(\d{4})$/, '54 $1 $2 $3 $4'); $('cWa').href = waLink('Hola, quiero información sobre ' + P.nombre + '.');
+$('cEm').textContent = C.email; $('cEm').href = 'mailto:' + C.email;
+$('cWa').addEventListener('click', () => track('contact', { canal: 'whatsapp' }));
+
+$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}"><b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span><span class="st">${p.slug === P.slug ? 'En este showroom' : p.showroom ? 'Ver showroom' : 'Showroom próximamente'} · Entrega ${esc(p.entrega.toLowerCase())}</span></button>`).join('');
+$('projs').addEventListener('click', e => { const b = e.target.closest('.proj'); if (b && b.dataset.slug === P.slug) location.hash = 'elegir'; });
+
+// ---------- visor con transiciones en video ----------
+// Cada vista es un render fijo. Si existe un video "a>b" se reproduce al pasar de a a b
+// y al terminar queda el render de b. Sin video, se hace un fundido.
+const V = P.vistas, img = $('vImg'), vid = $('vVid');
+let cur = 0, busy = false;
+$('vTag').hidden = !P.imagenesConceptuales;
+$('vTabs').innerHTML = V.map((v, i) => `<button data-i="${i}">${esc(v.titulo)}</button>`).join('');
+function paintTabs() { [...$('vTabs').children].forEach((b, i) => { b.classList.toggle('on', i === cur); b.setAttribute('aria-pressed', i === cur); }); img.alt = V[cur].titulo; }
+img.src = V[0].imagen; paintTabs();
+V.forEach(v => { const i = new Image(); i.src = v.imagen; });
+async function goView(to) {
+  to = (to + V.length) % V.length;
+  if (busy || to === cur) return;
+  busy = true;
+  const src = P.transiciones?.[V[cur].id + '>' + V[to].id];
+  const target = V[to];
+  cur = to; paintTabs();
+  if (src && !reduce) {
+    try {
+      vid.src = src; vid.hidden = false; vid.currentTime = 0;
+      await vid.play();
+      img.src = target.imagen;
+      await new Promise(r => vid.addEventListener('ended', r, { once: true }));
+      vid.hidden = true; busy = false; return;
+    } catch (e) { vid.hidden = true; }
+  }
+  img.classList.add('fade');
+  setTimeout(() => { img.src = target.imagen; img.classList.remove('fade'); busy = false; }, reduce ? 0 : 300);
+}
+$('vTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) goView(+b.dataset.i); });
+$('vPrev').addEventListener('click', () => goView(cur - 1));
+$('vNext').addEventListener('click', () => goView(cur + 1));
+$('viewer').addEventListener('keydown', e => { if (e.key === 'ArrowRight') goView(cur + 1); if (e.key === 'ArrowLeft') goView(cur - 1); });
+if (V.length < 2) document.querySelector('.vbar').hidden = true;
+
+// ---------- recorrido 360 (Kuula u otro embed) ----------
+const d360 = $('d360');
+function open360(url, title) {
+  d360.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px"><b>${esc(title)}</b><button class="x" data-close aria-label="Cerrar">×</button></div><iframe class="frame360" src="${esc(url)}" allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen></iframe>`;
+  d360.showModal(); track('view_360', { titulo: title });
+}
+d360.addEventListener('click', e => { if (e.target === d360 || e.target.closest('[data-close]')) { d360.close(); d360.innerHTML = ''; } });
+if (P.tour360) { $('b360').hidden = false; $('b360').addEventListener('click', () => open360(P.tour360, 'Recorrido 360° · ' + P.nombre)); }
+
+// ---------- plano de unidad ----------
+function unitPlan(t, big) {
+  if (t.plano) return `<img src="${esc(t.plano)}" alt="Planta ${esc(t.nombre)}" style="width:100%;height:${big ? 'auto' : '120px'};object-fit:contain;background:#fff">`;
+  const R = t.ambientesPlano, minY = Math.min(0, ...R.map(r => r[2])), H = t.largo - minY, pad = big ? .6 : .4;
+  return `<svg viewBox="${-pad} ${minY - pad} ${t.ancho + pad * 2} ${H + pad * 2}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Planta ${esc(t.nombre)}">` +
+    R.map(([n, x, y, w, h]) => { const out = y < 0; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${out ? 'none' : 'var(--bg)'}" stroke="var(--ink)" stroke-width="${out ? .04 : .1}" ${out ? 'stroke-dasharray=".2 .15"' : ''}/>` +
+      (big || (w > 2.5 && h > 2.5) ? `<text x="${x + w / 2}" y="${y + h / 2}" font-size="${big ? Math.min(.42, w / 9) : .5}" text-anchor="middle" dominant-baseline="middle" fill="var(--ink)">${esc(n)}${big && !out ? `<tspan x="${x + w / 2}" dy="1.25em" font-size=".8em" fill="var(--mut)">${(w * h).toFixed(1)} m²</tspan>` : ''}</text>` : ''); }).join('') + `</svg>`;
+}
+
+// ---------- corte del edificio ----------
+const K = P.corte, FH = Math.min(64, 520 / (K.pisos + 1)), G = 590;
+const side = l => K.frente.includes(l) ? 'f' : 'c';
+let floor = PISOS[Math.min(2, PISOS.length - 1)];
+function drawBld() {
+  let s = `<rect x="0" y="${G}" width="1000" height="50" fill="#2a2a28"/><text x="60" y="${G + 32}" fill="var(--hor)" font-size="16">${esc(P.direccion.split(' ')[0])} · frente</text><text x="940" y="${G + 32}" text-anchor="end" fill="var(--hor)" font-size="16">Contrafrente</text>`;
+  s += `<rect x="400" y="${G - FH}" width="200" height="${FH}" fill="#1c1c1b"/><text x="500" y="${G - 12}" text-anchor="middle" fill="var(--hor)" font-size="15">Patio</text><rect x="494" y="${G - FH * 3.9}" width="12" height="${FH * 3.9}" fill="#5b4a3a"/>`;
+  [[500, 4.7, 90], [455, 3.9, 60], [548, 3.75, 58], [500, 3.2, 64]].forEach(([x, k, r], i) => s += `<circle cx="${x}" cy="${G - FH * k}" r="${r}" fill="${['#3f6b3a', '#4d7c44', '#355d31', '#5a8a4f'][i]}"/>`);
+  K.plantaBaja.forEach((t, i) => { const x = i ? 600 : 60; s += `<rect x="${x}" y="${G - FH}" width="340" height="${FH}" fill="#222220" stroke="#3a3a38"/><text x="${x + 170}" y="${G - FH / 2 + 5}" text-anchor="middle" fill="var(--hor)" font-size="15">${esc(t)}</text>`; });
+  for (const f of PISOS) {
+    const y = G - FH * (f + 1), fl = U.filter(u => u.piso === f);
+    for (const sd of ['f', 'c']) {
+      const g = fl.filter(u => side(u.letra) === sd), x0 = sd === 'f' ? 60 : 600, full = (sd === 'f' ? K.frente : K.contrafrente).length;
+      const w = 340 / full;
+      g.forEach((u, i) => {
+        const ww = g.length < full ? w * full * .72 : w, xx = x0 + i * w;
+        s += `<g class="u${f === floor ? '' : ' dim'}" tabindex="0" role="button" data-id="${esc(u.id)}" aria-label="Unidad ${esc(u.id)}, ${ST[u.estado]}"><rect x="${xx + 3}" y="${y + 3}" width="${ww - 6}" height="${FH - 6}" fill="${SC[u.estado]}"/><text x="${xx + 14}" y="${y + FH / 2 + 7}" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}" font-size="20" font-weight="800">${esc(u.id)}</text></g>`;
+        if (g.length < full) s += `<text x="${xx + ww + 12}" y="${y + FH / 2 + 6}" fill="var(--hor)" font-size="14">terraza</text>`;
+      });
+    }
+  }
+  [0, ...PISOS].forEach(f => s += `<g class="fl" data-f="${f}"><text x="44" y="${G - FH * (f + 1) + FH / 2 + 6}" text-anchor="end" fill="${f === floor ? '#EAE8E1' : 'var(--hor)'}" font-size="16" font-weight="${f === floor ? 800 : 400}">${f === 0 ? 'PB' : f}</text></g>`);
+  $('bld').innerHTML = s;
+}
+
+// ---------- planta del piso ----------
+function drawFloor() {
+  $('floors').innerHTML = PISOS.map(f => `<button data-f="${f}" class="${f === floor ? 'on' : ''}" aria-pressed="${f === floor}">${f}</button>`).join('');
+  $('ftitle').textContent = 'Piso ' + floor;
+  const fl = U.filter(u => u.piso === floor);
+  let s = `<text x="10" y="214" fill="var(--hor)" font-size="13">← Calle</text><rect x="220" y="20" width="44" height="180" fill="#2a2a28"/><text x="242" y="114" fill="var(--hor)" font-size="12" text-anchor="middle" transform="rotate(-90 242 110)">Escalera · ascensor</text><rect x="264" y="20" width="176" height="180" fill="#1d2a1b"/><circle cx="352" cy="110" r="46" fill="#3f6b3a"/><circle cx="330" cy="90" r="26" fill="#4d7c44"/><text x="352" y="190" text-anchor="middle" fill="var(--hor)" font-size="13">Patio</text>`;
+  for (const sd of ['f', 'c']) {
+    const g = fl.filter(u => side(u.letra) === sd), x = sd === 'f' ? 20 : 440, w = sd === 'f' ? 200 : 220;
+    const tot = g.reduce((a, u) => a + u.tot, 0); let y = 20;
+    g.forEach(u => { const h = 180 * u.tot / tot; s += `<g class="u" tabindex="0" role="button" data-id="${esc(u.id)}" aria-label="Unidad ${esc(u.id)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${SC[u.estado]}" stroke="#151515" stroke-width="2"/><text x="${x + 12}" y="${y + 28}" font-size="22" font-weight="800" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}">${esc(u.id)}</text><text x="${x + 12}" y="${y + 48}" font-size="13" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}">${esc(u.t.nombre)}</text></g>`; y += h; });
+  }
+  $('plan').innerHTML = s;
+  $('flist').innerHTML = fl.map(u => `<li data-id="${esc(u.id)}" tabindex="0"><b>${esc(u.id)}</b><span>${esc(u.t.nombre)} · ${u.tot} m² · ${esc(u.t.orientacion)}</span><span><i class="dot" style="background:${SC[u.estado]}"></i>${ST[u.estado]}</span></li>`).join('');
+}
+function setFloor(f) { if (PISOS.includes(f)) { floor = f; drawBld(); drawFloor(); } }
+
+// ---------- buscador ----------
+let amb = 0, cmp = [];
+try { cmp = JSON.parse(localStorage.getItem('join-cmp-' + P.slug) || '[]').filter(byId); } catch (e) {}
+const saveCmp = () => { try { localStorage.setItem('join-cmp-' + P.slug, JSON.stringify(cmp)); } catch (e) {} };
+function card(u) {
+  const on = cmp.includes(u.id);
+  return `<article class="card${u.estado === 'vendida' ? ' sold' : ''}"><div class="top"><span class="id">${esc(u.id)}</span><span class="pill ${PC[u.estado]}">${ST[u.estado]}</span></div>${unitPlan(u.t, false)}
+  <div><b>${esc(u.t.nombre)}</b><div class="mut" style="font-size:15px">Piso ${u.piso} · ${esc(u.t.orientacion)}</div></div>
+  <div class="row"><span>Superficie total</span><b>${u.tot} m²</b></div><div class="row"><span>Precio</span><span>${price(u)}</span></div>
+  <div class="acts"><button class="pri" data-open="${esc(u.id)}">Ver unidad</button><button class="${on ? 'on' : ''}" data-cmp="${esc(u.id)}" aria-pressed="${on}">${on ? 'Comparando' : 'Comparar'}</button></div></article>`;
+}
+function drawGrid() {
+  const or = $('fOr').value, disp = $('fDisp').checked, so = $('fSort').value;
+  const L = U.filter(u => (!amb || u.t.ambientes === amb) && (!or || u.t.orientacion === or) && (!disp || u.estado === 'disponible'));
+  L.sort(so === 'm' ? (a, b) => b.tot - a.tot : so === '$' ? (a, b) => a.precio - b.precio : (a, b) => a.piso - b.piso || a.letra.localeCompare(b.letra));
+  $('fCount').textContent = L.length + (L.length === 1 ? ' unidad' : ' unidades');
+  $('grid').innerHTML = L.length ? L.map(card).join('') : '<div class="empty">No hay unidades con esos filtros. Probá destildar “Solo disponibles”.</div>';
+}
+
+// ---------- comparador ----------
+function drawCmp() {
+  const L = cmp.map(byId);
+  $('cmpHint').textContent = L.length ? `${L.length} de 3 unidades.` : 'Sumá hasta 3 unidades con “Comparar”.';
+  if (!L.length) { $('cmp').innerHTML = '<div class="empty">Todavía no elegiste unidades para comparar.</div>'; return; }
+  const mx = k => Math.max(...L.map(u => u[k]));
+  const bars = (t, k, f) => `<h3>${t}</h3>` + L.map(u => `<div class="bar"><b>${esc(u.id)}</b><div><i style="width:${u[k] / mx(k) * 100}%"></i></div><span>${f(u)}</span></div>`).join('');
+  $('cmp').innerHTML = `<div class="cmp">${L.map(u => `<div class="card"><div class="top"><span class="id">${esc(u.id)}</span><button class="x" data-cmp="${esc(u.id)}" aria-label="Quitar ${esc(u.id)}">×</button></div>${unitPlan(u.t, false)}<b>${esc(u.t.nombre)}</b><div class="row"><span>Piso</span><b>${u.piso}</b></div><div class="row"><span>Orientación</span><b>${esc(u.t.orientacion)}</b></div><div class="row"><span>Cubierta</span><b>${u.t.cubierta} m²</b></div><div class="row"><span>Balcón o terraza</span><b>${u.t.semicubierta} m²</b></div><div class="row"><span>Estado</span><b>${ST[u.estado]}</b></div></div>`).join('')}</div>
+  <div class="bars">${bars('Superficie total', 'tot', u => u.tot + ' m²')}${P.mostrarPrecios ? bars('Precio', 'precio', u => money(u.precio)) + bars('Precio por m² total', 'ppm', u => money(u.ppm)) : ''}</div>`;
+}
+function toggleCmp(id) {
+  if (cmp.includes(id)) cmp = cmp.filter(x => x !== id); else { if (cmp.length >= 3) cmp.shift(); cmp.push(id); }
+  saveCmp(); drawGrid(); drawCmp(); if (dlg.open) openUnit(id);
+}
+
+// ---------- ficha de unidad + simulador ----------
+const dlg = $('dlg');
+function simHTML(u) {
+  const p = P.pagos; if (!p || !p.mostrar || !P.mostrarPrecios || u.estado === 'vendida') return '';
+  return `<div class="sim" id="sim"><b>Simulá tu plan</b>
+  <label for="sAnt">Anticipo: <span id="sAntV">${p.anticipoMinimo}%</span><input type="range" id="sAnt" min="${p.anticipoMinimo}" max="100" step="5" value="${p.anticipoMinimo}"></label>
+  <label for="sCuo">Cuotas<select id="sCuo">${Array.from({ length: p.cuotasMaximas }, (_, i) => i + 1).filter(n => n === 1 || n % 6 === 0 || n === p.cuotasMaximas).map(n => `<option ${n === p.cuotasMaximas ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+  <div class="out"><div><b id="oAnt"></b><span>Anticipo</span></div><div><b id="oSal"></b><span>Saldo</span></div><div><b id="oCuo"></b><span>Cuota</span></div></div>
+  <p class="note" style="margin:0">${esc(p.nota)}</p></div>`;
+}
+function calcSim(u) {
+  if (!$('sim')) return;
+  const a = +$('sAnt').value, n = +$('sCuo').value, ant = u.precio * a / 100, sal = u.precio - ant;
+  $('sAntV').textContent = a + '%'; $('oAnt').textContent = money(ant); $('oSal').textContent = money(sal); $('oCuo').textContent = sal ? money(sal / n) : '–';
+}
+function openUnit(id) {
+  const u = byId(id); if (!u) return;
+  const i = U.indexOf(u), on = cmp.includes(id), prev = U[(i - 1 + U.length) % U.length], next = U[(i + 1) % U.length];
+  dlg.innerHTML = `<div class="dl"><div class="pl">${unitPlan(u.t, true)}</div><div class="tx">
+  <div class="hd"><div><span class="id" id="dId">${esc(u.id)}</span><div style="margin-top:8px"><span class="pill ${PC[u.estado]}">${ST[u.estado]}</span></div></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+  <h3>${esc(u.t.nombre)} · Piso ${u.piso}</h3>
+  <table class="spec"><tr><td>Orientación</td><td>${esc(u.t.orientacion)}</td></tr><tr><td>Superficie cubierta</td><td>${u.t.cubierta} m²</td></tr><tr><td>Balcón o terraza</td><td>${u.t.semicubierta} m²</td></tr><tr><td>Superficie total</td><td>${u.tot} m²</td></tr><tr><td>Precio</td><td>${u.estado === 'vendida' ? 'Vendida' : price(u)}</td></tr></table>
+  ${simHTML(u)}
+  <div class="btns"><a class="btn pri" id="dWa" target="_blank" rel="noopener" href="${waLink(`Hola, quiero consultar por la unidad ${u.id} de ${P.nombre}.`)}">Consultar por WhatsApp</a><button class="btn" data-cmp="${esc(u.id)}">${on ? 'Quitar de comparar' : 'Comparar'}</button>${u.tour360 ? `<button class="btn" id="d360b">Recorrido 360°</button>` : ''}</div>
+  <div class="nav2"><button data-open="${esc(prev.id)}">← ${esc(prev.id)}</button><button data-open="${esc(next.id)}">${esc(next.id)} →</button></div>
+  </div></div>`;
+  if (!dlg.open) dlg.showModal();
+  calcSim(u);
+  $('sim') && $('sim').addEventListener('input', () => calcSim(u));
+  $('dWa').addEventListener('click', () => track('contact', { canal: 'whatsapp', unidad: u.id }));
+  $('d360b') && $('d360b').addEventListener('click', () => open360(u.tour360, 'Unidad ' + u.id));
+  if (location.hash !== '#u-' + id) history.replaceState(null, '', '#u-' + id);
+  track('view_item', { unidad: u.id });
+}
+dlg.addEventListener('close', () => { if (location.hash.startsWith('#u-')) history.replaceState(null, '', '#elegir'); });
+dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+
+// ---------- eventos ----------
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cmp]'); if (c) { toggleCmp(c.dataset.cmp); return; }
+  const o = e.target.closest('[data-open],#bld .u,#plan .u,#flist li'); if (o) { openUnit(o.dataset.open || o.dataset.id); return; }
+  const f = e.target.closest('#floors button,#bld .fl'); if (f) setFloor(+f.dataset.f);
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('#bld .u,#plan .u,#flist li')) { e.preventDefault(); openUnit(e.target.dataset.id); }
+  if (dlg.open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.matches('input,select')) { const b = dlg.querySelectorAll('.nav2 button')[e.key === 'ArrowRight' ? 1 : 0]; b && openUnit(b.dataset.open); }
+});
+$('bld').addEventListener('mouseover', e => { const g = e.target.closest('.u'); if (g) { const f = byId(g.dataset.id).piso; if (f !== floor) setFloor(f); } });
+$('fAmb').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; amb = +b.dataset.v; [...e.currentTarget.children].forEach(x => x.classList.toggle('on', x === b)); drawGrid(); });
+['fOr', 'fSort', 'fDisp'].forEach(id => $(id).addEventListener('change', drawGrid));
+
+// ---------- mapa ----------
+const addr = `${P.direccion}, ${P.barrio}, ${P.ciudad}, Argentina`;
+$('mTit').textContent = P.barrio + '.'; $('mDir').textContent = addr;
+$('mOpen').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
+$('mNote').hidden = !P.ubicacion?.aproximada;
+const MAP_STYLE = [{ elementType: 'geometry', stylers: [{ color: '#EAE8E1' }] }, { elementType: 'labels.text.fill', stylers: [{ color: '#151515' }] }, { elementType: 'labels.text.stroke', stylers: [{ color: '#EAE8E1' }] }, { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#ffffff' }] }, { featureType: 'road.arterial', elementType: 'geometry', stylers: [{ color: '#d6d4cc' }] }, { featureType: 'water', stylers: [{ color: '#A6A6A3' }] }, { featureType: 'poi', elementType: 'labels.icon', stylers: [{ saturation: -100 }] }, { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#cfd6c4' }] }, { featureType: 'transit', elementType: 'labels.icon', stylers: [{ saturation: -100 }] }];
+if (C.mapsKey) {
+  window.__joinMap = () => {
+    const pos = { lat: P.ubicacion.lat, lng: P.ubicacion.lng };
+    const map = new google.maps.Map($('map'), { center: pos, zoom: 16, styles: MAP_STYLE, disableDefaultUI: true, zoomControl: true, streetViewControl: true });
+    new google.maps.Marker({ position: pos, map, title: P.nombre, icon: { path: 'M0 -24H12V-17A7 7 0 0 1 5 -10H0ZM-12 -12H0V-5A7 7 0 0 1 -7 2H-12Z', fillColor: '#2849E8', fillOpacity: 1, strokeWeight: 0, scale: 1.4 } });
+    $('mSV').hidden = false;
+    $('mSV').addEventListener('click', () => { const sv = map.getStreetView(); sv.setPosition(pos); sv.setVisible(true); track('view_streetview'); });
+  };
+  const s = document.createElement('script'); s.async = true; s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(C.mapsKey)}&callback=__joinMap`; document.head.appendChild(s);
+} else {
+  $('map').innerHTML = `<iframe title="Mapa de ${esc(addr)}" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(addr)}&z=16&output=embed"></iframe>`;
+}
+
+// ---------- formulario ----------
+$('cUnit').insertAdjacentHTML('beforeend', U.filter(u => u.estado !== 'vendida').map(u => `<option value="${esc(u.id)}">${esc(u.id)} · ${esc(u.t.nombre)}</option>`).join(''));
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target)); f.proyecto = P.nombre; f.origen = location.href;
+  const msg = $('fmsg');
+  if (C.formEndpoint) {
+    msg.textContent = 'Enviando…';
+    try {
+      const r = await fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(f) });
+      if (!r.ok) throw new Error(r.status);
+      msg.textContent = 'Gracias. Te vamos a contactar a la brevedad.'; e.target.reset(); track('generate_lead', { unidad: f.unidad });
+    } catch (err) { msg.textContent = 'No pudimos enviar la consulta. Escribinos por WhatsApp.'; }
+  } else {
+    const txt = `Hola, soy ${f.nombre} (${f.email}${f.telefono ? ', ' + f.telefono : ''}). Consulta por ${P.nombre}${f.unidad ? ', unidad ' + f.unidad : ''}. ${f.mensaje || ''}`;
+    window.open(waLink(txt), '_blank', 'noopener'); msg.textContent = 'Abrimos WhatsApp con tu consulta.'; track('generate_lead', { unidad: f.unidad, canal: 'whatsapp' });
+  }
+});
+
+// ---------- arranque ----------
+drawBld(); drawFloor(); drawGrid(); drawCmp();
+const fromHash = () => { const m = location.hash.match(/^#u-(.+)$/); if (m && byId(decodeURIComponent(m[1]))) { const u = byId(decodeURIComponent(m[1])); setFloor(u.piso); openUnit(u.id); } };
+addEventListener('hashchange', fromHash); fromHash();
+})();

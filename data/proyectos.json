@@ -1,0 +1,8 @@
+[
+ {"slug":"gascon","nombre":"Gascón","barrio":"Almagro","direccion":"Gascón 847","entrega":"Julio 2028","showroom":true},
+ {"slug":"nebia","nombre":"Nebia","barrio":"Congreso","direccion":"Alsina 1888","entrega":"Diciembre 2026","showroom":false},
+ {"slug":"besares","nombre":"Besares","barrio":"Saavedra","direccion":"Besares 3764","entrega":"Julio 2027","showroom":false},
+ {"slug":"cramer","nombre":"Crámer","barrio":"Saavedra","direccion":"Av. Crámer 3600","entrega":"Diciembre 2027","showroom":false},
+ {"slug":"paroissien","nombre":"Paroissien","barrio":"CABA","direccion":"Paroissien 3849","entrega":"A confirmar","showroom":false},
+ {"slug":"correa","nombre":"Correa","barrio":"CABA","direccion":"Correa 3126","entrega":"A confirmar","showroom":false}
+]

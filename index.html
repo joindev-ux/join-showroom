@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showroom JOIN</title>
+<meta name="claude:search" content="Showroom digital de una desarrolladora inmobiliaria: visor de renders con transiciones en video, corte interactivo del edificio para elegir piso y unidad, plantas, buscador, comparador, simulador de cuotas, mapa y consulta por WhatsApp. Estética editorial en negro carbón, crudo y azul ultramar.">
+<meta name="description" content="Showroom digital de JOIN Developers: elegí piso y unidad, mirá plantas, renders y ubicación, y consultá por WhatsApp.">
+<meta property="og:title" content="Showroom JOIN">
+<meta property="og:description" content="Habitar lo que viene. Elegí tu unidad en PATIO by JOIN.">
+<meta property="og:image" content="assets/img/patio-1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23151515'/%3E%3Cpath fill='%23EAE8E1' d='M55 12H88V35A20 20 0 0 1 68 55H55ZM12 55H45V78A20 20 0 0 1 25 98H12Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="iso" viewBox="0 0 100 100"><path d="M50 0H100V28A22 22 0 0 1 78 50H50Z"/><path d="M0 50H50V78A22 22 0 0 1 28 100H0Z"/></symbol>
+</defs></svg>
+
+<header><div class="in">
+<a class="logo" href="#inicio" aria-label="JOIN"><svg fill="currentColor"><use href="#iso"/></svg>JOIN</a>
+<nav aria-label="Secciones">
+<a href="#proyectos">Proyectos</a>
+<a href="#elegir">Elegí tu unidad</a>
+<a href="#unidades">Buscador</a>
+<a href="#ubicacion">Ubicación</a>
+<a class="cta" href="#contacto">Contacto</a>
+</nav>
+</div></header>
+
+<main>
+<section class="band" id="inicio"><div class="in hero">
+<div>
+<p class="patio" id="pMarca">PATIO</p>
+<p class="by" id="pSub">BY JOIN</p>
+<h1 id="pTit">La ciudad hacia adentro.</h1>
+<ul class="facts">
+<li><b id="pDir">–</b><span id="pBarrio"></span></li>
+<li><b id="pEnt">–</b><span>Entrega estimada</span></li>
+<li><b id="nDisp">–</b><span>Unidades disponibles</span></li>
+</ul>
+<div class="btns">
+<a class="btn pri" href="#elegir">Elegí tu unidad</a>
+<a class="btn" href="#unidades">Buscar por ambientes</a>
+<button class="btn" id="b360" hidden>Recorrido 360°</button>
+</div>
+</div>
+<figure class="viewer" id="viewer">
+<img id="vImg" alt="">
+<video id="vVid" muted playsinline preload="auto" hidden></video>
+<figcaption class="tag" id="vTag" hidden>Imagen conceptual</figcaption>
+<div class="vbar"><button id="vPrev" aria-label="Vista anterior">←</button><div class="tabs" id="vTabs"></div><button id="vNext" aria-label="Vista siguiente">→</button></div>
+</figure>
+</div></section>
+
+<section class="band" id="proyectos" style="padding-top:0"><div class="in">
+<div class="sh"><h2>Proyectos JOIN</h2><p class="mut" style="margin:0">Los edificios se suman al showroom a medida que cargamos su información.</p></div>
+<div class="scroll"><div class="projs" id="projs"></div></div>
+</div></section>
+
+<section class="band dark" id="elegir"><div class="in">
+<div class="sh"><h2>Elegí piso y unidad.</h2><p style="margin:0">Tocá una unidad en el corte del edificio o un piso para ver su planta.</p></div>
+<div class="sel">
+<div>
+<svg id="bld" viewBox="0 0 1000 640" role="img" aria-label="Corte esquemático del edificio con unidades por piso"></svg>
+<div class="legend"><span><i style="background:var(--ult)"></i>Disponible</span><span><i style="background:var(--hor)"></i>Reservada</span><span><i style="background:#2c2c2a;border:1px solid #555"></i>Vendida</span><span class="mut">Esquema, no a escala.</span></div>
+</div>
+<div class="panel">
+<div class="floors" id="floors" role="group" aria-label="Pisos"></div>
+<h3 id="ftitle"></h3>
+<svg id="plan" viewBox="0 0 680 220" role="img" aria-label="Planta del piso"></svg>
+<ul class="ulist" id="flist"></ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="unidades"><div class="in">
+<div class="sh"><h2>Buscador de unidades</h2><p class="note" style="margin:0" id="dataNote"></p></div>
+<div class="fbar">
+<label>Ambientes<div class="seg" id="fAmb"><button data-v="0" class="on">Todos</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></label>
+<label for="fOr">Orientación<select id="fOr"><option value="">Todas</option><option>Frente</option><option>Patio</option></select></label>
+<label for="fSort">Ordenar<select id="fSort"><option value="p">Piso</option><option value="m">Superficie</option><option value="$">Precio</option></select></label>
+<label class="chk"><input type="checkbox" id="fDisp" checked>Solo disponibles</label>
+<span class="mut" id="fCount" style="margin-left:auto;font-size:15px"></span>
+</div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="comparar" style="background:var(--soft)"><div class="in">
+<div class="sh"><h2>Comparar</h2><p class="mut" style="margin:0" id="cmpHint"></p></div>
+<div id="cmp"></div>
+</div></section>
+
+<section class="band" id="proyecto"><div class="in">
+<div class="sh"><h2>Otra manera de estar en la ciudad.</h2></div>
+<div class="info">
+<div><h3>El edificio</h3><p style="margin-top:10px" id="pDesc"></p><p class="note" id="pConc" hidden>Imágenes conceptuales.</p></div>
+<div><h3>Amenities</h3><ul style="margin-top:10px" id="pAmen"></ul></div>
+<div><h3>Avance</h3><div class="steps" id="pAv"></div>
+<div class="btns" style="margin-top:18px"><a class="btn" id="pBro" target="_blank" rel="noopener">Descargar brochure</a></div></div>
+</div>
+</div></section>
+
+<section class="band" id="ubicacion" style="padding-top:0"><div class="in mapw">
+<div id="map" role="region" aria-label="Mapa"></div>
+<div>
+<h2 id="mTit">Almagro.</h2>
+<p style="margin-top:14px" id="mDir"></p>
+<div class="btns"><a class="btn" id="mOpen" target="_blank" rel="noopener">Abrir en Google Maps</a><button class="btn" id="mSV" hidden>Ver Street View</button></div>
+<p class="note" id="mNote" style="margin-top:14px" hidden>Ubicación aproximada.</p>
+</div>
+</div></section>
+
+<section class="band dark"><div class="in mani">
+<figure class="ph"><img src="assets/img/patio-2.jpg" alt="Galería de hormigón con plantas junto al patio" loading="lazy"><figcaption class="tag" style="background:var(--cru);color:var(--car)">Imagen conceptual</figcaption></figure>
+<div>
+<blockquote>Creemos en la ciudad como territorio de posibilidades. Entendemos la arquitectura como una herramienta de transformación: no para imponer maneras de vivir, sino para multiplicarlas.</blockquote>
+<p style="margin-top:24px;font-weight:700">JOIN. Habitar lo que viene.</p>
+</div>
+</div></section>
+
+<section class="band" id="contacto"><div class="in ct">
+<div>
+<h2>Hablemos.</h2>
+<p style="margin-top:16px">Coordiná una visita o pedí la ficha completa de una unidad.</p>
+<ul class="facts" style="margin-top:22px">
+<li><b><a id="cWa" style="text-decoration:none" target="_blank" rel="noopener"></a></b><span>WhatsApp</span></li>
+<li><b style="font-size:18px"><a id="cEm" style="text-decoration:none"></a></b><span>Email</span></li>
+</ul>
+</div>
+<form id="form">
+<label for="cName">Nombre<input id="cName" name="nombre" required autocomplete="name"></label>
+<label for="cMail">Email<input id="cMail" name="email" type="email" required autocomplete="email"></label>
+<label for="cTel">Teléfono<input id="cTel" name="telefono" type="tel" autocomplete="tel"></label>
+<label for="cUnit">Unidad de interés<select id="cUnit" name="unidad"><option value="">Todavía no sé</option></select></label>
+<label for="cMsg">Mensaje<textarea id="cMsg" name="mensaje"></textarea></label>
+<button class="btn pri" type="submit" style="justify-self:start">Enviar consulta</button>
+<p id="fmsg" class="note" role="status"></p>
+</form>
+</div></section>
+</main>
+
+<footer class="band dark" style="padding-block:28px">
+<a class="logo" href="#inicio" style="color:var(--cru)"><svg fill="currentColor"><use href="#iso"/></svg>JOIN</a>
+<span>El futuro es urbano.</span>
+<span class="mut">JOIN Developers · Buenos Aires</span>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dId"></dialog>
+<dialog id="d360" aria-label="Recorrido 360°"></dialog>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+{
+ "_nota": "DATOS DE EJEMPLO. Reemplazar por la planilla real.",
+ "moneda": "USD",
+ "tipologias": {
+  "A": {
+   "nombre": "2 ambientes",
+   "ambientes": 2,
+   "cubierta": 46,
+   "semicubierta": 6,
+   "orientacion": "Frente",
+   "ancho": 6,
+   "largo": 7.8,
+   "ambientesPlano": [
+    [
+     "Estar · comedor",
+     0,
+     0,
+     6,
+     3.8
+    ],
+    [
+     "Dormitorio",
+     0,
+     3.8,
+     3.4,
+     4
+    ],
+    [
+     "Baño",
+     3.4,
+     3.8,
+     2.6,
+     1.9
+    ],
+    [
+     "Cocina",
+     3.4,
+     5.7,
+     2.6,
+     2.1
+    ],
+    [
+     "Balcón",
+     0,
+     -1.3,
+     6,
+     1.3
+    ]
+   ],
+   "plano": ""
+  },
+  "B": {
+   "nombre": "Monoambiente",
+   "ambientes": 1,
+   "cubierta": 31,
+   "semicubierta": 4,
+   "orientacion": "Frente",
+   "ancho": 4.6,
+   "largo": 6.8,
+   "ambientesPlano": [
+    [
+     "Estar · dormir",
+     0,
+     0,
+     4.6,
+     4.4
+    ],
+    [
+     "Cocina",
+     0,
+     4.4,
+     2.4,
+     2.4
+    ],
+    [
+     "Baño",
+     2.4,
+     4.4,
+     2.2,
+     2.4
+    ],
+    [
+     "Balcón",
+     0,
+     -1,
+     4.6,
+     1
+    ]
+   ],
+   "plano": ""
+  },
+  "C": {
+   "nombre": "3 ambientes",
+   "ambientes": 3,
+   "cubierta": 68,
+   "semicubierta": 8,
+   "orientacion": "Patio",
+   "ancho": 8,
+   "largo": 8.6,
+   "ambientesPlano": [
+    [
+     "Estar · comedor",
+     0,
+     0,
+     5,
+     4.4
+    ],
+    [
+     "Cocina",
+     5,
+     0,
+     3,
+     4.4
+    ],
+    [
+     "Dormitorio principal",
+     0,
+     4.4,
+     3.6,
+     4.2
+    ],
+    [
+     "Baño",
+     3.6,
+     4.4,
+     1.8,
+     2.1
+    ],
+    [
+     "Toilette",
+     3.6,
+     6.5,
+     1.8,
+     2.1
+    ],
+    [
+     "Dormitorio",
+     5.4,
+     4.4,
+     2.6,
+     4.2
+    ],
+    [
+     "Balcón al patio",
+     0,
+     -1.4,
+     8,
+     1.4
+    ]
+   ],
+   "plano": ""
+  },
+  "D": {
+   "nombre": "2 ambientes",
+   "ambientes": 2,
+   "cubierta": 50,
+   "semicubierta": 6,
+   "orientacion": "Patio",
+   "ancho": 6.4,
+   "largo": 8,
+   "ambientesPlano": [
+    [
+     "Estar · comedor",
+     0,
+     0,
+     6.4,
+     3.9
+    ],
+    [
+     "Dormitorio",
+     0,
+     3.9,
+     3.6,
+     4.1
+    ],
+    [
+     "Baño",
+     3.6,
+     3.9,
+     2.8,
+     2
+    ],
+    [
+     "Cocina",
+     3.6,
+     5.9,
+     2.8,
+     2.1
+    ],
+    [
+     "Balcón al patio",
+     0,
+     -1.3,
+     6.4,
+     1.3
+    ]
+   ],
+   "plano": ""
+  },
+  "AT": {
+   "nombre": "3 ambientes con terraza",
+   "ambientes": 3,
+   "cubierta": 72,
+   "semicubierta": 30,
+   "orientacion": "Frente",
+   "ancho": 8,
+   "largo": 9,
+   "ambientesPlano": [
+    [
+     "Estar · comedor",
+     0,
+     0,
+     5.2,
+     4.6
+    ],
+    [
+     "Cocina",
+     5.2,
+     0,
+     2.8,
+     4.6
+    ],
+    [
+     "Dormitorio principal",
+     0,
+     4.6,
+     3.8,
+     4.4
+    ],
+    [
+     "Baño",
+     3.8,
+     4.6,
+     1.8,
+     2.2
+    ],
+    [
+     "Toilette",
+     3.8,
+     6.8,
+     1.8,
+     2.2
+    ],
+    [
+     "Dormitorio",
+     5.6,
+     4.6,
+     2.4,
+     4.4
+    ],
+    [
+     "Terraza propia",
+     0,
+     -3.6,
+     8,
+     3.6
+    ]
+   ],
+   "plano": ""
+  },
+  "CT": {
+   "nombre": "2 ambientes con terraza",
+   "ambientes": 2,
+   "cubierta": 52,
+   "semicubierta": 24,
+   "orientacion": "Patio",
+   "ancho": 6.4,
+   "largo": 8,
+   "ambientesPlano": [
+    [
+     "Estar · comedor",
+     0,
+     0,
+     6.4,
+     3.9
+    ],
+    [
+     "Dormitorio",
+     0,
+     3.9,
+     3.6,
+     4.1
+    ],
+    [
+     "Baño",
+     3.6,
+     3.9,
+     2.8,
+     2
+    ],
+    [
+     "Cocina",
+     3.6,
+     5.9,
+     2.8,
+     2.1
+    ],
+    [
+     "Terraza propia",
+     0,
+     -3.2,
+     6.4,
+     3.2
+    ]
+   ],
+   "plano": ""
+  }
+ },
+ "unidades": [
+  {
+   "id": "1A",
+   "piso": 1,
+   "letra": "A",
+   "tipologia": "A",
+   "estado": "vendida",
+   "precio": 132000,
+   "tour360": ""
+  },
+  {
+   "id": "1B",
+   "piso": 1,
+   "letra": "B",
+   "tipologia": "B",
+   "estado": "vendida",
+   "precio": 89000,
+   "tour360": ""
+  },
+  {
+   "id": "1C",
+   "piso": 1,
+   "letra": "C",
+   "tipologia": "C",
+   "estado": "disponible",
+   "precio": 194000,
+   "tour360": ""
+  },
+  {
+   "id": "1D",
+   "piso": 1,
+   "letra": "D",
+   "tipologia": "D",
+   "estado": "disponible",
+   "precio": 143000,
+   "tour360": ""
+  },
+  {
+   "id": "2A",
+   "piso": 2,
+   "letra": "A",
+   "tipologia": "A",
+   "estado": "vendida",
+   "precio": 134000,
+   "tour360": ""
+  },
+  {
+   "id": "2B",
+   "piso": 2,
+   "letra": "B",
+   "tipologia": "B",
+   "estado": "vendida",
+   "precio": 90000,
+   "tour360": ""
+  },
+  {
+   "id": "2C",
+   "piso": 2,
+   "letra": "C",
+   "tipologia": "C",
+   "estado": "disponible",
+   "precio": 197000,
+   "tour360": ""
+  },
+  {
+   "id": "2D",
+   "piso": 2,
+   "letra": "D",
+   "tipologia": "D",
+   "estado": "reservada",
+   "precio": 145000,
+   "tour360": ""
+  },
+  {
+   "id": "3A",
+   "piso": 3,
+   "letra": "A",
+   "tipologia": "A",
+   "estado": "disponible",
+   "precio": 136000,
+   "tour360": ""
+  },
+  {
+   "id": "3B",
+   "piso": 3,
+   "letra": "B",
+   "tipologia": "B",
+   "estado": "disponible",
+   "precio": 91000,
+   "tour360": ""
+  },
+  {
+   "id": "3C",
+   "piso": 3,
+   "letra": "C",
+   "tipologia": "C",
+   "estado": "vendida",
+   "precio": 199000,
+   "tour360": ""
+  },
+  {
+   "id": "3D",
+   "piso": 3,
+   "letra": "D",
+   "tipologia": "D",
+   "estado": "disponible",
+   "precio": 147000,
+   "tour360": ""
+  },
+  {
+   "id": "4A",
+   "piso": 4,
+   "letra": "A",
+   "tipologia": "A",
+   "estado": "vendida",
+   "precio": 138000,
+   "tour360": ""
+  },
+  {
+   "id": "4B",
+   "piso": 4,
+   "letra": "B",
+   "tipologia": "B",
+   "estado": "disponible",
+   "precio": 93000,
+   "tour360": ""
+  },
+  {
+   "id": "4C",
+   "piso": 4,
+   "letra": "C",
+   "tipologia": "C",
+   "estado": "reservada",
+   "precio": 202000,
+   "tour360": ""
+  },
+  {
+   "id": "4D",
+   "piso": 4,
+   "letra": "D",
+   "tipologia": "D",
+   "estado": "disponible",
+   "precio": 149000,
+   "tour360": ""
+  },
+  {
+   "id": "5A",
+   "piso": 5,
+   "letra": "A",
+   "tipologia": "A",
+   "estado": "reservada",
+   "precio": 140000,
+   "tour360": ""
+  },
+  {
+   "id": "5B",
+   "piso": 5,
+   "letra": "B",
+   "tipologia": "B",
+   "estado": "vendida",
+   "precio": 94000,
+   "tour360": ""
+  },
+  {
+   "id": "5C",
+   "piso": 5,
+   "letra": "C",
+   "tipologia": "C",
+   "estado": "disponible",
+   "precio": 205000,
+   "tour360": ""
+  },
+  {
+   "id": "5D",
+   "piso": 5,
+   "letra": "D",
+   "tipologia": "D",
+   "estado": "disponible",
+   "precio": 151000,
+   "tour360": ""
+  },
+  {
+   "id": "6A",
+   "piso": 6,
+   "letra": "A",
+   "tipologia": "A",
+   "estado": "disponible",
+   "precio": 142000,
+   "tour360": ""
+  },
+  {
+   "id": "6B",
+   "piso": 6,
+   "letra": "B",
+   "tipologia": "B",
+   "estado": "disponible",
+   "precio": 95000,
+   "tour360": ""
+  },
+  {
+   "id": "6C",
+   "piso": 6,
+   "letra": "C",
+   "tipologia": "C",
+   "estado": "disponible",
+   "precio": 208000,
+   "tour360": ""
+  },
+  {
+   "id": "6D",
+   "piso": 6,
+   "letra": "D",
+   "tipologia": "D",
+   "estado": "vendida",
+   "precio": 153000,
+   "tour360": ""
+  },
+  {
+   "id": "7A",
+   "piso": 7,
+   "letra": "A",
+   "tipologia": "AT",
+   "estado": "reservada",
+   "precio": 255000,
+   "tour360": ""
+  },
+  {
+   "id": "7C",
+   "piso": 7,
+   "letra": "C",
+   "tipologia": "CT",
+   "estado": "disponible",
+   "precio": 187000,
+   "tour360": ""
+  }
+ ]
+}
