@@ -92,7 +92,8 @@ if (HOME) {
   const H = C.inicio || {};
   img.src = H.imagen || 'assets/img/inicio.jpg'; img.alt = 'PATIO by JOIN';
   $('pNom').hidden = true; $('pTit').textContent = H.titular || 'El futuro es urbano.';
-  document.querySelector('#inicio .facts').hidden = true;
+  const F = H.datos || [['Elegí dónde', 'CABA'], ['Elegí cuándo', 'Entrega estimada'], ['+ de 100', 'Unidades disponibles']];
+  [['pDir', 'pBarrio'], ['pEnt', null], ['nDisp', 'nDispL']].forEach(([a, b], i) => { $(a).textContent = F[i][0]; (b ? $(b) : $(a).nextElementSibling).textContent = F[i][1]; });
   document.querySelector('#inicio .btns').innerHTML = '<a class="btn pri" href="#proyectos">Ver proyectos</a>';
 }
 const gT = $('gTrack');
