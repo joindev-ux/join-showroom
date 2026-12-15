@@ -1,0 +1,644 @@
+{
+ "_nota": "Tipologías y superficies: brochure y fichas de Crámer 3600. Precios y disponibilidad: pendientes.",
+ "moneda": "USD",
+ "tipologias": {
+  "LA": {
+   "nombre": "Local comercial",
+   "ambientes": 0,
+   "orientacion": "Frente",
+   "exteriorTipo": "Vereda",
+   "caracteristicas": [
+    "Baño",
+    "Cocina",
+    "Sector interior con mesas",
+    "Sector exterior sobre vereda"
+   ],
+   "plano": "assets/planos/cramer/ficha-local.jpg",
+   "nota": "",
+   "ambientesPlano": [
+    [
+     "Salón",
+     0,
+     0,
+     7.7,
+     2.8
+    ],
+    [
+     "Cocina",
+     7.7,
+     0,
+     2.5,
+     1.5
+    ],
+    [
+     "Baño",
+     7.7,
+     1.5,
+     2.5,
+     1.3
+    ]
+   ],
+   "ancho": 10.2,
+   "largo": 2.8
+  },
+  "PB": {
+   "nombre": "3 ambientes con patio",
+   "ambientes": 3,
+   "orientacion": "Contrafrente",
+   "exteriorTipo": "Patio",
+   "caracteristicas": [
+    "2 dormitorios",
+    "2 baños completos",
+    "Toilette",
+    "Cocina",
+    "Estar",
+    "Patio"
+   ],
+   "plano": "assets/planos/cramer/ficha-pb-b.jpg",
+   "nota": "",
+   "ambientesPlano": [
+    [
+     "Estar · comedor",
+     0,
+     0,
+     5,
+     4.4
+    ],
+    [
+     "Cocina",
+     5,
+     0,
+     3,
+     4.4
+    ],
+    [
+     "Dormitorio principal",
+     0,
+     4.4,
+     3.6,
+     4.2
+    ],
+    [
+     "Baño",
+     3.6,
+     4.4,
+     1.8,
+     2.1
+    ],
+    [
+     "Toilette",
+     3.6,
+     6.5,
+     1.8,
+     2.1
+    ],
+    [
+     "Dormitorio",
+     5.4,
+     4.4,
+     2.6,
+     4.2
+    ],
+    [
+     "Balcón al jardín",
+     0,
+     -1.4,
+     8,
+     1.4
+    ]
+   ],
+   "ancho": 8,
+   "largo": 8.6
+  },
+  "A": {
+   "nombre": "Studio",
+   "ambientes": 1,
+   "orientacion": "Frente",
+   "exteriorTipo": "Balcón",
+   "caracteristicas": [
+    "Dormitorio",
+    "Baño completo",
+    "Cocina",
+    "Estar",
+    "Balcón"
+   ],
+   "plano": "assets/planos/cramer/ficha-a.jpg",
+   "nota": "",
+   "ambientesPlano": [
+    [
+     "Estar · dormir",
+     0,
+     0,
+     4.6,
+     4.4
+    ],
+    [
+     "Cocina",
+     0,
+     4.4,
+     2.4,
+     2.4
+    ],
+    [
+     "Baño",
+     2.4,
+     4.4,
+     2.2,
+     2.4
+    ],
+    [
+     "Balcón",
+     0,
+     -1,
+     4.6,
+     1
+    ]
+   ],
+   "ancho": 4.6,
+   "largo": 6.8
+  },
+  "B": {
+   "nombre": "2 ambientes",
+   "ambientes": 2,
+   "orientacion": "Frente",
+   "exteriorTipo": "Balcón",
+   "caracteristicas": [
+    "Dormitorio",
+    "Baño completo",
+    "Toilette",
+    "Cocina",
+    "Estar",
+    "Balcón"
+   ],
+   "plano": "assets/planos/cramer/ficha-b.jpg",
+   "nota": "",
+   "ambientesPlano": [
+    [
+     "Estar · comedor",
+     0,
+     0,
+     6.4,
+     3.9
+    ],
+    [
+     "Dormitorio",
+     0,
+     3.9,
+     3.6,
+     4.1
+    ],
+    [
+     "Baño",
+     3.6,
+     3.9,
+     2.8,
+     2
+    ],
+    [
+     "Cocina",
+     3.6,
+     5.9,
+     2.8,
+     2.1
+    ],
+    [
+     "Balcón al jardín",
+     0,
+     -1.3,
+     6.4,
+     1.3
+    ]
+   ],
+   "ancho": 6.4,
+   "largo": 8
+  },
+  "C": {
+   "nombre": "2 ambientes",
+   "ambientes": 2,
+   "orientacion": "Contrafrente",
+   "exteriorTipo": "Balcón",
+   "caracteristicas": [
+    "Dormitorio",
+    "Baño completo",
+    "Toilette",
+    "Cocina",
+    "Estar",
+    "Balcón"
+   ],
+   "plano": "assets/planos/cramer/ficha-c.jpg",
+   "nota": "",
+   "ambientesPlano": [
+    [
+     "Estar · comedor",
+     0,
+     0,
+     6.4,
+     3.9
+    ],
+    [
+     "Dormitorio",
+     0,
+     3.9,
+     3.6,
+     4.1
+    ],
+    [
+     "Baño",
+     3.6,
+     3.9,
+     2.8,
+     2
+    ],
+    [
+     "Cocina",
+     3.6,
+     5.9,
+     2.8,
+     2.1
+    ],
+    [
+     "Balcón al jardín",
+     0,
+     -1.3,
+     6.4,
+     1.3
+    ]
+   ],
+   "ancho": 6.4,
+   "largo": 8
+  },
+  "A4": {
+   "nombre": "Studio con terraza",
+   "ambientes": 1,
+   "orientacion": "Frente",
+   "exteriorTipo": "Balcón y terraza",
+   "caracteristicas": [
+    "Dormitorio",
+    "Baño completo",
+    "Cocina",
+    "Estar",
+    "Balcón",
+    "Terraza propia en la azotea"
+   ],
+   "plano": "assets/planos/cramer/ficha4-a.jpg",
+   "nota": "",
+   "ambientesPlano": [
+    [
+     "Estar · dormir",
+     0,
+     0,
+     4.6,
+     4.4
+    ],
+    [
+     "Cocina",
+     0,
+     4.4,
+     2.4,
+     2.4
+    ],
+    [
+     "Baño",
+     2.4,
+     4.4,
+     2.2,
+     2.4
+    ],
+    [
+     "Balcón",
+     0,
+     -1,
+     4.6,
+     1
+    ]
+   ],
+   "ancho": 4.6,
+   "largo": 6.8
+  },
+  "B4": {
+   "nombre": "2 ambientes con terraza",
+   "ambientes": 2,
+   "orientacion": "Frente",
+   "exteriorTipo": "Balcón y terraza",
+   "caracteristicas": [
+    "Dormitorio",
+    "Baño completo",
+    "Toilette",
+    "Cocina",
+    "Estar",
+    "Balcón",
+    "Terraza propia en la azotea"
+   ],
+   "plano": "assets/planos/cramer/ficha4-b.jpg",
+   "nota": "",
+   "ambientesPlano": [
+    [
+     "Estar · comedor",
+     0,
+     0,
+     6.4,
+     3.9
+    ],
+    [
+     "Dormitorio",
+     0,
+     3.9,
+     3.6,
+     4.1
+    ],
+    [
+     "Baño",
+     3.6,
+     3.9,
+     2.8,
+     2
+    ],
+    [
+     "Cocina",
+     3.6,
+     5.9,
+     2.8,
+     2.1
+    ],
+    [
+     "Balcón al jardín",
+     0,
+     -1.3,
+     6.4,
+     1.3
+    ]
+   ],
+   "ancho": 6.4,
+   "largo": 8
+  },
+  "C4": {
+   "nombre": "2 ambientes con terraza",
+   "ambientes": 2,
+   "orientacion": "Contrafrente",
+   "exteriorTipo": "Terraza",
+   "caracteristicas": [
+    "Dormitorio",
+    "Baño completo",
+    "Toilette",
+    "Cocina",
+    "Estar",
+    "Balcón",
+    "Terraza propia en la azotea"
+   ],
+   "plano": "assets/planos/cramer/ficha4-c.jpg",
+   "nota": "",
+   "ambientesPlano": [
+    [
+     "Estar · comedor",
+     0,
+     0,
+     6.4,
+     3.9
+    ],
+    [
+     "Dormitorio",
+     0,
+     3.9,
+     3.6,
+     4.1
+    ],
+    [
+     "Baño",
+     3.6,
+     3.9,
+     2.8,
+     2
+    ],
+    [
+     "Cocina",
+     3.6,
+     5.9,
+     2.8,
+     2.1
+    ],
+    [
+     "Balcón al jardín",
+     0,
+     -1.3,
+     6.4,
+     1.3
+    ]
+   ],
+   "ancho": 6.4,
+   "largo": 8
+  }
+ },
+ "unidades": [
+  {
+   "id": "PB-A",
+   "piso": 0,
+   "letra": "A",
+   "tipologia": "LA",
+   "total": 33,
+   "cubierta": 33,
+   "exterior": null,
+   "ficha": "assets/planos/cramer/ficha-local-completa.jpg",
+   "plano": "assets/planos/cramer/ficha-local.jpg",
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": ""
+  },
+  {
+   "id": "PB-B",
+   "piso": 0,
+   "letra": "B",
+   "tipologia": "PB",
+   "total": 86,
+   "cubierta": 62,
+   "exterior": 24,
+   "lado": "contrafrente",
+   "ficha": "assets/planos/cramer/ficha-pb-b-completa.jpg",
+   "plano": "assets/planos/cramer/ficha-pb-b.jpg",
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": ""
+  },
+  {
+   "id": "1A",
+   "piso": 1,
+   "letra": "A",
+   "tipologia": "A",
+   "total": 49,
+   "cubierta": 42,
+   "exterior": 7,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha-a.jpg",
+   "ficha": "assets/planos/cramer/ficha-a-completa.jpg"
+  },
+  {
+   "id": "1B",
+   "piso": 1,
+   "letra": "B",
+   "tipologia": "B",
+   "total": 48,
+   "cubierta": 44,
+   "exterior": 4,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha-b.jpg",
+   "ficha": "assets/planos/cramer/ficha-b-completa.jpg"
+  },
+  {
+   "id": "1C",
+   "piso": 1,
+   "letra": "C",
+   "tipologia": "C",
+   "total": 52,
+   "cubierta": null,
+   "exterior": null,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha-c.jpg",
+   "ficha": "assets/planos/cramer/ficha-c-completa.jpg"
+  },
+  {
+   "id": "2A",
+   "piso": 2,
+   "letra": "A",
+   "tipologia": "A",
+   "total": 49,
+   "cubierta": 42,
+   "exterior": 7,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha-a.jpg",
+   "ficha": "assets/planos/cramer/ficha-a-completa.jpg"
+  },
+  {
+   "id": "2B",
+   "piso": 2,
+   "letra": "B",
+   "tipologia": "B",
+   "total": 48,
+   "cubierta": 44,
+   "exterior": 4,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha-b.jpg",
+   "ficha": "assets/planos/cramer/ficha-b-completa.jpg"
+  },
+  {
+   "id": "2C",
+   "piso": 2,
+   "letra": "C",
+   "tipologia": "C",
+   "total": 52,
+   "cubierta": null,
+   "exterior": null,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha-c.jpg",
+   "ficha": "assets/planos/cramer/ficha-c-completa.jpg"
+  },
+  {
+   "id": "3A",
+   "piso": 3,
+   "letra": "A",
+   "tipologia": "A",
+   "total": 49,
+   "cubierta": 42,
+   "exterior": 7,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha-a.jpg",
+   "ficha": "assets/planos/cramer/ficha-a-completa.jpg"
+  },
+  {
+   "id": "3B",
+   "piso": 3,
+   "letra": "B",
+   "tipologia": "B",
+   "total": 48,
+   "cubierta": 44,
+   "exterior": 4,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha-b.jpg",
+   "ficha": "assets/planos/cramer/ficha-b-completa.jpg"
+  },
+  {
+   "id": "3C",
+   "piso": 3,
+   "letra": "C",
+   "tipologia": "C",
+   "total": 52,
+   "cubierta": null,
+   "exterior": null,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha-c.jpg",
+   "ficha": "assets/planos/cramer/ficha-c-completa.jpg"
+  },
+  {
+   "id": "4A",
+   "piso": 4,
+   "letra": "A",
+   "tipologia": "A4",
+   "total": 91,
+   "cubierta": 42,
+   "exterior": 49,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha4-a.jpg",
+   "ficha": "assets/planos/cramer/ficha4-a-completa.jpg"
+  },
+  {
+   "id": "4B",
+   "piso": 4,
+   "letra": "B",
+   "tipologia": "B4",
+   "total": 92,
+   "cubierta": 44,
+   "exterior": 48,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha4-b.jpg",
+   "ficha": "assets/planos/cramer/ficha4-b-completa.jpg"
+  },
+  {
+   "id": "4C",
+   "piso": 4,
+   "letra": "C",
+   "tipologia": "C4",
+   "total": 94,
+   "cubierta": 52,
+   "exterior": 42,
+   "estado": "consultar",
+   "precio": null,
+   "precioContado": null,
+   "tour360": "",
+   "plano": "assets/planos/cramer/ficha4-c.jpg",
+   "ficha": "assets/planos/cramer/ficha4-c-completa.jpg"
+  }
+ ]
+}

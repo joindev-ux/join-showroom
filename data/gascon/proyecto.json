@@ -99,7 +99,10 @@
   "plantaBaja": [
    "Hall · 12 cocheras",
    "Jardín · piscina · SUM"
-  ]
+  ],
+  "jardin": true,
+  "fondoPlanta": "Vista al jardín",
+  "azotea": "Terraza · jacuzzi · parrilla"
  },
  "pagos": {
   "mostrar": true,
@@ -134,5 +137,7 @@
   "5": "assets/planos/gascon/piso-3-5.png",
   "6": "assets/planos/gascon/piso-6.png",
   "7": "assets/planos/gascon/piso-7.png"
- }
+ },
+ "subtitulo": "Otra manera de estar en la ciudad.",
+ "imagenManifiesto": "assets/img/gascon/jardin.jpg"
 }

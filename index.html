@@ -40,7 +40,7 @@
 <ul class="facts">
 <li><b id="pDir">–</b><span id="pBarrio"></span></li>
 <li><b id="pEnt">–</b><span>Entrega estimada</span></li>
-<li><b id="nDisp">–</b><span>Unidades disponibles</span></li>
+<li><b id="nDisp">–</b><span id="nDispL">Unidades disponibles</span></li>
 </ul>
 <div class="btns">
 <a class="btn pri" href="#elegir">Elegí tu unidad</a>
@@ -67,7 +67,7 @@
 <div class="sel">
 <div>
 <svg id="bld" viewBox="0 0 1000 640" role="img" aria-label="Corte esquemático del edificio con unidades por piso"></svg>
-<div class="legend"><span><i style="background:var(--ult)"></i>Disponible</span><span><i style="background:#2c2c2a;border:1px solid #555"></i>No disponible</span><span class="mut">Esquema, no a escala.</span></div>
+<div class="legend" id="legend"></div>
 </div>
 <div class="panel">
 <div class="floors" id="floors" role="group" aria-label="Pisos"></div>
@@ -97,7 +97,7 @@
 </div></section>
 
 <section class="band" id="proyecto"><div class="in">
-<div class="sh"><h2>Otra manera de estar en la ciudad.</h2></div>
+<div class="sh"><h2 id="pSubt">El proyecto.</h2></div>
 <div class="info">
 <div><h3>El edificio</h3><p style="margin-top:10px" id="pDesc"></p><p class="note" id="pConc" hidden>Imágenes conceptuales.</p></div>
 <div><h3>Amenities</h3><ul style="margin-top:10px" id="pAmen"></ul><div id="pTerm" style="margin-top:22px"></div></div>

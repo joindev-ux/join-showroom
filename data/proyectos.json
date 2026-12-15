@@ -21,7 +21,7 @@
   "barrio": "Saavedra",
   "direccion": "Av. Crámer 3600",
   "entrega": "Entrega febrero 2028",
-  "showroom": false,
+  "showroom": true,
   "estado": "En construcción",
   "unidades": 14,
   "niveles": 4,

@@ -23,7 +23,8 @@ if (C.metaPixelId) {
 let PROJ, P, D;
 try {
   PROJ = await getJSON('data/proyectos.json');
-  const slug = C.proyectoInicial || PROJ.find(p => p.showroom).slug;
+  const qp = new URLSearchParams(location.search).get('p');
+  const slug = PROJ.some(p => p.slug === qp && p.showroom) ? qp : (C.proyectoInicial || PROJ.find(p => p.showroom).slug);
   [P, D] = await Promise.all([getJSON(`data/${slug}/proyecto.json`), getJSON(`data/${slug}/unidades.json`)]);
 } catch (e) {
   document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="band">No se pudieron cargar los datos (${esc(e.message)}). Si abriste el archivo directo, usá un servidor local: ver README.</p>`);
@@ -31,10 +32,10 @@ try {
 }
 const T = D.tipologias;
 const U = D.unidades.map(u => { const t = { ...T[u.tipologia], plano: u.plano || T[u.tipologia].plano }; return { ...u, t, cub: 'cubierta' in u ? u.cubierta : t.cubierta, ext: 'exterior' in u ? u.exterior : t.exterior, tot: u.total ?? (t.cubierta + t.exterior), ppm: u.precio ? Math.round(u.precio / (u.total ?? (t.cubierta + t.exterior))) : null }; });
-const ST = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida', 'no-disponible': 'No disponible' };
+const ST = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida', 'no-disponible': 'No disponible', consultar: 'Consultar' };
 const off = u => u.estado === 'vendida' || u.estado === 'no-disponible';
-const SC = { disponible: 'var(--ult)', reservada: 'var(--hor)', vendida: '#2c2c2a', 'no-disponible': '#2c2c2a' };
-const PC = { disponible: 'p-d', reservada: 'p-r', vendida: 'p-v', 'no-disponible': 'p-v' };
+const SC = { disponible: 'var(--ult)', reservada: 'var(--hor)', vendida: '#2c2c2a', 'no-disponible': '#2c2c2a', consultar: '#5e5e5b' };
+const PC = { disponible: 'p-d', reservada: 'p-r', vendida: 'p-v', 'no-disponible': 'p-v', consultar: 'p-r' };
 const fmt = n => Number(n).toLocaleString('es-AR');
 const money = n => (D.moneda || 'USD') + ' ' + Math.round(n).toLocaleString('es-AR');
 const price = u => off(u) ? '–' : P.mostrarPrecios ? money(u.precio) : 'Consultar';
@@ -43,9 +44,15 @@ const PISOS = [...new Set(U.map(u => u.piso))].sort((a, b) => a - b);
 const waLink = txt => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`;
 
 // ---------- textos del proyecto ----------
-$('pMarca').textContent = P.marca; $('pSub').textContent = P.submarca; $('pTit').textContent = P.titular;
+$('pMarca').textContent = P.marca; if (P.marca.length > 5) $('pMarca').style.fontSize = `clamp(48px, ${Math.round(46 / P.marca.length * 10) / 10}vw, 124px)`; $('pSub').textContent = P.submarca; $('pTit').textContent = P.titular;
 $('pDir').textContent = P.direccion; $('pBarrio').textContent = `${P.barrio}, ${P.ciudad}`; $('pEnt').textContent = P.entrega;
-$('nDisp').textContent = U.filter(u => u.estado === 'disponible').length + ' de ' + U.length;
+const HAY = U.some(u => u.estado === 'disponible');
+document.title = P.nombre + ' · Showroom JOIN';
+$('nDisp').textContent = HAY ? U.filter(u => u.estado === 'disponible').length + ' de ' + U.length : U.length; $('nDispL').textContent = HAY ? 'Unidades disponibles' : 'Unidades';
+$('legend').innerHTML = [...new Set(U.map(u => u.estado))].map(e => `<span><i style="background:${SC[e]}${e !== 'disponible' ? ';border:1px solid #555' : ''}"></i>${ST[e]}</span>`).join('') + '<span class="mut">Esquema, no a escala.</span>';
+if (!HAY) { $('fDisp').checked = false; $('fDisp').closest('label').hidden = true; }
+if (P.subtitulo) $('pSubt').textContent = P.subtitulo;
+if (P.imagenManifiesto) document.querySelector('.mani img').src = P.imagenManifiesto;
 $('pDesc').textContent = P.descripcion; $('pConc').hidden = !(P.imagenesConceptuales || P.leyendaImagenes); $('pConc').textContent = P.imagenesConceptuales ? 'Imágenes conceptuales.' : (P.leyendaImagenes || '') + 's.';
 $('pAmen').innerHTML = P.amenities.map(a => `<li>${esc(a)}</li>`).join('') + (D.cocheras && P.mostrarPrecios ? `<li>Cocheras: ${money(D.cocheras.precio)} de lista, ${money(D.cocheras.precioContado)} al contado</li>` : '');
 if (P.terminaciones) $('pTerm').innerHTML = `<h3>Terminaciones</h3><ul style="margin-top:10px">${P.terminaciones.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` + (P.opcionales ? `<h3 style="margin-top:22px">Opcionales</h3><ul style="margin-top:10px">${P.opcionales.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : '');
@@ -58,7 +65,7 @@ $('cEm').textContent = C.email; $('cEm').href = 'mailto:' + C.email;
 $('cWa').addEventListener('click', () => track('contact', { canal: 'whatsapp' }));
 
 const fin = p => /finaliz|entregad/i.test(p.entrega);
-$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy">` : ''}<b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug ? 'Estás en este showroom' : fin(p) ? 'Ver fotos y ubicación' : 'Ver proyecto · showroom próximamente'}<br>${esc(p.entrega)}</span></button>`).join('');
+$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy">` : ''}<b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug ? 'Estás en este showroom' : p.showroom ? 'Ver showroom' : fin(p) ? 'Ver fotos y ubicación' : 'Ver proyecto · showroom próximamente'}<br>${esc(p.entrega)}</span></button>`).join('');
 const dP = $('dP');
 function openProj(p) {
   const addr = `${p.direccion}, ${p.barrio === 'CABA' ? '' : p.barrio + ', '}Buenos Aires, Argentina`;
@@ -71,7 +78,7 @@ function openProj(p) {
   dP.showModal(); track('view_project', { proyecto: p.slug });
 }
 dP.addEventListener('click', e => { if (e.target === dP || e.target.closest('[data-close]')) dP.close(); });
-$('projs').addEventListener('click', e => { const b = e.target.closest('.proj'); if (!b) return; if (b.dataset.slug === P.slug) location.hash = 'elegir'; else openProj(PROJ.find(p => p.slug === b.dataset.slug)); });
+$('projs').addEventListener('click', e => { const b = e.target.closest('.proj'); if (!b) return; if (b.dataset.slug === P.slug) location.hash = 'elegir'; else if (PROJ.find(p => p.slug === b.dataset.slug)?.showroom) location.href = '?p=' + encodeURIComponent(b.dataset.slug); else openProj(PROJ.find(p => p.slug === b.dataset.slug)); });
 
 // ---------- visor con transiciones en video ----------
 // Cada vista es un render fijo. Si existe un video "a>b" se reproduce al pasar de a a b
@@ -138,39 +145,41 @@ const side = u => u.lado ? (u.lado === 'frente' ? 'f' : 'c') : K.frente.includes
 let floor = PISOS[Math.min(2, PISOS.length - 1)];
 // Corte esquemático: bloque de departamentos al frente (frente + contrafrente)
 // y jardín con piscina y quincho al fondo del lote.
-const BX0 = 60, BX1 = 540, BMID = 300;
+const BX0 = 60, BX1 = K.jardin ? 540 : 940, BMID = K.jardin ? 300 : 560, TOP = Math.max(...PISOS);
 function drawBld() {
   let s = `<rect x="0" y="${G}" width="1000" height="50" fill="#2a2a28"/><text x="60" y="${G + 32}" fill="var(--hor)" font-size="16">${esc(P.direccion.split(' ')[0])} · frente</text><text x="940" y="${G + 32}" text-anchor="end" fill="var(--hor)" font-size="16">Fondo del lote</text>`;
+  if (K.jardin) {
   // jardín, piscina y quincho
   s += `<rect x="${BX1}" y="${G - 14}" width="${940 - BX1}" height="14" fill="#2f4a2b"/><rect x="${BX1 + 40}" y="${G - 12}" width="200" height="12" fill="#2f6fa8"/><text x="${BX1 + 140}" y="${G - 24}" text-anchor="middle" fill="var(--hor)" font-size="15">Jardín · piscina</text>`;
   s += `<rect x="820" y="${G - FH}" width="120" height="${FH}" fill="#222220" stroke="#3a3a38"/><text x="880" y="${G - FH / 2 + 5}" text-anchor="middle" fill="var(--hor)" font-size="15">Quincho</text>`;
   [[BX1 + 300, 2.3, 34], [BX1 + 330, 2.0, 26], [BX1 + 20, 2.6, 30]].forEach(([x, k, r], i) => s += `<rect x="${x - 4}" y="${G - FH * k}" width="8" height="${FH * k}" fill="#5b4a3a"/><circle cx="${x}" cy="${G - FH * k}" r="${r}" fill="${['#3f6b3a', '#4d7c44', '#355d31'][i]}"/>`);
+  }
   // planta baja
-  s += `<rect x="${BX0}" y="${G - FH}" width="${BX1 - BX0}" height="${FH}" fill="#222220" stroke="#3a3a38"/><text x="${(BX0 + BX1) / 2}" y="${G - FH / 2 + 5}" text-anchor="middle" fill="var(--hor)" font-size="15">${esc(K.plantaBaja[0])}</text>`;
+  if (!PISOS.includes(0)) s += `<rect x="${BX0}" y="${G - FH}" width="${BX1 - BX0}" height="${FH}" fill="#222220" stroke="#3a3a38"/><text x="${(BX0 + BX1) / 2}" y="${G - FH / 2 + 5}" text-anchor="middle" fill="var(--hor)" font-size="15">${esc(K.plantaBaja[0])}</text>`;
   for (const f of PISOS) {
     const y = G - FH * (f + 1), fl = U.filter(u => u.piso === f);
     for (const sd of ['f', 'c']) {
       const g = fl.filter(u => side(u) === sd), x0 = sd === 'f' ? BX0 : BMID, span = (sd === 'f' ? BMID - BX0 : BX1 - BMID), full = (sd === 'f' ? K.frente : K.contrafrente).length;
       const w = span / full;
       g.forEach((u, i) => {
-        const ww = g.length < full ? span * .72 : w, xx = x0 + i * w;
+        const part = g.length < full, ww = part ? (f === TOP ? span * .72 : span / g.length) : w, xx = x0 + i * (part ? ww : w);
         s += `<g class="u${f === floor ? '' : ' dim'}" tabindex="0" role="button" data-id="${esc(u.id)}" aria-label="Unidad ${esc(u.id)}, ${ST[u.estado]}"><rect x="${xx + 3}" y="${y + 3}" width="${ww - 6}" height="${FH - 6}" fill="${SC[u.estado]}"/><text x="${xx + 12}" y="${y + FH / 2 + 7}" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}" font-size="19" font-weight="800">${esc(u.id)}</text></g>`;
-        if (g.length < full) s += `<text x="${xx + ww + 4}" y="${y + FH / 2 + 5}" fill="var(--hor)" font-size="12">terraza</text>`;
+        if (g.length < full && f === TOP) s += `<text x="${xx + ww + 4}" y="${y + FH / 2 + 5}" fill="var(--hor)" font-size="12">terraza</text>`;
       });
     }
   }
-  s += `<rect x="${BX0}" y="${G - FH * (K.pisos + 1) - 22}" width="${BX1 - BX0}" height="20" fill="#222220"/><text x="${(BX0 + BX1) / 2}" y="${G - FH * (K.pisos + 1) - 7}" text-anchor="middle" fill="var(--hor)" font-size="13">Terraza · jacuzzi · parrilla</text>`;
-  [0, ...PISOS].forEach(f => s += `<g class="fl" data-f="${f}"><text x="44" y="${G - FH * (f + 1) + FH / 2 + 6}" text-anchor="end" fill="${f === floor ? '#EAE8E1' : 'var(--hor)'}" font-size="16" font-weight="${f === floor ? 800 : 400}">${f === 0 ? 'PB' : f}</text></g>`);
+  s += `<rect x="${BX0}" y="${G - FH * (K.pisos + 1) - 22}" width="${BX1 - BX0}" height="20" fill="#222220"/><text x="${(BX0 + BX1) / 2}" y="${G - FH * (K.pisos + 1) - 7}" text-anchor="middle" fill="var(--hor)" font-size="13">${esc(K.azotea || '')}</text>`;
+  [...new Set([0, ...PISOS])].forEach(f => s += `<g class="fl" data-f="${f}"><text x="44" y="${G - FH * (f + 1) + FH / 2 + 6}" text-anchor="end" fill="${f === floor ? '#EAE8E1' : 'var(--hor)'}" font-size="16" font-weight="${f === floor ? 800 : 400}">${f === 0 ? 'PB' : f}</text></g>`);
   $('bld').innerHTML = s;
 }
 
 // ---------- planta del piso ----------
 function drawFloor() {
-  $('floors').innerHTML = PISOS.map(f => `<button data-f="${f}" class="${f === floor ? 'on' : ''}" aria-pressed="${f === floor}">${f}</button>`).join('');
-  $('ftitle').textContent = 'Piso ' + floor;
+  $('floors').innerHTML = PISOS.map(f => `<button data-f="${f}" class="${f === floor ? 'on' : ''}" aria-pressed="${f === floor}">${f === 0 ? 'PB' : f}</button>`).join('');
+  $('ftitle').textContent = floor === 0 ? 'Planta baja' : 'Piso ' + floor;
   const fl = U.filter(u => u.piso === floor);
   let s = `<text x="10" y="214" fill="var(--hor)" font-size="13">← Calle</text><rect x="200" y="20" width="44" height="180" fill="#2a2a28"/><text x="222" y="114" fill="var(--hor)" font-size="12" text-anchor="middle" transform="rotate(-90 222 110)">Escalera · ascensor</text>`;
-  s += `<rect x="440" y="20" width="230" height="180" fill="#1d2a1b"/><rect x="470" y="70" width="140" height="56" fill="#2f6fa8"/><rect x="620" y="40" width="44" height="140" fill="#2a2a28"/><text x="540" y="160" text-anchor="middle" fill="var(--hor)" font-size="13">Vista al jardín</text>`;
+  s += `${K.jardin ? '<rect x="440" y="20" width="230" height="180" fill="#1d2a1b"/><rect x="470" y="70" width="140" height="56" fill="#2f6fa8"/><rect x="620" y="40" width="44" height="140" fill="#2a2a28"/>' : '<rect x="440" y="20" width="230" height="180" fill="#222220"/>'}<text x="540" y="160" text-anchor="middle" fill="var(--hor)" font-size="13">${esc(K.fondoPlanta || '')}</text>`;
   for (const sd of ['f', 'c']) {
     const g = fl.filter(u => side(u) === sd), x = sd === 'f' ? 20 : 244, w = sd === 'f' ? 180 : 196;
     const tot = g.reduce((a, u) => a + u.tot, 0); let y = 20;
@@ -189,7 +198,7 @@ const saveCmp = () => { try { localStorage.setItem('join-cmp-' + P.slug, JSON.st
 function card(u) {
   const on = cmp.includes(u.id);
   return `<article class="card${off(u) ? ' sold' : ''}"><div class="top"><span class="id">${esc(u.id)}</span><span class="pill ${PC[u.estado]}">${ST[u.estado]}</span></div>${unitPlan(u.t, false)}
-  <div><b>${esc(u.t.nombre)}</b><div class="mut" style="font-size:15px">Piso ${u.piso} · ${esc(u.t.orientacion)}</div></div>
+  <div><b>${esc(u.t.nombre)}</b><div class="mut" style="font-size:15px">${u.piso === 0 ? 'Planta baja' : 'Piso ' + u.piso} · ${esc(u.t.orientacion)}</div></div>
   <div class="row"><span>Superficie total</span><b>${fmt(u.tot)} m²</b></div><div class="row"><span>Precio</span><span>${price(u)}</span></div>
   <div class="acts"><button class="pri" data-open="${esc(u.id)}">Ver unidad</button><button class="${on ? 'on' : ''}" data-cmp="${esc(u.id)}" aria-pressed="${on}">${on ? 'Comparando' : 'Comparar'}</button></div></article>`;
 }
@@ -238,7 +247,7 @@ function openUnit(id) {
   const i = U.indexOf(u), on = cmp.includes(id), prev = U[(i - 1 + U.length) % U.length], next = U[(i + 1) % U.length];
   dlg.innerHTML = `<div class="dl"><div class="pl">${unitPlan(u.t, true)}</div><div class="tx">
   <div class="hd"><div><span class="id" id="dId">${esc(u.id)}</span><div style="margin-top:8px"><span class="pill ${PC[u.estado]}">${ST[u.estado]}</span></div></div><button class="x" data-close aria-label="Cerrar">×</button></div>
-  <h3>${esc(u.t.nombre)} · Piso ${u.piso}</h3>
+  <h3>${esc(u.t.nombre)} · ${u.piso === 0 ? 'Planta baja' : 'Piso ' + u.piso}</h3>
   <table class="spec"><tr><td>Orientación</td><td>${esc(u.t.orientacion)}</td></tr>${u.cub != null && u.cub !== u.tot ? `<tr><td>Superficie cubierta</td><td>${fmt(u.cub)} m²</td></tr>` : ''}${u.ext != null ? `<tr><td>${esc(u.t.exteriorTipo)}</td><td>${fmt(u.ext)} m²</td></tr>` : ''}<tr><td>Superficie total</td><td>${fmt(u.tot)} m²</td></tr><tr><td>Precio de lista</td><td>${off(u) ? 'No disponible' : price(u)}</td></tr>${!off(u) && u.precioContado && P.mostrarPrecios ? `<tr><td>Contado${P.pagos?.descuentoContado ? ' (' + P.pagos.descuentoContado + '% off)' : ''}</td><td>${money(u.precioContado)}</td></tr>` : ''}</table>
   ${u.t.caracteristicas ? `<p style="margin:0">${u.t.caracteristicas.map(esc).join(' · ')}</p>` : ''}${u.t.nota ? `<p class="note" style="margin:0">${esc(u.t.nota)}</p>` : ''}
   ${simHTML(u)}
@@ -268,8 +277,9 @@ document.addEventListener('keydown', e => {
 });
 $('bld').addEventListener('mouseover', e => { const g = e.target.closest('.u'); if (g) { const f = byId(g.dataset.id).piso; if (f !== floor) setFloor(f); } });
 $('fAmb').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; amb = +b.dataset.v; [...e.currentTarget.children].forEach(x => x.classList.toggle('on', x === b)); drawGrid(); });
-$('fPlano').addEventListener('click', e => openImg(e.currentTarget.dataset.src, `Plano · piso ${floor}`));
-if (P.plantas?.['0']) { $('pbPlano').hidden = false; $('pbPlano').addEventListener('click', () => openImg(P.plantas['0'], 'Plano · planta baja')); }
+$('fPlano').addEventListener('click', e => openImg(e.currentTarget.dataset.src, floor === 0 ? 'Plano · planta baja' : `Plano · piso ${floor}`));
+if (P.plantas?.azotea) { $('pbPlano').hidden = false; $('pbPlano').textContent = 'Azotea'; $('pbPlano').addEventListener('click', () => openImg(P.plantas.azotea, 'Plano · azotea')); }
+else if (P.plantas?.['0'] && !PISOS.includes(0)) { $('pbPlano').hidden = false; $('pbPlano').addEventListener('click', () => openImg(P.plantas['0'], 'Plano · planta baja')); }
 ['fOr', 'fSort', 'fDisp'].forEach(id => $(id).addEventListener('change', drawGrid));
 
 // ---------- mapa ----------
@@ -278,7 +288,7 @@ $('mTit').textContent = P.barrio + '.'; $('mDir').textContent = addr;
 $('mOpen').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
 $('mNote').hidden = !P.ubicacion?.aproximada;
 const MAP_STYLE = [{ elementType: 'geometry', stylers: [{ color: '#EAE8E1' }] }, { elementType: 'labels.text.fill', stylers: [{ color: '#151515' }] }, { elementType: 'labels.text.stroke', stylers: [{ color: '#EAE8E1' }] }, { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#ffffff' }] }, { featureType: 'road.arterial', elementType: 'geometry', stylers: [{ color: '#d6d4cc' }] }, { featureType: 'water', stylers: [{ color: '#A6A6A3' }] }, { featureType: 'poi', elementType: 'labels.icon', stylers: [{ saturation: -100 }] }, { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#cfd6c4' }] }, { featureType: 'transit', elementType: 'labels.icon', stylers: [{ saturation: -100 }] }];
-if (C.mapsKey) {
+if (C.mapsKey && P.ubicacion?.lat) {
   window.__joinMap = () => {
     const pos = { lat: P.ubicacion.lat, lng: P.ubicacion.lng };
     const map = new google.maps.Map($('map'), { center: pos, zoom: 16, styles: MAP_STYLE, disableDefaultUI: true, zoomControl: true, streetViewControl: true });
