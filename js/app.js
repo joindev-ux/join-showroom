@@ -81,39 +81,26 @@ dP.addEventListener('click', e => { if (e.target === dP || e.target.closest('[da
 $('projs').addEventListener('click', e => { const b = e.target.closest('.proj'); if (!b) return; if (b.dataset.slug === P.slug) location.hash = 'elegir'; else if (PROJ.find(p => p.slug === b.dataset.slug)?.showroom) location.href = '?p=' + encodeURIComponent(b.dataset.slug); else openProj(PROJ.find(p => p.slug === b.dataset.slug)); });
 
 // ---------- visor con transiciones en video ----------
-// Cada vista es un render fijo. Si existe un video "a>b" se reproduce al pasar de a a b
-// y al terminar queda el render de b. Sin video, se hace un fundido.
-const V = P.vistas, img = $('vImg'), vid = $('vVid');
-let cur = 0, busy = false;
+// Imagen fija del edificio en la portada y galería de todo el ancho debajo de los proyectos.
+const V = P.vistas, img = $('vImg');
 $('vTag').hidden = !(P.imagenesConceptuales || P.leyendaImagenes); $('vTag').textContent = P.imagenesConceptuales ? 'Imagen conceptual' : (P.leyendaImagenes || '');
-$('vTabs').innerHTML = V.map((v, i) => `<button data-i="${i}">${esc(v.titulo)}</button>`).join('');
-function paintTabs() { [...$('vTabs').children].forEach((b, i) => { b.classList.toggle('on', i === cur); b.setAttribute('aria-pressed', i === cur); }); img.alt = V[cur].titulo; }
-img.src = V[0].imagen; paintTabs();
-V.forEach(v => { const i = new Image(); i.src = v.imagen; });
-async function goView(to) {
-  to = (to + V.length) % V.length;
-  if (busy || to === cur) return;
-  busy = true;
-  const src = P.transiciones?.[V[cur].id + '>' + V[to].id];
-  const target = V[to];
-  cur = to; paintTabs();
-  if (src && !reduce) {
-    try {
-      vid.src = src; vid.hidden = false; vid.currentTime = 0;
-      await vid.play();
-      img.src = target.imagen;
-      await new Promise(r => vid.addEventListener('ended', r, { once: true }));
-      vid.hidden = true; busy = false; return;
-    } catch (e) { vid.hidden = true; }
-  }
-  img.classList.add('fade');
-  setTimeout(() => { img.src = target.imagen; img.classList.remove('fade'); busy = false; }, reduce ? 0 : 300);
+const fach = V.find(v => /fachada/i.test(v.id + ' ' + v.titulo)) || V[0];
+img.src = P.imagenPortada || fach.imagen; img.alt = P.nombre + ' · ' + fach.titulo;
+const gT = $('gTrack');
+gT.innerHTML = V.map((v, i) => `<figure data-i="${i}"><img src="${esc(v.imagen)}" alt="${esc(v.titulo)}" loading="${i < 2 ? 'eager' : 'lazy'}"><figcaption>${esc(v.titulo)}</figcaption></figure>`).join('');
+const gStep = d => { const f = gT.querySelector('figure'); gT.scrollBy({ left: d * (f ? f.offsetWidth + 12 : 600), behavior: reduce ? 'auto' : 'smooth' }); };
+$('gPrev').addEventListener('click', () => gStep(-1));
+$('gNext').addEventListener('click', () => gStep(1));
+gT.addEventListener('keydown', e => { if (e.key === 'ArrowRight') gStep(1); if (e.key === 'ArrowLeft') gStep(-1); });
+const gUpd = () => { const f = gT.querySelector('figure'); const i = f ? Math.round(gT.scrollLeft / (f.offsetWidth + 12)) : 0; $('gCount').textContent = `${Math.min(i + 1, V.length)} / ${V.length} · ${P.leyendaImagenes || 'Imágenes ilustrativas'}`; };
+gT.addEventListener('scroll', gUpd, { passive: true }); gUpd();
+gT.addEventListener('click', e => { const f = e.target.closest('figure'); if (f) openPic(+f.dataset.i); });
+function openPic(i) {
+  i = (i + V.length) % V.length;
+  d360.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px"><b>${esc(V[i].titulo)}</b><span><button class="x" data-pic="${i - 1}" aria-label="Anterior">←</button> <button class="x" data-pic="${i + 1}" aria-label="Siguiente">→</button> <button class="x" data-close aria-label="Cerrar">×</button></span></div><img src="${esc(V[i].imagen)}" alt="${esc(V[i].titulo)}" style="display:block;width:100%;max-height:80vh;object-fit:contain;background:#151515">`;
+  if (!d360.open) d360.showModal();
 }
-$('vTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) goView(+b.dataset.i); });
-$('vPrev').addEventListener('click', () => goView(cur - 1));
-$('vNext').addEventListener('click', () => goView(cur + 1));
-$('viewer').addEventListener('keydown', e => { if (e.key === 'ArrowRight') goView(cur + 1); if (e.key === 'ArrowLeft') goView(cur - 1); });
-if (V.length < 2) document.querySelector('.vbar').hidden = true;
+$('d360').addEventListener('click', e => { const b = e.target.closest('[data-pic]'); if (b) openPic(+b.dataset.pic); });
 
 // ---------- planos en grande ----------
 function openImg(src, title) {

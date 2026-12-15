@@ -19,7 +19,7 @@
   {
    "id": "fachada",
    "titulo": "Fachada",
-   "imagen": "assets/img/cramer/fachada-4x3.jpg"
+   "imagen": "assets/img/cramer/fachada.jpg"
   },
   {
    "id": "fachada-detalle",
@@ -29,7 +29,7 @@
   {
    "id": "aerea",
    "titulo": "Terrazas",
-   "imagen": "assets/img/cramer/aerea-4x3.jpg"
+   "imagen": "assets/img/cramer/aerea.jpg"
   },
   {
    "id": "living-1",
@@ -39,7 +39,7 @@
   {
    "id": "living-2",
    "titulo": "Living y comedor",
-   "imagen": "assets/img/cramer/living-2-4x3.jpg"
+   "imagen": "assets/img/cramer/living-2.jpg"
   },
   {
    "id": "terraza",
@@ -200,5 +200,6 @@
     }
    }
   }
- }
+ },
+ "imagenPortada": "assets/img/cramer/fachada.jpg"
 }

@@ -34,7 +34,14 @@ y abrir http://localhost:8000
 - **360°:** pegá la URL de embed de Kuula (u otro visor) en `tour360` del proyecto o de cada unidad.
 - **Brochure:** ruta del PDF en `brochure`.
 
-## Transiciones en video
+## Portada y galería
+
+La portada muestra una imagen fija del edificio (`imagenPortada` en proyecto.json). Debajo de la tira de proyectos hay una galería de todo el ancho con las imágenes de `vistas`; cada una se abre en grande al tocarla.
+
+## Transiciones en video (en pausa)
+
+El visor con transiciones se reemplazó por la portada fija y la galería (dic 2026). El texto siguiente queda como referencia si se vuelve a usar.
+
 
 Cada vista de `vistas` es un render fijo. Al pasar de una vista a otra se reproduce el video `transiciones["origen>destino"]` y al terminar queda el render de destino. Sin video, se hace un fundido.
 

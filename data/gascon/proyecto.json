@@ -20,7 +20,7 @@
   {
    "id": "fachada",
    "titulo": "Fachada",
-   "imagen": "assets/img/gascon/fachada-4x3.jpg"
+   "imagen": "assets/img/gascon/fachada.jpg"
   },
   {
    "id": "jardin",
@@ -234,5 +234,6 @@
     }
    }
   }
- }
+ },
+ "imagenPortada": "assets/img/gascon/fachada.jpg"
 }
