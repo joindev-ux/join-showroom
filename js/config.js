@@ -4,7 +4,7 @@ window.JOIN_CONFIG = {
   whatsapp: "5491170831012",
   email: "mariano@joindevelopers.com",
   // Clave de Google Maps JavaScript API (restringida al dominio). Vacía = mapa simple sin clave.
-  mapsKey: "",
+  mapsKey: "AIzaSyCiI8tnobO4hRTEqbMyUztgHQY-5ZUN50s",
   // URL que recibe el formulario por POST (Formspree, Google Apps Script, CRM). Vacía = abre WhatsApp.
   formEndpoint: "",
   // Medición opcional.
