@@ -113,7 +113,11 @@
   "azotea": "Terrazas propias"
  },
  "pagos": {
-  "mostrar": false
+  "mostrar": true,
+  "descuentoContado": 20,
+  "anticipoMinimo": 40,
+  "cuotasMaximas": 36,
+  "nota": "Financiado sobre precio de lista, sin interés ni ajuste en este cálculo: confirmar condiciones con el equipo comercial."
  },
- "mostrarPrecios": false
+ "mostrarPrecios": true
 }
