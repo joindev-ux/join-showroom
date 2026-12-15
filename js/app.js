@@ -317,6 +317,7 @@ if (C.mapsKey && P.ubicacion?.lat) {
     $('mSV').hidden = false;
     $('mSV').addEventListener('click', () => { const sv = map.getStreetView(); sv.setPosition(pos); sv.setVisible(true); track('view_streetview'); });
   };
+  window.gm_authFailure = () => { $('mSV').hidden = true; $('map').innerHTML = `<iframe title="Mapa de ${esc(addr)}" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(addr)}&z=16&output=embed"></iframe>`; };
   const s = document.createElement('script'); s.async = true; s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(C.mapsKey)}&callback=__joinMap`; document.head.appendChild(s);
 } else {
   $('map').innerHTML = `<iframe title="Mapa de ${esc(addr)}" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(addr)}&z=16&output=embed"></iframe>`;
