@@ -89,6 +89,10 @@ svg text{font-family:Archivo,Arial,sans-serif}
 #plan.key .u.sel path{opacity:.6}
 #plan.key .u.sel text{fill:#fff;opacity:1}
 #plan.key .u:focus{outline:none}
+#plan.axo .kc{cursor:pointer}
+#plan.axo .kc:hover rect{opacity:.85}
+#plan.axo .kc:focus{outline:none}
+#plan.axo .kc:focus rect{stroke:#2849E8;stroke-width:2}
 .ulist{list-style:none;padding:0;margin:14px 0 0}
 .ulist li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
 .ulist li:hover{color:#fff}

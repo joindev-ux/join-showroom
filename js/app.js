@@ -139,7 +139,7 @@ function unitPlan(t, big) {
 // ---------- corte del edificio ----------
 const K = P.corte, FH = Math.min(64, 520 / (K.pisos + 1)), G = 590;
 const side = u => u.lado ? (u.lado === 'frente' ? 'f' : 'c') : K.frente.includes(u.letra) ? 'f' : 'c';
-let floor = PISOS[Math.min(2, PISOS.length - 1)], selU = null;
+let floor = PISOS[Math.min(2, PISOS.length - 1)], selU = null, keyU = null;
 // Corte esquemático: bloque de departamentos al frente (frente + contrafrente)
 // y jardín con piscina y quincho al fondo del lote.
 const BX0 = 60, BX1 = K.jardin ? 540 : 940, BMID = K.jardin ? 300 : 560, TOP = Math.max(...PISOS);
@@ -176,14 +176,22 @@ function drawFloor() {
   $('ftitle').textContent = floor === 0 ? 'Planta baja' : 'Piso ' + floor;
   const fl = U.filter(u => u.piso === floor);
   const KP = P.plantaClave, kg = KP && KP.grupos[KP.pisos[floor]];
-  if (kg) {
+  const ax = fl.filter(u => u.axo);
+  if (ax.length) {
+    const ku = ax.find(u => u.id === keyU) || ax.find(u => u.id === selU) || ax.find(u => !off(u)) || ax[0]; keyU = ku.id;
+    const W = 547, H = 415, cw = W / ax.length;
+    let s = `<rect width="${W}" height="${H}" fill="#fff"/><g class="u ax" tabindex="0" role="button" data-id="${esc(ku.id)}" aria-label="Ver unidad ${esc(ku.id)}"><image href="${esc(ku.axo)}" width="${W}" height="${H}"/></g>`;
+    ax.forEach((u, i) => { const on = u.id === ku.id; s += `<g class="kc${on ? ' on' : ''}${off(u) ? ' off' : ''}" tabindex="0" role="button" data-k="${esc(u.id)}" aria-label="Mostrar ${esc(u.id)} en la planta" aria-pressed="${on}"><rect x="${i * cw + 2}" y="${H + 4}" width="${cw - 4}" height="36" rx="3" fill="${on ? '#EAE8E1' : off(u) ? '#2a2a28' : SC[u.estado]}"/><text x="${i * cw + cw / 2}" y="${H + 28}" text-anchor="middle" font-size="16" font-weight="800" fill="${on ? '#151515' : off(u) ? '#A6A6A3' : '#fff'}">${esc(u.id)}</text></g>`; });
+    const pl = $('plan'); pl.setAttribute('viewBox', `0 0 ${W} ${H + 44}`); pl.innerHTML = s; pl.classList.add('key', 'axo');
+  } else if (kg) {
+    $('plan').classList.remove('axo');
     const fs = Math.round(kg.w / 34);
     let s = `<rect width="${kg.w}" height="${kg.h}" fill="#fff"/><image href="${esc(kg.img)}" width="${kg.w}" height="${kg.h}"/>`;
     fl.forEach(u => { const a = kg.u[u.letra]; if (!a) return; const on = u.id === selU, sold = off(u);
       s += `<g class="u k${on ? ' sel' : ''}${sold ? ' off' : ''}" tabindex="0" role="button" data-id="${esc(u.id)}" aria-label="Unidad ${esc(u.id)}${on ? ' (elegida)' : ''}"><path d="${a.d}" fill="${sold ? '#6e6e6b' : SC[u.estado]}"/><text x="${a.cx}" y="${a.cy + fs / 3}" text-anchor="middle" font-size="${fs}" font-weight="800">${esc(u.id)}</text></g>`; });
     const pl = $('plan'); pl.setAttribute('viewBox', `0 0 ${kg.w} ${kg.h}`); pl.innerHTML = s; pl.classList.add('key');
   } else {
-  $('plan').setAttribute('viewBox', '0 0 680 220'); $('plan').classList.remove('key');
+  $('plan').setAttribute('viewBox', '0 0 680 220'); $('plan').classList.remove('key', 'axo');
   let s = `<text x="10" y="214" fill="var(--hor)" font-size="13">← Calle</text><rect x="200" y="20" width="44" height="180" fill="#2a2a28"/><text x="222" y="114" fill="var(--hor)" font-size="12" text-anchor="middle" transform="rotate(-90 222 110)">Escalera · ascensor</text>`;
   s += `${K.jardin ? '<rect x="440" y="20" width="230" height="180" fill="#1d2a1b"/><rect x="470" y="70" width="140" height="56" fill="#2f6fa8"/><rect x="620" y="40" width="44" height="140" fill="#2a2a28"/>' : '<rect x="440" y="20" width="230" height="180" fill="#222220"/>'}<text x="540" y="160" text-anchor="middle" fill="var(--hor)" font-size="13">${esc(K.fondoPlanta || '')}</text>`;
   for (const sd of ['f', 'c']) {
@@ -253,7 +261,7 @@ function calcSim(u) {
 }
 function openUnit(id) {
   const u = byId(id); if (!u) return;
-  selU = u.id; if (u.piso !== floor && PISOS.includes(u.piso)) setFloor(u.piso); else drawFloor();
+  selU = keyU = u.id; if (u.piso !== floor && PISOS.includes(u.piso)) setFloor(u.piso); else drawFloor();
   const i = U.indexOf(u), on = cmp.includes(id), prev = U[(i - 1 + U.length) % U.length], next = U[(i + 1) % U.length];
   dlg.innerHTML = `<div class="dl"><div class="pl">${unitPlan(u.t, true)}</div><div class="tx">
   <div class="hd"><div><span class="id" id="dId">${esc(u.id)}</span><div style="margin-top:8px"><span class="pill ${PC[u.estado]}">${ST[u.estado]}</span></div></div><button class="x" data-close aria-label="Cerrar">×</button></div>
@@ -278,13 +286,16 @@ dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[
 // ---------- eventos ----------
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cmp]'); if (c) { toggleCmp(c.dataset.cmp); return; }
+  const kc = e.target.closest('#plan .kc'); if (kc) { keyU = kc.dataset.k; drawFloor(); return; }
   const o = e.target.closest('[data-open],#bld .u,#plan .u,#flist li'); if (o) { openUnit(o.dataset.open || o.dataset.id); return; }
   const f = e.target.closest('#floors button,#bld .fl'); if (f) setFloor(+f.dataset.f);
 });
 document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('#plan .kc')) { e.preventDefault(); keyU = e.target.dataset.k; drawFloor(); $('plan').querySelector(`[data-k="${keyU}"]`)?.focus(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('#bld .u,#plan .u,#flist li')) { e.preventDefault(); openUnit(e.target.dataset.id); }
   if (dlg.open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.matches('input,select')) { const b = dlg.querySelectorAll('.nav2 button')[e.key === 'ArrowRight' ? 1 : 0]; b && openUnit(b.dataset.open); }
 });
+$('flist').addEventListener('mouseover', e => { const li = e.target.closest('li'); if (li && li.dataset.id !== keyU && byId(li.dataset.id)?.axo) { keyU = li.dataset.id; drawFloor(); } });
 $('bld').addEventListener('mouseover', e => { const g = e.target.closest('.u'); if (g) { const f = byId(g.dataset.id).piso; if (f !== floor) setFloor(f); } });
 $('fAmb').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; amb = +b.dataset.v; [...e.currentTarget.children].forEach(x => x.classList.toggle('on', x === b)); drawGrid(); });
 $('fPlano').addEventListener('click', e => openImg(e.currentTarget.dataset.src, floor === 0 ? 'Plano · planta baja' : `Plano · piso ${floor}`));

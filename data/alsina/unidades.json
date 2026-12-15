@@ -201,7 +201,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-1A.jpg",
-   "ficha": "assets/planos/alsina/ficha-1A.jpg"
+   "ficha": "assets/planos/alsina/ficha-1A.jpg",
+   "axo": "assets/planos/alsina/axo-1A.jpg"
   },
   {
    "id": "1B",
@@ -216,7 +217,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-1B.jpg",
-   "ficha": "assets/planos/alsina/ficha-1B.jpg"
+   "ficha": "assets/planos/alsina/ficha-1B.jpg",
+   "axo": "assets/planos/alsina/axo-1B.jpg"
   },
   {
    "id": "1C",
@@ -231,7 +233,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-1C.jpg",
-   "ficha": "assets/planos/alsina/ficha-1C.jpg"
+   "ficha": "assets/planos/alsina/ficha-1C.jpg",
+   "axo": "assets/planos/alsina/axo-1C.jpg"
   },
   {
    "id": "1D",
@@ -246,7 +249,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-1D.jpg",
-   "ficha": "assets/planos/alsina/ficha-1D.jpg"
+   "ficha": "assets/planos/alsina/ficha-1D.jpg",
+   "axo": "assets/planos/alsina/axo-1D.jpg"
   },
   {
    "id": "1E",
@@ -261,7 +265,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-1E.jpg",
-   "ficha": "assets/planos/alsina/ficha-1E.jpg"
+   "ficha": "assets/planos/alsina/ficha-1E.jpg",
+   "axo": "assets/planos/alsina/axo-1E.jpg"
   },
   {
    "id": "2A",
@@ -276,7 +281,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-2A.jpg",
-   "ficha": "assets/planos/alsina/ficha-2A.jpg"
+   "ficha": "assets/planos/alsina/ficha-2A.jpg",
+   "axo": "assets/planos/alsina/axo-2A.jpg"
   },
   {
    "id": "2B",
@@ -291,7 +297,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-2B.jpg",
-   "ficha": "assets/planos/alsina/ficha-2B.jpg"
+   "ficha": "assets/planos/alsina/ficha-2B.jpg",
+   "axo": "assets/planos/alsina/axo-2B.jpg"
   },
   {
    "id": "2C",
@@ -306,7 +313,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-2C.jpg",
-   "ficha": "assets/planos/alsina/ficha-2C.jpg"
+   "ficha": "assets/planos/alsina/ficha-2C.jpg",
+   "axo": "assets/planos/alsina/axo-2C.jpg"
   },
   {
    "id": "2D",
@@ -321,7 +329,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-2D.jpg",
-   "ficha": "assets/planos/alsina/ficha-2D.jpg"
+   "ficha": "assets/planos/alsina/ficha-2D.jpg",
+   "axo": "assets/planos/alsina/axo-2D.jpg"
   },
   {
    "id": "2E",
@@ -336,7 +345,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-2E.jpg",
-   "ficha": "assets/planos/alsina/ficha-2E.jpg"
+   "ficha": "assets/planos/alsina/ficha-2E.jpg",
+   "axo": "assets/planos/alsina/axo-2E.jpg"
   },
   {
    "id": "3A",
@@ -351,7 +361,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-3A.jpg",
-   "ficha": "assets/planos/alsina/ficha-3A.jpg"
+   "ficha": "assets/planos/alsina/ficha-3A.jpg",
+   "axo": "assets/planos/alsina/axo-3A.jpg"
   },
   {
    "id": "3B",
@@ -366,7 +377,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-3B.jpg",
-   "ficha": "assets/planos/alsina/ficha-3B.jpg"
+   "ficha": "assets/planos/alsina/ficha-3B.jpg",
+   "axo": "assets/planos/alsina/axo-3B.jpg"
   },
   {
    "id": "3C",
@@ -381,7 +393,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-3C.jpg",
-   "ficha": "assets/planos/alsina/ficha-3C.jpg"
+   "ficha": "assets/planos/alsina/ficha-3C.jpg",
+   "axo": "assets/planos/alsina/axo-3C.jpg"
   },
   {
    "id": "3D",
@@ -396,7 +409,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-3D.jpg",
-   "ficha": "assets/planos/alsina/ficha-3D.jpg"
+   "ficha": "assets/planos/alsina/ficha-3D.jpg",
+   "axo": "assets/planos/alsina/axo-3D.jpg"
   },
   {
    "id": "3E",
@@ -411,7 +425,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-3E.jpg",
-   "ficha": "assets/planos/alsina/ficha-3E.jpg"
+   "ficha": "assets/planos/alsina/ficha-3E.jpg",
+   "axo": "assets/planos/alsina/axo-3E.jpg"
   },
   {
    "id": "4A",
@@ -426,7 +441,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-4A.jpg",
-   "ficha": "assets/planos/alsina/ficha-4A.jpg"
+   "ficha": "assets/planos/alsina/ficha-4A.jpg",
+   "axo": "assets/planos/alsina/axo-4A.jpg"
   },
   {
    "id": "4B",
@@ -441,7 +457,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-4B.jpg",
-   "ficha": "assets/planos/alsina/ficha-4B.jpg"
+   "ficha": "assets/planos/alsina/ficha-4B.jpg",
+   "axo": "assets/planos/alsina/axo-4B.jpg"
   },
   {
    "id": "4C",
@@ -456,7 +473,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-4C.jpg",
-   "ficha": "assets/planos/alsina/ficha-4C.jpg"
+   "ficha": "assets/planos/alsina/ficha-4C.jpg",
+   "axo": "assets/planos/alsina/axo-4C.jpg"
   },
   {
    "id": "4D",
@@ -471,7 +489,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-4D.jpg",
-   "ficha": "assets/planos/alsina/ficha-4D.jpg"
+   "ficha": "assets/planos/alsina/ficha-4D.jpg",
+   "axo": "assets/planos/alsina/axo-4D.jpg"
   },
   {
    "id": "4E",
@@ -486,7 +505,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-4E.jpg",
-   "ficha": "assets/planos/alsina/ficha-4E.jpg"
+   "ficha": "assets/planos/alsina/ficha-4E.jpg",
+   "axo": "assets/planos/alsina/axo-4E.jpg"
   },
   {
    "id": "5A",
@@ -501,7 +521,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-5A.jpg",
-   "ficha": "assets/planos/alsina/ficha-5A.jpg"
+   "ficha": "assets/planos/alsina/ficha-5A.jpg",
+   "axo": "assets/planos/alsina/axo-5A.jpg"
   },
   {
    "id": "5B",
@@ -516,7 +537,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-5B.jpg",
-   "ficha": "assets/planos/alsina/ficha-5B.jpg"
+   "ficha": "assets/planos/alsina/ficha-5B.jpg",
+   "axo": "assets/planos/alsina/axo-5B.jpg"
   },
   {
    "id": "5C",
@@ -531,7 +553,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-5C.jpg",
-   "ficha": "assets/planos/alsina/ficha-5C.jpg"
+   "ficha": "assets/planos/alsina/ficha-5C.jpg",
+   "axo": "assets/planos/alsina/axo-5C.jpg"
   },
   {
    "id": "5D",
@@ -546,7 +569,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-5D.jpg",
-   "ficha": "assets/planos/alsina/ficha-5D.jpg"
+   "ficha": "assets/planos/alsina/ficha-5D.jpg",
+   "axo": "assets/planos/alsina/axo-5D.jpg"
   },
   {
    "id": "5E",
@@ -573,7 +597,8 @@
      "cuotas": 36,
      "cuota": 1814
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-5E.jpg"
   },
   {
    "id": "6A",
@@ -600,7 +625,8 @@
      "cuotas": 36,
      "cuota": 2206
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-6A.jpg"
   },
   {
    "id": "6B",
@@ -627,7 +653,8 @@
      "cuotas": 36,
      "cuota": 2206
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-6B.jpg"
   },
   {
    "id": "6C",
@@ -642,7 +669,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-6C.jpg",
-   "ficha": "assets/planos/alsina/ficha-6C.jpg"
+   "ficha": "assets/planos/alsina/ficha-6C.jpg",
+   "axo": "assets/planos/alsina/axo-6C.jpg"
   },
   {
    "id": "6D",
@@ -657,7 +685,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-6D.jpg",
-   "ficha": "assets/planos/alsina/ficha-6D.jpg"
+   "ficha": "assets/planos/alsina/ficha-6D.jpg",
+   "axo": "assets/planos/alsina/axo-6D.jpg"
   },
   {
    "id": "6E",
@@ -672,7 +701,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-6E.jpg",
-   "ficha": "assets/planos/alsina/ficha-6E.jpg"
+   "ficha": "assets/planos/alsina/ficha-6E.jpg",
+   "axo": "assets/planos/alsina/axo-6E.jpg"
   },
   {
    "id": "7A",
@@ -687,7 +717,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-7A.jpg",
-   "ficha": "assets/planos/alsina/ficha-7A.jpg"
+   "ficha": "assets/planos/alsina/ficha-7A.jpg",
+   "axo": "assets/planos/alsina/axo-7A.jpg"
   },
   {
    "id": "7B",
@@ -702,7 +733,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-7B.jpg",
-   "ficha": "assets/planos/alsina/ficha-7B.jpg"
+   "ficha": "assets/planos/alsina/ficha-7B.jpg",
+   "axo": "assets/planos/alsina/axo-7B.jpg"
   },
   {
    "id": "7C",
@@ -717,7 +749,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-7C.jpg",
-   "ficha": "assets/planos/alsina/ficha-7C.jpg"
+   "ficha": "assets/planos/alsina/ficha-7C.jpg",
+   "axo": "assets/planos/alsina/axo-7C.jpg"
   },
   {
    "id": "7D",
@@ -744,7 +777,8 @@
      "cuotas": 36,
      "cuota": 1596
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-7D.jpg"
   },
   {
    "id": "7E",
@@ -771,7 +805,8 @@
      "cuotas": 36,
      "cuota": 1989
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-7E.jpg"
   },
   {
    "id": "8A",
@@ -798,7 +833,8 @@
      "cuotas": 36,
      "cuota": 2354
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-8A.jpg"
   },
   {
    "id": "8B",
@@ -813,7 +849,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-8B.jpg",
-   "ficha": "assets/planos/alsina/ficha-8B.jpg"
+   "ficha": "assets/planos/alsina/ficha-8B.jpg",
+   "axo": "assets/planos/alsina/axo-8B.jpg"
   },
   {
    "id": "8C",
@@ -828,7 +865,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-8C.jpg",
-   "ficha": "assets/planos/alsina/ficha-8C.jpg"
+   "ficha": "assets/planos/alsina/ficha-8C.jpg",
+   "axo": "assets/planos/alsina/axo-8C.jpg"
   },
   {
    "id": "8D",
@@ -855,7 +893,8 @@
      "cuotas": 36,
      "cuota": 1553
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-8D.jpg"
   },
   {
    "id": "8E",
@@ -882,7 +921,8 @@
      "cuotas": 36,
      "cuota": 2053
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-8E.jpg"
   },
   {
    "id": "9A",
@@ -909,7 +949,8 @@
      "cuotas": 36,
      "cuota": 2583
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-9A.jpg"
   },
   {
    "id": "9B",
@@ -936,7 +977,8 @@
      "cuotas": 36,
      "cuota": 2428
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-9B.jpg"
   },
   {
    "id": "9C",
@@ -951,7 +993,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-9C.jpg",
-   "ficha": "assets/planos/alsina/ficha-9C.jpg"
+   "ficha": "assets/planos/alsina/ficha-9C.jpg",
+   "axo": "assets/planos/alsina/axo-9C.jpg"
   },
   {
    "id": "9D",
@@ -978,7 +1021,8 @@
      "cuotas": 36,
      "cuota": 1700
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-9D.jpg"
   },
   {
    "id": "9E",
@@ -1005,7 +1049,8 @@
      "cuotas": 36,
      "cuota": 2118
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-9E.jpg"
   },
   {
    "id": "10A",
@@ -1020,7 +1065,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-10A.jpg",
-   "ficha": "assets/planos/alsina/ficha-10A.jpg"
+   "ficha": "assets/planos/alsina/ficha-10A.jpg",
+   "axo": "assets/planos/alsina/axo-10A.jpg"
   },
   {
    "id": "10B",
@@ -1035,7 +1081,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-10B.jpg",
-   "ficha": "assets/planos/alsina/ficha-10B.jpg"
+   "ficha": "assets/planos/alsina/ficha-10B.jpg",
+   "axo": "assets/planos/alsina/axo-10B.jpg"
   },
   {
    "id": "10C",
@@ -1050,7 +1097,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-10C.jpg",
-   "ficha": "assets/planos/alsina/ficha-10C.jpg"
+   "ficha": "assets/planos/alsina/ficha-10C.jpg",
+   "axo": "assets/planos/alsina/axo-10C.jpg"
   },
   {
    "id": "10D",
@@ -1065,7 +1113,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-10D.jpg",
-   "ficha": "assets/planos/alsina/ficha-10D.jpg"
+   "ficha": "assets/planos/alsina/ficha-10D.jpg",
+   "axo": "assets/planos/alsina/axo-10D.jpg"
   },
   {
    "id": "10E",
@@ -1080,7 +1129,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-10E.jpg",
-   "ficha": "assets/planos/alsina/ficha-10E.jpg"
+   "ficha": "assets/planos/alsina/ficha-10E.jpg",
+   "axo": "assets/planos/alsina/axo-10E.jpg"
   },
   {
    "id": "11A",
@@ -1107,7 +1157,8 @@
      "cuotas": 36,
      "cuota": 4714
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-11A.jpg"
   },
   {
    "id": "11B",
@@ -1122,7 +1173,8 @@
    "precioContado": null,
    "tour360": "",
    "plano": "assets/planos/alsina/plano-11B.jpg",
-   "ficha": "assets/planos/alsina/ficha-11B.jpg"
+   "ficha": "assets/planos/alsina/ficha-11B.jpg",
+   "axo": "assets/planos/alsina/axo-11B.jpg"
   },
   {
    "id": "11C",
@@ -1149,7 +1201,8 @@
      "cuotas": 36,
      "cuota": 1803
     }
-   ]
+   ],
+   "axo": "assets/planos/alsina/axo-11C.jpg"
   }
  ]
 }
