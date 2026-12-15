@@ -57,7 +57,7 @@ $('cWa').textContent = '+' + C.whatsapp.replace(/^54(9)(11)(\d{4})(\d{4})$/, '54
 $('cEm').textContent = C.email; $('cEm').href = 'mailto:' + C.email;
 $('cWa').addEventListener('click', () => track('contact', { canal: 'whatsapp' }));
 
-$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}"><b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug ? 'En este showroom' : p.showroom ? 'Ver showroom' : 'Showroom próximamente'} · Entrega ${esc(p.entrega.toLowerCase())}</span></button>`).join('');
+$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}"><b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug ? 'En este showroom' : p.showroom ? 'Ver showroom' : 'Showroom próximamente'} · ${esc(p.entrega)}</span></button>`).join('');
 $('projs').addEventListener('click', e => { const b = e.target.closest('.proj'); if (b && b.dataset.slug === P.slug) location.hash = 'elegir'; });
 
 // ---------- visor con transiciones en video ----------
