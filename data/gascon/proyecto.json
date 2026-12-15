@@ -1,5 +1,5 @@
 {
- "_nota": "Renders reales de Gascón 847 (dic 2026). Amenities según renders; avance, coordenadas y pagos son de ejemplo hasta confirmar. Las transiciones en video quedan vacías hasta tener los clips del estudio.",
+ "_nota": "Renders, brochure y lista de precios reales (dic 2026). Avance y coordenadas de ejemplo. Transiciones en video pendientes.",
  "slug": "gascon",
  "marca": "PATIO",
  "submarca": "BY JOIN",
@@ -14,7 +14,7 @@
   "lng": -58.4215,
   "aproximada": true
  },
- "descripcion": "Un edificio de siete pisos sobre Gascón, en Almagro, que mira hacia adentro: al contrafrente, un jardín con piscina y un quincho con parrilla. Unidades luminosas con balcón aterrazado y, arriba, una terraza con jacuzzi y parrilla.",
+ "descripcion": "26 departamentos de 1, 2 y 3 ambientes y 12 cocheras sobre Gascón, con acceso rápido a las avenidas Corrientes, Córdoba y Medrano y al subte B. Al contrafrente, un jardín central con piscina, solarium y parrilla cubierta con SUM.",
  "imagenesConceptuales": false,
  "vistas": [
   {
@@ -56,12 +56,13 @@
   "living-2>terraza": ""
  },
  "tour360": "",
- "brochure": "",
+ "brochure": "assets/docs/gascon-847-brochure.pdf",
  "amenities": [
-  "Jardín con piscina",
-  "Quincho con parrilla",
-  "Terraza con jacuzzi y parrilla",
-  "Balcones con verde"
+  "Jardín central con piscina",
+  "Solarium",
+  "Parrilla cubierta + SUM",
+  "Espacio semicubierto",
+  "Áreas para mascotas"
  ],
  "avance": [
   {
@@ -96,16 +97,42 @@
    "D"
   ],
   "plantaBaja": [
-   "Hall · acceso",
-   "Jardín · piscina · quincho"
+   "Hall · 12 cocheras",
+   "Jardín · piscina · SUM"
   ]
  },
  "pagos": {
   "mostrar": true,
+  "descuentoContado": 20,
   "anticipoMinimo": 30,
-  "cuotasMaximas": 24,
-  "nota": "Ejemplo: saldo en cuotas fijas hasta la entrega. Confirmar condiciones reales."
+  "cuotasMaximas": 60,
+  "nota": "Financiado sobre precio de lista, sin interés ni ajuste en este cálculo: confirmar condiciones con el equipo comercial."
  },
  "mostrarPrecios": true,
- "leyendaImagenes": "Imagen ilustrativa"
+ "leyendaImagenes": "Imagen ilustrativa",
+ "terminaciones": [
+  "Porcelanatos Ilva 60×60",
+  "Carpinterías de aluminio A30 con vidrio laminado",
+  "Artefactos Ferrum y griferías FV",
+  "Conexión para aire acondicionado",
+  "Mesadas de granito",
+  "Cielorrasos de hormigón visto",
+  "Puertas de madera"
+ ],
+ "opcionales": [
+  "Carpinterías de doble vidrio",
+  "Losa radiante eléctrica",
+  "Piso flotante de madera",
+  "Hidromasaje"
+ ],
+ "plantas": {
+  "0": "assets/planos/gascon/pb.png",
+  "1": "assets/planos/gascon/piso-1.png",
+  "2": "assets/planos/gascon/piso-2-4.png",
+  "3": "assets/planos/gascon/piso-3-5.png",
+  "4": "assets/planos/gascon/piso-2-4.png",
+  "5": "assets/planos/gascon/piso-3-5.png",
+  "6": "assets/planos/gascon/piso-6.png",
+  "7": "assets/planos/gascon/piso-7.png"
+ }
 }

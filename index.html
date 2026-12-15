@@ -45,6 +45,7 @@
 <div class="btns">
 <a class="btn pri" href="#elegir">Elegí tu unidad</a>
 <a class="btn" href="#unidades">Buscar por ambientes</a>
+<a class="btn bro" hidden>Descargar brochure</a>
 <button class="btn" id="b360" hidden>Recorrido 360°</button>
 </div>
 </div>
@@ -66,12 +67,13 @@
 <div class="sel">
 <div>
 <svg id="bld" viewBox="0 0 1000 640" role="img" aria-label="Corte esquemático del edificio con unidades por piso"></svg>
-<div class="legend"><span><i style="background:var(--ult)"></i>Disponible</span><span><i style="background:var(--hor)"></i>Reservada</span><span><i style="background:#2c2c2a;border:1px solid #555"></i>Vendida</span><span class="mut">Esquema, no a escala.</span></div>
+<div class="legend"><span><i style="background:var(--ult)"></i>Disponible</span><span><i style="background:#2c2c2a;border:1px solid #555"></i>No disponible</span><span class="mut">Esquema, no a escala.</span></div>
 </div>
 <div class="panel">
 <div class="floors" id="floors" role="group" aria-label="Pisos"></div>
 <h3 id="ftitle"></h3>
 <svg id="plan" viewBox="0 0 680 220" role="img" aria-label="Planta del piso"></svg>
+<div class="btns" style="margin-top:12px"><button class="btn" id="fPlano" hidden>Ver plano del piso</button><button class="btn" id="pbPlano" hidden>Planta baja</button></div>
 <ul class="ulist" id="flist"></ul>
 </div>
 </div>
@@ -98,9 +100,9 @@
 <div class="sh"><h2>Otra manera de estar en la ciudad.</h2></div>
 <div class="info">
 <div><h3>El edificio</h3><p style="margin-top:10px" id="pDesc"></p><p class="note" id="pConc" hidden>Imágenes conceptuales.</p></div>
-<div><h3>Amenities</h3><ul style="margin-top:10px" id="pAmen"></ul></div>
+<div><h3>Amenities</h3><ul style="margin-top:10px" id="pAmen"></ul><div id="pTerm" style="margin-top:22px"></div></div>
 <div><h3>Avance</h3><div class="steps" id="pAv"></div>
-<div class="btns" style="margin-top:18px"><a class="btn" id="pBro" target="_blank" rel="noopener">Descargar brochure</a></div></div>
+<div class="btns" style="margin-top:18px"><a class="btn pri bro" hidden>Descargar brochure</a></div></div>
 </div>
 </div></section>
 

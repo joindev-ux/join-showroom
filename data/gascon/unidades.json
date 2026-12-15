@@ -1,102 +1,23 @@
 {
- "_nota": "DATOS DE EJEMPLO. Reemplazar por la planilla real.",
+ "_nota": "Precios y disponibilidad: lista de precios de JOIN (dic 2026). Tipologías y planos: brochure.",
  "moneda": "USD",
  "tipologias": {
   "A": {
-   "nombre": "2 ambientes",
-   "ambientes": 2,
-   "cubierta": 46,
-   "semicubierta": 6,
-   "orientacion": "Frente",
-   "ancho": 6,
-   "largo": 7.8,
-   "ambientesPlano": [
-    [
-     "Estar · comedor",
-     0,
-     0,
-     6,
-     3.8
-    ],
-    [
-     "Dormitorio",
-     0,
-     3.8,
-     3.4,
-     4
-    ],
-    [
-     "Baño",
-     3.4,
-     3.8,
-     2.6,
-     1.9
-    ],
-    [
-     "Cocina",
-     3.4,
-     5.7,
-     2.6,
-     2.1
-    ],
-    [
-     "Balcón",
-     0,
-     -1.3,
-     6,
-     1.3
-    ]
-   ],
-   "plano": ""
-  },
-  "B": {
-   "nombre": "Monoambiente",
-   "ambientes": 1,
-   "cubierta": 31,
-   "semicubierta": 4,
-   "orientacion": "Frente",
-   "ancho": 4.6,
-   "largo": 6.8,
-   "ambientesPlano": [
-    [
-     "Estar · dormir",
-     0,
-     0,
-     4.6,
-     4.4
-    ],
-    [
-     "Cocina",
-     0,
-     4.4,
-     2.4,
-     2.4
-    ],
-    [
-     "Baño",
-     2.4,
-     4.4,
-     2.2,
-     2.4
-    ],
-    [
-     "Balcón",
-     0,
-     -1,
-     4.6,
-     1
-    ]
-   ],
-   "plano": ""
-  },
-  "C": {
    "nombre": "3 ambientes",
    "ambientes": 3,
-   "cubierta": 68,
-   "semicubierta": 8,
-   "orientacion": "Contrafrente",
-   "ancho": 8,
-   "largo": 8.6,
+   "orientacion": "Frente",
+   "cubierta": 61.5,
+   "exterior": 10.1,
+   "exteriorTipo": "Terraza",
+   "caracteristicas": [
+    "2 dormitorios",
+    "Baño completo",
+    "Toilette",
+    "Cocina",
+    "Estar",
+    "Terraza"
+   ],
+   "plano": "assets/planos/gascon/tipo-a.png",
    "ambientesPlano": [
     [
      "Estar · comedor",
@@ -148,16 +69,71 @@
      1.4
     ]
    ],
-   "plano": ""
+   "ancho": 8,
+   "largo": 8.6
   },
-  "D": {
+  "B": {
+   "nombre": "Monoambiente",
+   "ambientes": 1,
+   "orientacion": "Frente",
+   "cubierta": 35.6,
+   "exterior": 5,
+   "exteriorTipo": "Terraza",
+   "caracteristicas": [
+    "Estar/dormitorio",
+    "Baño completo",
+    "Cocina",
+    "Terraza"
+   ],
+   "plano": "assets/planos/gascon/tipo-b.png",
+   "ambientesPlano": [
+    [
+     "Estar · dormir",
+     0,
+     0,
+     4.6,
+     4.4
+    ],
+    [
+     "Cocina",
+     0,
+     4.4,
+     2.4,
+     2.4
+    ],
+    [
+     "Baño",
+     2.4,
+     4.4,
+     2.2,
+     2.4
+    ],
+    [
+     "Balcón",
+     0,
+     -1,
+     4.6,
+     1
+    ]
+   ],
+   "ancho": 4.6,
+   "largo": 6.8
+  },
+  "C": {
    "nombre": "2 ambientes",
    "ambientes": 2,
-   "cubierta": 50,
-   "semicubierta": 6,
    "orientacion": "Contrafrente",
-   "ancho": 6.4,
-   "largo": 8,
+   "cubierta": null,
+   "exterior": null,
+   "exteriorTipo": "Balcón",
+   "caracteristicas": [
+    "Dormitorio",
+    "Baño completo",
+    "Cocina",
+    "Estar",
+    "Balcón"
+   ],
+   "plano": "",
    "ambientesPlano": [
     [
      "Estar · comedor",
@@ -195,16 +171,77 @@
      1.3
     ]
    ],
-   "plano": ""
+   "ancho": 6.4,
+   "largo": 8,
+   "nota": "Plano individual pendiente: ver plano del piso."
   },
-  "AT": {
-   "nombre": "3 ambientes con terraza",
+  "D": {
+   "nombre": "2 ambientes",
+   "ambientes": 2,
+   "orientacion": "Contrafrente",
+   "cubierta": 49.5,
+   "exterior": 7.8,
+   "exteriorTipo": "Balcón",
+   "caracteristicas": [
+    "Dormitorio en suite con vestidor",
+    "Baño completo",
+    "Cocina",
+    "Estar",
+    "Balcón"
+   ],
+   "plano": "assets/planos/gascon/tipo-d.png",
+   "ambientesPlano": [
+    [
+     "Estar · comedor",
+     0,
+     0,
+     6.4,
+     3.9
+    ],
+    [
+     "Dormitorio",
+     0,
+     3.9,
+     3.6,
+     4.1
+    ],
+    [
+     "Baño",
+     3.6,
+     3.9,
+     2.8,
+     2
+    ],
+    [
+     "Cocina",
+     3.6,
+     5.9,
+     2.8,
+     2.1
+    ],
+    [
+     "Balcón al jardín",
+     0,
+     -1.3,
+     6.4,
+     1.3
+    ]
+   ],
+   "ancho": 6.4,
+   "largo": 8
+  },
+  "A7": {
+   "nombre": "3 ambientes",
    "ambientes": 3,
-   "cubierta": 72,
-   "semicubierta": 30,
    "orientacion": "Frente",
-   "ancho": 8,
-   "largo": 9,
+   "cubierta": null,
+   "exterior": null,
+   "exteriorTipo": "Terraza",
+   "caracteristicas": [
+    "Último piso",
+    "2 dormitorios"
+   ],
+   "plano": "",
    "ambientesPlano": [
     [
      "Estar · comedor",
@@ -256,54 +293,77 @@
      3.6
     ]
    ],
-   "plano": ""
+   "ancho": 8,
+   "largo": 9,
+   "nota": "Plano individual pendiente: ver plano del piso 7."
   },
-  "CT": {
-   "nombre": "2 ambientes con terraza",
-   "ambientes": 2,
-   "cubierta": 52,
-   "semicubierta": 24,
+  "B7": {
+   "nombre": "3 ambientes con terraza",
+   "ambientes": 3,
    "orientacion": "Contrafrente",
-   "ancho": 6.4,
-   "largo": 8,
+   "cubierta": null,
+   "exterior": null,
+   "exteriorTipo": "Terraza",
+   "caracteristicas": [
+    "Último piso",
+    "2 dormitorios",
+    "Terraza con parrilla"
+   ],
+   "plano": "",
    "ambientesPlano": [
     [
      "Estar · comedor",
      0,
      0,
-     6.4,
-     3.9
-    ],
-    [
-     "Dormitorio",
-     0,
-     3.9,
-     3.6,
-     4.1
-    ],
-    [
-     "Baño",
-     3.6,
-     3.9,
-     2.8,
-     2
+     5.2,
+     4.6
     ],
     [
      "Cocina",
-     3.6,
-     5.9,
+     5.2,
+     0,
      2.8,
-     2.1
+     4.6
+    ],
+    [
+     "Dormitorio principal",
+     0,
+     4.6,
+     3.8,
+     4.4
+    ],
+    [
+     "Baño",
+     3.8,
+     4.6,
+     1.8,
+     2.2
+    ],
+    [
+     "Toilette",
+     3.8,
+     6.8,
+     1.8,
+     2.2
+    ],
+    [
+     "Dormitorio",
+     5.6,
+     4.6,
+     2.4,
+     4.4
     ],
     [
      "Terraza propia",
      0,
-     -3.2,
-     6.4,
-     3.2
+     -3.6,
+     8,
+     3.6
     ]
    ],
-   "plano": ""
+   "ancho": 8,
+   "largo": 9,
+   "nota": "Plano individual pendiente: ver plano del piso 7."
   }
  },
  "unidades": [
@@ -312,8 +372,12 @@
    "piso": 1,
    "letra": "A",
    "tipologia": "A",
-   "estado": "vendida",
-   "precio": 132000,
+   "cubierta": 60.5,
+   "exterior": 10.3,
+   "total": 71.0,
+   "estado": "disponible",
+   "precio": 172575,
+   "precioContado": 138060,
    "tour360": ""
   },
   {
@@ -321,8 +385,12 @@
    "piso": 1,
    "letra": "B",
    "tipologia": "B",
-   "estado": "vendida",
-   "precio": 89000,
+   "cubierta": 35.2,
+   "exterior": 5.2,
+   "total": 40.0,
+   "estado": "disponible",
+   "precio": 98475,
+   "precioContado": 78780,
    "tour360": ""
   },
   {
@@ -330,8 +398,12 @@
    "piso": 1,
    "letra": "C",
    "tipologia": "C",
+   "cubierta": 48.4,
+   "exterior": 3.5,
+   "total": 52.0,
    "estado": "disponible",
-   "precio": 194000,
+   "precio": 126506,
+   "precioContado": 101205,
    "tour360": ""
   },
   {
@@ -339,8 +411,12 @@
    "piso": 1,
    "letra": "D",
    "tipologia": "D",
+   "cubierta": 51.0,
+   "exterior": 6.8,
+   "total": 58.0,
    "estado": "disponible",
-   "precio": 143000,
+   "precio": 140888,
+   "precioContado": 112710,
    "tour360": ""
   },
   {
@@ -348,8 +424,12 @@
    "piso": 2,
    "letra": "A",
    "tipologia": "A",
-   "estado": "vendida",
-   "precio": 134000,
+   "cubierta": 60.5,
+   "exterior": 10.3,
+   "total": 71.0,
+   "estado": "disponible",
+   "precio": 175164,
+   "precioContado": 140131,
    "tour360": ""
   },
   {
@@ -357,8 +437,12 @@
    "piso": 2,
    "letra": "B",
    "tipologia": "B",
-   "estado": "vendida",
-   "precio": 90000,
+   "cubierta": 35.2,
+   "exterior": 5.2,
+   "total": 40.0,
+   "estado": "disponible",
+   "precio": 99952,
+   "precioContado": 79962,
    "tour360": ""
   },
   {
@@ -366,8 +450,12 @@
    "piso": 2,
    "letra": "C",
    "tipologia": "C",
-   "estado": "disponible",
-   "precio": 197000,
+   "cubierta": 48.4,
+   "exterior": 3.5,
+   "total": 52.0,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": ""
   },
   {
@@ -375,8 +463,12 @@
    "piso": 2,
    "letra": "D",
    "tipologia": "D",
-   "estado": "reservada",
-   "precio": 145000,
+   "cubierta": 51.0,
+   "exterior": 6.8,
+   "total": 58.0,
+   "estado": "disponible",
+   "precio": 143001,
+   "precioContado": 114401,
    "tour360": ""
   },
   {
@@ -384,8 +476,12 @@
    "piso": 3,
    "letra": "A",
    "tipologia": "A",
-   "estado": "disponible",
-   "precio": 136000,
+   "cubierta": 60.5,
+   "exterior": 10.3,
+   "total": 71.0,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": ""
   },
   {
@@ -393,8 +489,12 @@
    "piso": 3,
    "letra": "B",
    "tipologia": "B",
-   "estado": "disponible",
-   "precio": 91000,
+   "cubierta": 35.2,
+   "exterior": 5.2,
+   "total": 40.0,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": ""
   },
   {
@@ -402,8 +502,12 @@
    "piso": 3,
    "letra": "C",
    "tipologia": "C",
-   "estado": "vendida",
-   "precio": 199000,
+   "cubierta": 48.4,
+   "exterior": 3.5,
+   "total": 52.0,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": ""
   },
   {
@@ -411,8 +515,12 @@
    "piso": 3,
    "letra": "D",
    "tipologia": "D",
-   "estado": "disponible",
-   "precio": 147000,
+   "cubierta": 51.0,
+   "exterior": 6.8,
+   "total": 58.0,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": ""
   },
   {
@@ -420,8 +528,12 @@
    "piso": 4,
    "letra": "A",
    "tipologia": "A",
-   "estado": "vendida",
-   "precio": 138000,
+   "cubierta": 60.5,
+   "exterior": 10.3,
+   "total": 71.0,
+   "estado": "disponible",
+   "precio": 182930,
+   "precioContado": 146344,
    "tour360": ""
   },
   {
@@ -429,8 +541,12 @@
    "piso": 4,
    "letra": "B",
    "tipologia": "B",
+   "cubierta": 35.2,
+   "exterior": 5.2,
+   "total": 40.0,
    "estado": "disponible",
-   "precio": 93000,
+   "precio": 104384,
+   "precioContado": 83507,
    "tour360": ""
   },
   {
@@ -438,8 +554,12 @@
    "piso": 4,
    "letra": "C",
    "tipologia": "C",
-   "estado": "reservada",
-   "precio": 202000,
+   "cubierta": 48.4,
+   "exterior": 3.5,
+   "total": 52.0,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": ""
   },
   {
@@ -447,8 +567,12 @@
    "piso": 4,
    "letra": "D",
    "tipologia": "D",
+   "cubierta": 51.0,
+   "exterior": 6.8,
+   "total": 58.0,
    "estado": "disponible",
-   "precio": 149000,
+   "precio": 149341,
+   "precioContado": 119473,
    "tour360": ""
   },
   {
@@ -456,8 +580,12 @@
    "piso": 5,
    "letra": "A",
    "tipologia": "A",
-   "estado": "reservada",
-   "precio": 140000,
+   "cubierta": 60.5,
+   "exterior": 10.3,
+   "total": 71.0,
+   "estado": "disponible",
+   "precio": 186381,
+   "precioContado": 149105,
    "tour360": ""
   },
   {
@@ -465,8 +593,12 @@
    "piso": 5,
    "letra": "B",
    "tipologia": "B",
-   "estado": "vendida",
-   "precio": 94000,
+   "cubierta": 35.2,
+   "exterior": 5.2,
+   "total": 40.0,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": ""
   },
   {
@@ -474,8 +606,12 @@
    "piso": 5,
    "letra": "C",
    "tipologia": "C",
+   "cubierta": 48.4,
+   "exterior": 3.5,
+   "total": 52.0,
    "estado": "disponible",
-   "precio": 205000,
+   "precio": 136627,
+   "precioContado": 109301,
    "tour360": ""
   },
   {
@@ -483,8 +619,12 @@
    "piso": 5,
    "letra": "D",
    "tipologia": "D",
+   "cubierta": 51.0,
+   "exterior": 6.8,
+   "total": 58.0,
    "estado": "disponible",
-   "precio": 151000,
+   "precio": 152159,
+   "precioContado": 121727,
    "tour360": ""
   },
   {
@@ -492,8 +632,12 @@
    "piso": 6,
    "letra": "A",
    "tipologia": "A",
+   "cubierta": 54.5,
+   "exterior": 16.8,
+   "total": 71.0,
    "estado": "disponible",
-   "precio": 142000,
+   "precio": 191173,
+   "precioContado": 152939,
    "tour360": ""
   },
   {
@@ -501,8 +645,12 @@
    "piso": 6,
    "letra": "B",
    "tipologia": "B",
-   "estado": "disponible",
-   "precio": 95000,
+   "cubierta": 32.0,
+   "exterior": 7.7,
+   "total": 40.0,
+   "estado": "no-disponible",
+   "precio": null,
+   "precioContado": null,
    "tour360": ""
   },
   {
@@ -510,8 +658,12 @@
    "piso": 6,
    "letra": "C",
    "tipologia": "C",
+   "cubierta": 48.8,
+   "exterior": 3.5,
+   "total": 52.0,
    "estado": "disponible",
-   "precio": 208000,
+   "precio": 140229,
+   "precioContado": 112184,
    "tour360": ""
   },
   {
@@ -519,27 +671,46 @@
    "piso": 6,
    "letra": "D",
    "tipologia": "D",
-   "estado": "vendida",
-   "precio": 153000,
+   "cubierta": 51.0,
+   "exterior": 6.8,
+   "total": 58.0,
+   "estado": "disponible",
+   "precio": 154976,
+   "precioContado": 123981,
    "tour360": ""
   },
   {
    "id": "7A",
    "piso": 7,
    "letra": "A",
-   "tipologia": "AT",
-   "estado": "reservada",
-   "precio": 255000,
+   "tipologia": "A7",
+   "cubierta": 74.2,
+   "exterior": 16.7,
+   "total": 91.0,
+   "estado": "disponible",
+   "precio": 243726,
+   "precioContado": 194981,
    "tour360": ""
   },
   {
-   "id": "7C",
+   "id": "7B",
    "piso": 7,
-   "letra": "C",
-   "tipologia": "CT",
+   "letra": "B",
+   "tipologia": "B7",
+   "cubierta": 73.9,
+   "exterior": 33.6,
+   "total": 108.0,
    "estado": "disponible",
-   "precio": 187000,
-   "tour360": ""
+   "precio": 288234,
+   "precioContado": 230588,
+   "tour360": "",
+   "lado": "contrafrente"
   }
- ]
+ ],
+ "cocheras": {
+  "cantidad": 12,
+  "precio": 22500,
+  "precioContado": 18000,
+  "superficie": 12.5
+ }
 }

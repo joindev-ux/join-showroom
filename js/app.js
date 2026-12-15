@@ -30,12 +30,13 @@ try {
   return;
 }
 const T = D.tipologias;
-const U = D.unidades.map(u => { const t = T[u.tipologia]; return { ...u, t, tot: t.cubierta + t.semicubierta, ppm: Math.round(u.precio / (t.cubierta + t.semicubierta)) }; });
-const ST = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida' };
-const SC = { disponible: 'var(--ult)', reservada: 'var(--hor)', vendida: '#2c2c2a' };
-const PC = { disponible: 'p-d', reservada: 'p-r', vendida: 'p-v' };
+const U = D.unidades.map(u => { const t = T[u.tipologia]; return { ...u, t, cub: u.cubierta ?? t.cubierta, ext: u.exterior ?? t.exterior, tot: u.total ?? (t.cubierta + t.exterior), ppm: u.precio ? Math.round(u.precio / (u.total ?? (t.cubierta + t.exterior))) : null }; });
+const ST = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida', 'no-disponible': 'No disponible' };
+const off = u => u.estado === 'vendida' || u.estado === 'no-disponible';
+const SC = { disponible: 'var(--ult)', reservada: 'var(--hor)', vendida: '#2c2c2a', 'no-disponible': '#2c2c2a' };
+const PC = { disponible: 'p-d', reservada: 'p-r', vendida: 'p-v', 'no-disponible': 'p-v' };
 const money = n => (D.moneda || 'USD') + ' ' + Math.round(n).toLocaleString('es-AR');
-const price = u => u.estado === 'vendida' ? '–' : P.mostrarPrecios ? money(u.precio) : 'Consultar';
+const price = u => off(u) ? '–' : P.mostrarPrecios ? money(u.precio) : 'Consultar';
 const byId = id => U.find(u => u.id === id);
 const PISOS = [...new Set(U.map(u => u.piso))].sort((a, b) => a - b);
 const waLink = txt => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`;
@@ -45,15 +46,17 @@ $('pMarca').textContent = P.marca; $('pSub').textContent = P.submarca; $('pTit')
 $('pDir').textContent = P.direccion; $('pBarrio').textContent = `${P.barrio}, ${P.ciudad}`; $('pEnt').textContent = P.entrega;
 $('nDisp').textContent = U.filter(u => u.estado === 'disponible').length + ' de ' + U.length;
 $('pDesc').textContent = P.descripcion; $('pConc').hidden = !(P.imagenesConceptuales || P.leyendaImagenes); $('pConc').textContent = P.imagenesConceptuales ? 'Imágenes conceptuales.' : (P.leyendaImagenes || '') + 's.';
-$('pAmen').innerHTML = P.amenities.map(a => `<li>${esc(a)}</li>`).join('');
+$('pAmen').innerHTML = P.amenities.map(a => `<li>${esc(a)}</li>`).join('') + (D.cocheras && P.mostrarPrecios ? `<li>Cocheras: ${money(D.cocheras.precio)} de lista, ${money(D.cocheras.precioContado)} al contado</li>` : '');
+if (P.terminaciones) $('pTerm').innerHTML = `<h3>Terminaciones</h3><ul style="margin-top:10px">${P.terminaciones.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` + (P.opcionales ? `<h3 style="margin-top:22px">Opcionales</h3><ul style="margin-top:10px">${P.opcionales.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : '');
 $('pAv').innerHTML = P.avance.map(a => `<div class="${a.estado === 'hecho' ? 'done' : a.estado === 'actual' ? 'now' : ''}"><b>${esc(a.etapa)}</b>${esc(a.fecha)}</div>`).join('');
-if (P.brochure) $('pBro').href = P.brochure; else { $('pBro').removeAttribute('href'); $('pBro').setAttribute('aria-disabled', 'true'); $('pBro').style.opacity = .45; $('pBro').title = 'Brochure pendiente'; }
+document.querySelectorAll('.bro').forEach(a => { a.hidden = !P.brochure; if (P.brochure) { a.href = P.brochure; a.setAttribute('download', P.slug + '-brochure.pdf'); a.addEventListener('click', () => track('file_download', { archivo: 'brochure' })); } });
+if (P.brochure) {} else { $('pBro').removeAttribute('href'); $('pBro').setAttribute('aria-disabled', 'true'); $('pBro').style.opacity = .45; $('pBro').title = 'Brochure pendiente'; }
 $('dataNote').textContent = D._nota || '';
 $('cWa').textContent = '+' + C.whatsapp.replace(/^54(9)(11)(\d{4})(\d{4})$/, '54 $1 $2 $3 $4'); $('cWa').href = waLink('Hola, quiero información sobre ' + P.nombre + '.');
 $('cEm').textContent = C.email; $('cEm').href = 'mailto:' + C.email;
 $('cWa').addEventListener('click', () => track('contact', { canal: 'whatsapp' }));
 
-$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}"><b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span><span class="st">${p.slug === P.slug ? 'En este showroom' : p.showroom ? 'Ver showroom' : 'Showroom próximamente'} · Entrega ${esc(p.entrega.toLowerCase())}</span></button>`).join('');
+$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}"><b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug ? 'En este showroom' : p.showroom ? 'Ver showroom' : 'Showroom próximamente'} · Entrega ${esc(p.entrega.toLowerCase())}</span></button>`).join('');
 $('projs').addEventListener('click', e => { const b = e.target.closest('.proj'); if (b && b.dataset.slug === P.slug) location.hash = 'elegir'; });
 
 // ---------- visor con transiciones en video ----------
@@ -91,6 +94,12 @@ $('vNext').addEventListener('click', () => goView(cur + 1));
 $('viewer').addEventListener('keydown', e => { if (e.key === 'ArrowRight') goView(cur + 1); if (e.key === 'ArrowLeft') goView(cur - 1); });
 if (V.length < 2) document.querySelector('.vbar').hidden = true;
 
+// ---------- planos en grande ----------
+function openImg(src, title) {
+  d360.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px"><b>${esc(title)}</b><button class="x" data-close aria-label="Cerrar">×</button></div><div style="overflow:auto;background:#fff"><img src="${esc(src)}" alt="${esc(title)}" style="width:100%;min-width:640px"></div><p class="note" style="padding:8px 14px;margin:0">Planos orientativos, sujetos a modificaciones.</p>`;
+  d360.showModal();
+}
+
 // ---------- recorrido 360 (Kuula u otro embed) ----------
 const d360 = $('d360');
 function open360(url, title) {
@@ -111,7 +120,7 @@ function unitPlan(t, big) {
 
 // ---------- corte del edificio ----------
 const K = P.corte, FH = Math.min(64, 520 / (K.pisos + 1)), G = 590;
-const side = l => K.frente.includes(l) ? 'f' : 'c';
+const side = u => u.lado ? (u.lado === 'frente' ? 'f' : 'c') : K.frente.includes(u.letra) ? 'f' : 'c';
 let floor = PISOS[Math.min(2, PISOS.length - 1)];
 // Corte esquemático: bloque de departamentos al frente (frente + contrafrente)
 // y jardín con piscina y quincho al fondo del lote.
@@ -127,7 +136,7 @@ function drawBld() {
   for (const f of PISOS) {
     const y = G - FH * (f + 1), fl = U.filter(u => u.piso === f);
     for (const sd of ['f', 'c']) {
-      const g = fl.filter(u => side(u.letra) === sd), x0 = sd === 'f' ? BX0 : BMID, span = (sd === 'f' ? BMID - BX0 : BX1 - BMID), full = (sd === 'f' ? K.frente : K.contrafrente).length;
+      const g = fl.filter(u => side(u) === sd), x0 = sd === 'f' ? BX0 : BMID, span = (sd === 'f' ? BMID - BX0 : BX1 - BMID), full = (sd === 'f' ? K.frente : K.contrafrente).length;
       const w = span / full;
       g.forEach((u, i) => {
         const ww = g.length < full ? span * .72 : w, xx = x0 + i * w;
@@ -149,11 +158,12 @@ function drawFloor() {
   let s = `<text x="10" y="214" fill="var(--hor)" font-size="13">← Calle</text><rect x="200" y="20" width="44" height="180" fill="#2a2a28"/><text x="222" y="114" fill="var(--hor)" font-size="12" text-anchor="middle" transform="rotate(-90 222 110)">Escalera · ascensor</text>`;
   s += `<rect x="440" y="20" width="230" height="180" fill="#1d2a1b"/><rect x="470" y="70" width="140" height="56" fill="#2f6fa8"/><rect x="620" y="40" width="44" height="140" fill="#2a2a28"/><text x="540" y="160" text-anchor="middle" fill="var(--hor)" font-size="13">Vista al jardín</text>`;
   for (const sd of ['f', 'c']) {
-    const g = fl.filter(u => side(u.letra) === sd), x = sd === 'f' ? 20 : 244, w = sd === 'f' ? 180 : 196;
+    const g = fl.filter(u => side(u) === sd), x = sd === 'f' ? 20 : 244, w = sd === 'f' ? 180 : 196;
     const tot = g.reduce((a, u) => a + u.tot, 0); let y = 20;
     g.forEach(u => { const h = 180 * u.tot / tot; s += `<g class="u" tabindex="0" role="button" data-id="${esc(u.id)}" aria-label="Unidad ${esc(u.id)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${SC[u.estado]}" stroke="#151515" stroke-width="2"/><text x="${x + 12}" y="${y + 28}" font-size="22" font-weight="800" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}">${esc(u.id)}</text><text x="${x + 12}" y="${y + 48}" font-size="13" fill="${u.estado === 'reservada' ? '#151515' : '#EAE8E1'}">${esc(u.t.nombre)}</text></g>`; y += h; });
   }
   $('plan').innerHTML = s;
+  const pl = P.plantas?.[floor]; $('fPlano').hidden = !pl; $('fPlano').dataset.src = pl || '';
   $('flist').innerHTML = fl.map(u => `<li data-id="${esc(u.id)}" tabindex="0"><b>${esc(u.id)}</b><span>${esc(u.t.nombre)} · ${u.tot} m² · ${esc(u.t.orientacion)}</span><span><i class="dot" style="background:${SC[u.estado]}"></i>${ST[u.estado]}</span></li>`).join('');
 }
 function setFloor(f) { if (PISOS.includes(f)) { floor = f; drawBld(); drawFloor(); } }
@@ -164,7 +174,7 @@ try { cmp = JSON.parse(localStorage.getItem('join-cmp-' + P.slug) || '[]').filte
 const saveCmp = () => { try { localStorage.setItem('join-cmp-' + P.slug, JSON.stringify(cmp)); } catch (e) {} };
 function card(u) {
   const on = cmp.includes(u.id);
-  return `<article class="card${u.estado === 'vendida' ? ' sold' : ''}"><div class="top"><span class="id">${esc(u.id)}</span><span class="pill ${PC[u.estado]}">${ST[u.estado]}</span></div>${unitPlan(u.t, false)}
+  return `<article class="card${off(u) ? ' sold' : ''}"><div class="top"><span class="id">${esc(u.id)}</span><span class="pill ${PC[u.estado]}">${ST[u.estado]}</span></div>${unitPlan(u.t, false)}
   <div><b>${esc(u.t.nombre)}</b><div class="mut" style="font-size:15px">Piso ${u.piso} · ${esc(u.t.orientacion)}</div></div>
   <div class="row"><span>Superficie total</span><b>${u.tot} m²</b></div><div class="row"><span>Precio</span><span>${price(u)}</span></div>
   <div class="acts"><button class="pri" data-open="${esc(u.id)}">Ver unidad</button><button class="${on ? 'on' : ''}" data-cmp="${esc(u.id)}" aria-pressed="${on}">${on ? 'Comparando' : 'Comparar'}</button></div></article>`;
@@ -172,7 +182,7 @@ function card(u) {
 function drawGrid() {
   const or = $('fOr').value, disp = $('fDisp').checked, so = $('fSort').value;
   const L = U.filter(u => (!amb || u.t.ambientes === amb) && (!or || u.t.orientacion === or) && (!disp || u.estado === 'disponible'));
-  L.sort(so === 'm' ? (a, b) => b.tot - a.tot : so === '$' ? (a, b) => a.precio - b.precio : (a, b) => a.piso - b.piso || a.letra.localeCompare(b.letra));
+  L.sort(so === 'm' ? (a, b) => b.tot - a.tot : so === '$' ? (a, b) => (a.precio ?? 1e12) - (b.precio ?? 1e12) : (a, b) => a.piso - b.piso || a.letra.localeCompare(b.letra));
   $('fCount').textContent = L.length + (L.length === 1 ? ' unidad' : ' unidades');
   $('grid').innerHTML = L.length ? L.map(card).join('') : '<div class="empty">No hay unidades con esos filtros. Probá destildar “Solo disponibles”.</div>';
 }
@@ -182,9 +192,9 @@ function drawCmp() {
   const L = cmp.map(byId);
   $('cmpHint').textContent = L.length ? `${L.length} de 3 unidades.` : 'Sumá hasta 3 unidades con “Comparar”.';
   if (!L.length) { $('cmp').innerHTML = '<div class="empty">Todavía no elegiste unidades para comparar.</div>'; return; }
-  const mx = k => Math.max(...L.map(u => u[k]));
-  const bars = (t, k, f) => `<h3>${t}</h3>` + L.map(u => `<div class="bar"><b>${esc(u.id)}</b><div><i style="width:${u[k] / mx(k) * 100}%"></i></div><span>${f(u)}</span></div>`).join('');
-  $('cmp').innerHTML = `<div class="cmp">${L.map(u => `<div class="card"><div class="top"><span class="id">${esc(u.id)}</span><button class="x" data-cmp="${esc(u.id)}" aria-label="Quitar ${esc(u.id)}">×</button></div>${unitPlan(u.t, false)}<b>${esc(u.t.nombre)}</b><div class="row"><span>Piso</span><b>${u.piso}</b></div><div class="row"><span>Orientación</span><b>${esc(u.t.orientacion)}</b></div><div class="row"><span>Cubierta</span><b>${u.t.cubierta} m²</b></div><div class="row"><span>Balcón o terraza</span><b>${u.t.semicubierta} m²</b></div><div class="row"><span>Estado</span><b>${ST[u.estado]}</b></div></div>`).join('')}</div>
+  const mx = k => Math.max(1, ...L.map(u => u[k] || 0));
+  const bars = (t, k, f) => `<h3>${t}</h3>` + L.map(u => `<div class="bar"><b>${esc(u.id)}</b><div><i style="width:${(u[k] || 0) / mx(k) * 100}%"></i></div><span>${u[k] ? f(u) : '–'}</span></div>`).join('');
+  $('cmp').innerHTML = `<div class="cmp">${L.map(u => `<div class="card"><div class="top"><span class="id">${esc(u.id)}</span><button class="x" data-cmp="${esc(u.id)}" aria-label="Quitar ${esc(u.id)}">×</button></div>${unitPlan(u.t, false)}<b>${esc(u.t.nombre)}</b><div class="row"><span>Piso</span><b>${u.piso}</b></div><div class="row"><span>Orientación</span><b>${esc(u.t.orientacion)}</b></div><div class="row"><span>Cubierta</span><b>${u.cub != null ? u.cub + ' m²' : '–'}</b></div><div class="row"><span>${esc(u.t.exteriorTipo)}</span><b>${u.ext != null ? u.ext + ' m²' : '–'}</b></div><div class="row"><span>Estado</span><b>${ST[u.estado]}</b></div></div>`).join('')}</div>
   <div class="bars">${bars('Superficie total', 'tot', u => u.tot + ' m²')}${P.mostrarPrecios ? bars('Precio', 'precio', u => money(u.precio)) + bars('Precio por m² total', 'ppm', u => money(u.ppm)) : ''}</div>`;
 }
 function toggleCmp(id) {
@@ -195,17 +205,19 @@ function toggleCmp(id) {
 // ---------- ficha de unidad + simulador ----------
 const dlg = $('dlg');
 function simHTML(u) {
-  const p = P.pagos; if (!p || !p.mostrar || !P.mostrarPrecios || u.estado === 'vendida') return '';
-  return `<div class="sim" id="sim"><b>Simulá tu plan</b>
-  <label for="sAnt">Anticipo: <span id="sAntV">${p.anticipoMinimo}%</span><input type="range" id="sAnt" min="${p.anticipoMinimo}" max="100" step="5" value="${p.anticipoMinimo}"></label>
-  <label for="sCuo">Cuotas<select id="sCuo">${Array.from({ length: p.cuotasMaximas }, (_, i) => i + 1).filter(n => n === 1 || n % 6 === 0 || n === p.cuotasMaximas).map(n => `<option ${n === p.cuotasMaximas ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-  <div class="out"><div><b id="oAnt"></b><span>Anticipo</span></div><div><b id="oSal"></b><span>Saldo</span></div><div><b id="oCuo"></b><span>Cuota</span></div></div>
+  const p = P.pagos; if (!p || !p.mostrar || !P.mostrarPrecios || off(u) || !u.precio) return '';
+  const opts = [1, 6, 12, 18, 24, 36, 48, 60].filter(n => n <= p.cuotasMaximas);
+  return `<div class="sim" id="sim"><b>Simulá tu plan de pago</b>
+  <label for="sAnt">Anticipo: <span id="sAntV">${p.anticipoMinimo}%</span><input type="range" id="sAnt" min="${p.anticipoMinimo}" max="90" step="5" value="${p.anticipoMinimo}"></label>
+  <label for="sCuo">Cuotas<select id="sCuo">${opts.map(n => `<option ${n === p.cuotasMaximas ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+  <div class="out"><div><b id="oAnt"></b><span>Anticipo</span></div><div><b id="oSal"></b><span>Saldo</span></div><div><b id="oCuo"></b><span>Cuota mensual</span></div></div>
+  ${u.precioContado ? `<p style="margin:0">Pagando al contado: <b>${money(u.precioContado)}</b>${p.descuentoContado ? ` (${p.descuentoContado}% off)` : ''}.</p>` : ''}
   <p class="note" style="margin:0">${esc(p.nota)}</p></div>`;
 }
 function calcSim(u) {
   if (!$('sim')) return;
   const a = +$('sAnt').value, n = +$('sCuo').value, ant = u.precio * a / 100, sal = u.precio - ant;
-  $('sAntV').textContent = a + '%'; $('oAnt').textContent = money(ant); $('oSal').textContent = money(sal); $('oCuo').textContent = sal ? money(sal / n) : '–';
+  $('sAntV').textContent = a + '%'; $('oAnt').textContent = money(ant); $('oSal').textContent = money(sal); $('oCuo').textContent = money(sal / n);
 }
 function openUnit(id) {
   const u = byId(id); if (!u) return;
@@ -213,7 +225,8 @@ function openUnit(id) {
   dlg.innerHTML = `<div class="dl"><div class="pl">${unitPlan(u.t, true)}</div><div class="tx">
   <div class="hd"><div><span class="id" id="dId">${esc(u.id)}</span><div style="margin-top:8px"><span class="pill ${PC[u.estado]}">${ST[u.estado]}</span></div></div><button class="x" data-close aria-label="Cerrar">×</button></div>
   <h3>${esc(u.t.nombre)} · Piso ${u.piso}</h3>
-  <table class="spec"><tr><td>Orientación</td><td>${esc(u.t.orientacion)}</td></tr><tr><td>Superficie cubierta</td><td>${u.t.cubierta} m²</td></tr><tr><td>Balcón o terraza</td><td>${u.t.semicubierta} m²</td></tr><tr><td>Superficie total</td><td>${u.tot} m²</td></tr><tr><td>Precio</td><td>${u.estado === 'vendida' ? 'Vendida' : price(u)}</td></tr></table>
+  <table class="spec"><tr><td>Orientación</td><td>${esc(u.t.orientacion)}</td></tr>${u.cub != null ? `<tr><td>Superficie cubierta</td><td>${u.cub} m²</td></tr><tr><td>${esc(u.t.exteriorTipo)}</td><td>${u.ext} m²</td></tr>` : ''}<tr><td>Superficie total</td><td>${u.tot} m²</td></tr><tr><td>Precio de lista</td><td>${off(u) ? 'No disponible' : price(u)}</td></tr>${!off(u) && u.precioContado && P.mostrarPrecios ? `<tr><td>Contado${P.pagos?.descuentoContado ? ' (' + P.pagos.descuentoContado + '% off)' : ''}</td><td>${money(u.precioContado)}</td></tr>` : ''}</table>
+  ${u.t.caracteristicas ? `<p style="margin:0">${u.t.caracteristicas.map(esc).join(' · ')}</p>` : ''}${u.t.nota ? `<p class="note" style="margin:0">${esc(u.t.nota)}</p>` : ''}
   ${simHTML(u)}
   <div class="btns"><a class="btn pri" id="dWa" target="_blank" rel="noopener" href="${waLink(`Hola, quiero consultar por la unidad ${u.id} de ${P.nombre}.`)}">Consultar por WhatsApp</a><button class="btn" data-cmp="${esc(u.id)}">${on ? 'Quitar de comparar' : 'Comparar'}</button>${u.tour360 ? `<button class="btn" id="d360b">Recorrido 360°</button>` : ''}</div>
   <div class="nav2"><button data-open="${esc(prev.id)}">← ${esc(prev.id)}</button><button data-open="${esc(next.id)}">${esc(next.id)} →</button></div>
@@ -241,6 +254,8 @@ document.addEventListener('keydown', e => {
 });
 $('bld').addEventListener('mouseover', e => { const g = e.target.closest('.u'); if (g) { const f = byId(g.dataset.id).piso; if (f !== floor) setFloor(f); } });
 $('fAmb').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; amb = +b.dataset.v; [...e.currentTarget.children].forEach(x => x.classList.toggle('on', x === b)); drawGrid(); });
+$('fPlano').addEventListener('click', e => openImg(e.currentTarget.dataset.src, `Plano · piso ${floor}`));
+if (P.plantas?.['0']) { $('pbPlano').hidden = false; $('pbPlano').addEventListener('click', () => openImg(P.plantas['0'], 'Plano · planta baja')); }
 ['fOr', 'fSort', 'fDisp'].forEach(id => $(id).addEventListener('change', drawGrid));
 
 // ---------- mapa ----------
@@ -263,7 +278,7 @@ if (C.mapsKey) {
 }
 
 // ---------- formulario ----------
-$('cUnit').insertAdjacentHTML('beforeend', U.filter(u => u.estado !== 'vendida').map(u => `<option value="${esc(u.id)}">${esc(u.id)} · ${esc(u.t.nombre)}</option>`).join(''));
+$('cUnit').insertAdjacentHTML('beforeend', U.filter(u => !off(u)).map(u => `<option value="${esc(u.id)}">${esc(u.id)} · ${esc(u.t.nombre)}</option>`).join(''));
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target)); f.proyecto = P.nombre; f.origen = location.href;
