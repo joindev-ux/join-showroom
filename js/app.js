@@ -30,7 +30,7 @@ try {
   return;
 }
 const T = D.tipologias;
-const U = D.unidades.map(u => { const t = { ...T[u.tipologia], plano: u.plano || T[u.tipologia].plano }; return { ...u, t, cub: u.cubierta ?? t.cubierta, ext: u.exterior ?? t.exterior, tot: u.total ?? (t.cubierta + t.exterior), ppm: u.precio ? Math.round(u.precio / (u.total ?? (t.cubierta + t.exterior))) : null }; });
+const U = D.unidades.map(u => { const t = { ...T[u.tipologia], plano: u.plano || T[u.tipologia].plano }; return { ...u, t, cub: 'cubierta' in u ? u.cubierta : t.cubierta, ext: 'exterior' in u ? u.exterior : t.exterior, tot: u.total ?? (t.cubierta + t.exterior), ppm: u.precio ? Math.round(u.precio / (u.total ?? (t.cubierta + t.exterior))) : null }; });
 const ST = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida', 'no-disponible': 'No disponible' };
 const off = u => u.estado === 'vendida' || u.estado === 'no-disponible';
 const SC = { disponible: 'var(--ult)', reservada: 'var(--hor)', vendida: '#2c2c2a', 'no-disponible': '#2c2c2a' };
