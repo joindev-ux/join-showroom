@@ -73,9 +73,18 @@
   "estado": "Construido",
   "unidades": 19,
   "niveles": 6,
-  "imagen": "assets/img/proyectos/paroissien.jpg",
+  "imagen": "assets/img/paroissien/fachada.jpg",
   "fotos": [
-   "assets/img/proyectos/paroissien.jpg"
+   "assets/img/paroissien/fachada.jpg",
+   "assets/img/paroissien/fachada-frente.jpg",
+   "assets/img/paroissien/balcones.jpg",
+   "assets/img/paroissien/vista.jpg",
+   "assets/img/paroissien/balcon-escalera.jpg",
+   "assets/img/paroissien/balcon.jpg",
+   "assets/img/paroissien/living.jpg",
+   "assets/img/paroissien/cocina.jpg",
+   "assets/img/paroissien/ambiente.jpg",
+   "assets/img/paroissien/escalera.jpg"
   ],
   "tipoImagen": "Foto",
   "cp": "C1430CCE"
