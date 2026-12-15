@@ -70,7 +70,7 @@ $('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug && 
 const dP = $('dP');
 function openProj(p) {
   const addr = `${p.direccion}, ${p.cp ? p.cp + ' ' : ''}${p.barrio === 'CABA' ? 'Cdad. Autónoma de Buenos Aires' : p.barrio + ', Buenos Aires'}, Argentina`;
-  const fotos = (p.fotos || []).map(f => `<figure class="ph"><img src="${esc(f)}" alt="${esc(p.nombre)}"><figcaption class="tag">${esc(p.tipoImagen === 'Foto' ? 'Foto' : 'Imagen ilustrativa')}</figcaption></figure>`).join('');
+  const fotos = (p.fotos || []).map(f => /\.(mp4|webm)$/i.test(f) ? `<figure class="ph vid"><video src="${esc(f)}" poster="${esc(f.replace(/\.\w+$/, '.jpg'))}" autoplay muted loop playsinline controls preload="metadata"></video><figcaption class="tag">Video</figcaption></figure>` : `<figure class="ph"><img src="${esc(f)}" alt="${esc(p.nombre)}"><figcaption class="tag">${esc(p.tipoImagen === 'Foto' ? 'Foto' : 'Imagen ilustrativa')}</figcaption></figure>`).join('');
   dP.innerHTML = `<div class="dpw"><div class="hd"><div><p class="pm" style="margin:0 0 4px">PATIO · BY JOIN</p><h2>${esc(p.nombre)}</h2><p class="mut" style="margin:6px 0 0">${esc(p.direccion)} · ${esc(p.barrio)}</p></div><button class="x" data-close aria-label="Cerrar">×</button></div>
   <ul class="facts"><li><b>${esc(p.entrega)}</b><span>${fin(p) ? 'Obra terminada' : 'Entrega estimada'}</span></li>${p.unidades ? `<li><b>${p.unidades}</b><span>Unidades</span></li>` : ''}${p.niveles ? `<li><b>${p.niveles}</b><span>Niveles</span></li>` : ''}</ul>
   <div class="gal" tabindex="0" aria-label="Fotos">${fotos}${(p.fotos || []).length < 2 ? `<div class="ph more">Más fotos próximamente</div>` : ''}</div>

@@ -99,9 +99,17 @@
   "estado": "Construido",
   "unidades": 8,
   "niveles": 6,
-  "imagen": "assets/img/proyectos/correa.jpg",
+  "imagen": "assets/img/correa/fachada.jpg",
   "fotos": [
-   "assets/img/proyectos/correa.jpg"
+   "assets/video/correa.mp4",
+   "assets/img/correa/fachada.jpg",
+   "assets/img/correa/balcon-parrilla.jpg",
+   "assets/img/correa/living-cocina.jpg",
+   "assets/img/correa/ambiente.jpg",
+   "assets/img/correa/balcones.jpg",
+   "assets/img/correa/planta-baja.jpg",
+   "assets/img/correa/cocina.jpg",
+   "assets/img/correa/patio.jpg"
   ],
   "tipoImagen": "Foto",
   "cp": "C1429DSB"
