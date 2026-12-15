@@ -30,7 +30,7 @@ try {
   return;
 }
 const T = D.tipologias;
-const U = D.unidades.map(u => { const t = T[u.tipologia]; return { ...u, t, cub: u.cubierta ?? t.cubierta, ext: u.exterior ?? t.exterior, tot: u.total ?? (t.cubierta + t.exterior), ppm: u.precio ? Math.round(u.precio / (u.total ?? (t.cubierta + t.exterior))) : null }; });
+const U = D.unidades.map(u => { const t = { ...T[u.tipologia], plano: u.plano || T[u.tipologia].plano }; return { ...u, t, cub: u.cubierta ?? t.cubierta, ext: u.exterior ?? t.exterior, tot: u.total ?? (t.cubierta + t.exterior), ppm: u.precio ? Math.round(u.precio / (u.total ?? (t.cubierta + t.exterior))) : null }; });
 const ST = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida', 'no-disponible': 'No disponible' };
 const off = u => u.estado === 'vendida' || u.estado === 'no-disponible';
 const SC = { disponible: 'var(--ult)', reservada: 'var(--hor)', vendida: '#2c2c2a', 'no-disponible': '#2c2c2a' };
@@ -228,7 +228,7 @@ function openUnit(id) {
   <table class="spec"><tr><td>Orientación</td><td>${esc(u.t.orientacion)}</td></tr>${u.cub != null ? `<tr><td>Superficie cubierta</td><td>${u.cub} m²</td></tr><tr><td>${esc(u.t.exteriorTipo)}</td><td>${u.ext} m²</td></tr>` : ''}<tr><td>Superficie total</td><td>${u.tot} m²</td></tr><tr><td>Precio de lista</td><td>${off(u) ? 'No disponible' : price(u)}</td></tr>${!off(u) && u.precioContado && P.mostrarPrecios ? `<tr><td>Contado${P.pagos?.descuentoContado ? ' (' + P.pagos.descuentoContado + '% off)' : ''}</td><td>${money(u.precioContado)}</td></tr>` : ''}</table>
   ${u.t.caracteristicas ? `<p style="margin:0">${u.t.caracteristicas.map(esc).join(' · ')}</p>` : ''}${u.t.nota ? `<p class="note" style="margin:0">${esc(u.t.nota)}</p>` : ''}
   ${simHTML(u)}
-  <div class="btns"><a class="btn pri" id="dWa" target="_blank" rel="noopener" href="${waLink(`Hola, quiero consultar por la unidad ${u.id} de ${P.nombre}.`)}">Consultar por WhatsApp</a><button class="btn" data-cmp="${esc(u.id)}">${on ? 'Quitar de comparar' : 'Comparar'}</button>${u.tour360 ? `<button class="btn" id="d360b">Recorrido 360°</button>` : ''}</div>
+  <div class="btns"><a class="btn pri" id="dWa" target="_blank" rel="noopener" href="${waLink(`Hola, quiero consultar por la unidad ${u.id} de ${P.nombre}.`)}">Consultar por WhatsApp</a><button class="btn" data-cmp="${esc(u.id)}">${on ? 'Quitar de comparar' : 'Comparar'}</button>${u.ficha ? `<a class="btn" href="${esc(u.ficha)}" download="Gascon847-ficha-${esc(u.id)}.jpg">Descargar ficha</a>` : ''}${u.tour360 ? `<button class="btn" id="d360b">Recorrido 360°</button>` : ''}</div>
   <div class="nav2"><button data-open="${esc(prev.id)}">← ${esc(prev.id)}</button><button data-open="${esc(next.id)}">${esc(next.id)} →</button></div>
   </div></div>`;
   if (!dlg.open) dlg.showModal();

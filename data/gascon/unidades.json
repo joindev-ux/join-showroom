@@ -173,7 +173,7 @@
    ],
    "ancho": 6.4,
    "largo": 8,
-   "nota": "Plano individual pendiente: ver plano del piso."
+   "nota": ""
   },
   "D": {
    "nombre": "2 ambientes",
@@ -231,15 +231,18 @@
    "largo": 8
   },
   "A7": {
-   "nombre": "3 ambientes",
+   "nombre": "3 ambientes con terraza",
    "ambientes": 3,
    "orientacion": "Frente",
    "cubierta": null,
    "exterior": null,
    "exteriorTipo": "Terraza",
    "caracteristicas": [
-    "Último piso",
-    "2 dormitorios"
+    "2 dormitorios",
+    "2 baños completos",
+    "Cocina",
+    "Estar",
+    "Terraza"
    ],
    "plano": "",
    "ambientesPlano": [
@@ -295,7 +298,7 @@
    ],
    "ancho": 8,
    "largo": 9,
-   "nota": "Plano individual pendiente: ver plano del piso 7."
+   "nota": ""
   },
   "B7": {
    "nombre": "3 ambientes con terraza",
@@ -305,9 +308,11 @@
    "exterior": null,
    "exteriorTipo": "Terraza",
    "caracteristicas": [
-    "Último piso",
     "2 dormitorios",
-    "Terraza con parrilla"
+    "2 baños completos",
+    "Cocina",
+    "Estar",
+    "Terraza"
    ],
    "plano": "",
    "ambientesPlano": [
@@ -363,7 +368,7 @@
    ],
    "ancho": 8,
    "largo": 9,
-   "nota": "Plano individual pendiente: ver plano del piso 7."
+   "nota": ""
   }
  },
  "unidades": [
@@ -378,7 +383,9 @@
    "estado": "disponible",
    "precio": 172575,
    "precioContado": 138060,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-a-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-a.jpg"
   },
   {
    "id": "1B",
@@ -391,7 +398,9 @@
    "estado": "disponible",
    "precio": 98475,
    "precioContado": 78780,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-b-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-b.jpg"
   },
   {
    "id": "1C",
@@ -404,7 +413,9 @@
    "estado": "disponible",
    "precio": 126506,
    "precioContado": 101205,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-c-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-c.jpg"
   },
   {
    "id": "1D",
@@ -417,7 +428,9 @@
    "estado": "disponible",
    "precio": 140888,
    "precioContado": 112710,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-d-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-d.jpg"
   },
   {
    "id": "2A",
@@ -430,7 +443,9 @@
    "estado": "disponible",
    "precio": 175164,
    "precioContado": 140131,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-a-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-a.jpg"
   },
   {
    "id": "2B",
@@ -443,7 +458,9 @@
    "estado": "disponible",
    "precio": 99952,
    "precioContado": 79962,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-b-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-b.jpg"
   },
   {
    "id": "2C",
@@ -456,7 +473,9 @@
    "estado": "no-disponible",
    "precio": null,
    "precioContado": null,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-c-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-c.jpg"
   },
   {
    "id": "2D",
@@ -469,7 +488,9 @@
    "estado": "disponible",
    "precio": 143001,
    "precioContado": 114401,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-d-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-d.jpg"
   },
   {
    "id": "3A",
@@ -482,7 +503,9 @@
    "estado": "no-disponible",
    "precio": null,
    "precioContado": null,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-a-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-a.jpg"
   },
   {
    "id": "3B",
@@ -495,7 +518,9 @@
    "estado": "no-disponible",
    "precio": null,
    "precioContado": null,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-b-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-b.jpg"
   },
   {
    "id": "3C",
@@ -508,7 +533,9 @@
    "estado": "no-disponible",
    "precio": null,
    "precioContado": null,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-c-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-c.jpg"
   },
   {
    "id": "3D",
@@ -521,7 +548,9 @@
    "estado": "no-disponible",
    "precio": null,
    "precioContado": null,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-d-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-d.jpg"
   },
   {
    "id": "4A",
@@ -534,7 +563,9 @@
    "estado": "disponible",
    "precio": 182930,
    "precioContado": 146344,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-a-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-a.jpg"
   },
   {
    "id": "4B",
@@ -547,7 +578,9 @@
    "estado": "disponible",
    "precio": 104384,
    "precioContado": 83507,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-b-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-b.jpg"
   },
   {
    "id": "4C",
@@ -560,7 +593,9 @@
    "estado": "no-disponible",
    "precio": null,
    "precioContado": null,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-c-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-c.jpg"
   },
   {
    "id": "4D",
@@ -573,7 +608,9 @@
    "estado": "disponible",
    "precio": 149341,
    "precioContado": 119473,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-d-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-d.jpg"
   },
   {
    "id": "5A",
@@ -586,7 +623,9 @@
    "estado": "disponible",
    "precio": 186381,
    "precioContado": 149105,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-a-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-a.jpg"
   },
   {
    "id": "5B",
@@ -599,7 +638,9 @@
    "estado": "no-disponible",
    "precio": null,
    "precioContado": null,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-b-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-b.jpg"
   },
   {
    "id": "5C",
@@ -612,7 +653,9 @@
    "estado": "disponible",
    "precio": 136627,
    "precioContado": 109301,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-c-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-c.jpg"
   },
   {
    "id": "5D",
@@ -625,7 +668,9 @@
    "estado": "disponible",
    "precio": 152159,
    "precioContado": 121727,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha-d-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha-d.jpg"
   },
   {
    "id": "6A",
@@ -638,7 +683,9 @@
    "estado": "disponible",
    "precio": 191173,
    "precioContado": 152939,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha6-a-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha6-a.jpg"
   },
   {
    "id": "6B",
@@ -651,7 +698,9 @@
    "estado": "no-disponible",
    "precio": null,
    "precioContado": null,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha6-b-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha6-b.jpg"
   },
   {
    "id": "6C",
@@ -664,7 +713,9 @@
    "estado": "disponible",
    "precio": 140229,
    "precioContado": 112184,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha6-c-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha6-c.jpg"
   },
   {
    "id": "6D",
@@ -677,7 +728,9 @@
    "estado": "disponible",
    "precio": 154976,
    "precioContado": 123981,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha6-d-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha6-d.jpg"
   },
   {
    "id": "7A",
@@ -690,7 +743,9 @@
    "estado": "disponible",
    "precio": 243726,
    "precioContado": 194981,
-   "tour360": ""
+   "tour360": "",
+   "plano": "assets/planos/gascon/ficha7-a-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha7-a.jpg"
   },
   {
    "id": "7B",
@@ -704,7 +759,9 @@
    "precio": 288234,
    "precioContado": 230588,
    "tour360": "",
-   "lado": "contrafrente"
+   "lado": "contrafrente",
+   "plano": "assets/planos/gascon/ficha7-b-plano.jpg",
+   "ficha": "assets/planos/gascon/ficha7-b.jpg"
   }
  ],
  "cocheras": {
