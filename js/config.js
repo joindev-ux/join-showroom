@@ -14,7 +14,7 @@ window.JOIN_CONFIG = {
   inicio: {
     imagen: "assets/img/inicio.jpg",
     titular: "El futuro es urbano.",
-    datos: [["Elegí dónde", "CABA"], ["Elegí cuándo", "Entrega estimada"], ["+ de 100", "Unidades disponibles"]]
+    datos: [["Elegí dónde", "CABA"], ["Elegí cuándo", "Entrega"], ["+ de 100", "Unidades disponibles"]]
   },
   proyectoInicial: "gascon"
 };

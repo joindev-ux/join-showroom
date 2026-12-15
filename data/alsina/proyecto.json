@@ -112,7 +112,11 @@
   "azotea": "Pileta · solárium · SUM"
  },
  "pagos": {
-  "mostrar": false
+  "mostrar": true,
+  "descuentoContado": 20,
+  "anticipoMinimo": 40,
+  "cuotasMaximas": 36,
+  "nota": "Valores de la lista vigente. Confirmar condiciones con el equipo comercial."
  },
- "mostrarPrecios": false
+ "mostrarPrecios": true
 }

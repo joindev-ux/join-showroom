@@ -92,7 +92,7 @@ if (HOME) {
   const H = C.inicio || {};
   img.src = H.imagen || 'assets/img/inicio.jpg'; img.alt = 'PATIO by JOIN';
   $('pNom').hidden = true; $('pTit').textContent = H.titular || 'El futuro es urbano.';
-  const F = H.datos || [['Elegí dónde', 'CABA'], ['Elegí cuándo', 'Entrega estimada'], ['+ de 100', 'Unidades disponibles']];
+  const F = H.datos || [['Elegí dónde', 'CABA'], ['Elegí cuándo', 'Entrega'], ['+ de 100', 'Unidades disponibles']];
   [['pDir', 'pBarrio'], ['pEnt', null], ['nDisp', 'nDispL']].forEach(([a, b], i) => { $(a).textContent = F[i][0]; (b ? $(b) : $(a).nextElementSibling).textContent = F[i][1]; });
   document.querySelector('#inicio .btns').innerHTML = '<a class="btn pri" href="#proyectos">Ver proyectos</a>';
 }
@@ -236,6 +236,7 @@ function toggleCmp(id) {
 const dlg = $('dlg');
 function simHTML(u) {
   const p = P.pagos; if (!p || !p.mostrar || !P.mostrarPrecios || off(u) || !u.precio) return '';
+  if (u.financiacion) return `<div class="sim" id="sim"><b>Formas de pago</b><table class="spec" style="margin-top:8px"><tr><td>Contado${p.descuentoContado ? ' (' + p.descuentoContado + '% off)' : ''}</td><td>${money(u.precioContado)}</td></tr>${u.financiacion.map(o => `<tr><td>Anticipo ${money(o.anticipo)} + ${o.cuotas} cuotas</td><td>${money(o.cuota)} / mes</td></tr>`).join('')}</table><p class="note" style="margin:8px 0 0">${esc(p.nota || '')}</p></div>`;
   if (u.soloContado) return `<div class="sim" id="sim"><b>Forma de pago</b><p style="margin:8px 0 0">Esta unidad se vende solo al contado: <b>${money(u.precioContado || u.precio)}</b>${u.precioContado && p.descuentoContado ? ' (' + p.descuentoContado + '% off sobre lista)' : ''}.</p></div>`;
   const opts = [1, 6, 12, 18, 24, 36, 48, 60].filter(n => n <= p.cuotasMaximas);
   return `<div class="sim" id="sim"><b>Simulá tu plan de pago</b>
