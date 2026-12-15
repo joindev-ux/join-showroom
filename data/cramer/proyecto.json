@@ -1,12 +1,12 @@
 {
- "_nota": "Datos del brochure de Crámer 3600 (dic 2026). Entrega según el usuario. Precios, disponibilidad, avance y coordenadas pendientes.",
+ "_nota": "Datos del brochure de Crámer (dic 2026). Dirección Crámer 3691 y estado de obra según el usuario. Coordenadas pendientes.",
  "slug": "cramer",
  "marca": "CRÁMER",
- "submarca": "3600 · BY JOIN",
- "nombre": "Crámer 3600",
+ "submarca": "3691 · BY JOIN",
+ "nombre": "Crámer 3691",
  "titular": "Saavedra, a pasos de Cabildo.",
  "subtitulo": "El proyecto.",
- "direccion": "Av. Crámer 3600",
+ "direccion": "Av. Crámer 3691",
  "barrio": "Saavedra",
  "ciudad": "Buenos Aires",
  "entrega": "Febrero 2028",
@@ -79,7 +79,7 @@
   },
   {
    "etapa": "Obra",
-   "fecha": "En curso",
+   "fecha": "En construcción",
    "estado": "actual"
   },
   {

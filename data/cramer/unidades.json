@@ -1,5 +1,5 @@
 {
- "_nota": "Tipologías y superficies: fichas de Crámer 3600 (prevalecen sobre la lista). Precios y disponibilidad: lista 02 del 20/9/2026 (R = no disponible).",
+ "_nota": "Tipologías y superficies: fichas de Crámer 3691 (prevalecen sobre la lista). Precios y disponibilidad: lista 02 del 20/9/2026 (R = no disponible).",
  "moneda": "USD",
  "tipologias": {
   "LA": {
@@ -316,12 +316,12 @@
    "largo": 6.8
   },
   "B4": {
-   "nombre": "2 ambientes con terraza",
-   "ambientes": 2,
+   "nombre": "3 ambientes con terraza",
+   "ambientes": 3,
    "orientacion": "Frente",
    "exteriorTipo": "Balcón y terraza",
    "caracteristicas": [
-    "Dormitorio",
+    "2 dormitorios",
     "Baño completo",
     "Toilette",
     "Cocina",
@@ -372,12 +372,12 @@
    "largo": 8
   },
   "C4": {
-   "nombre": "2 ambientes con terraza",
-   "ambientes": 2,
+   "nombre": "3 ambientes con terraza",
+   "ambientes": 3,
    "orientacion": "Contrafrente",
    "exteriorTipo": "Terraza",
    "caracteristicas": [
-    "Dormitorio",
+    "2 dormitorios",
     "Baño completo",
     "Toilette",
     "Cocina",
