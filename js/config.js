@@ -11,5 +11,6 @@ window.JOIN_CONFIG = {
   gaId: "",          // ej. G-XXXXXXX
   metaPixelId: "",   // ej. 1234567890
   // Proyecto que se abre por defecto.
+  inicio: { imagen: "assets/img/inicio.jpg", titular: "El futuro es urbano." },
   proyectoInicial: "gascon"
 };

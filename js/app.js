@@ -20,11 +20,12 @@ if (C.metaPixelId) {
 }
 
 // ---------- datos ----------
-let PROJ, P, D;
+let PROJ, P, D, HOME = false;
 try {
   PROJ = await getJSON('data/proyectos.json');
   const qp = new URLSearchParams(location.search).get('p');
-  const slug = PROJ.some(p => p.slug === qp && p.showroom) ? qp : (C.proyectoInicial || PROJ.find(p => p.showroom).slug);
+  HOME = !PROJ.some(p => p.slug === qp && p.showroom);
+  const slug = HOME ? (C.proyectoInicial || PROJ.find(p => p.showroom).slug) : qp;
   [P, D] = await Promise.all([getJSON(`data/${slug}/proyecto.json`), getJSON(`data/${slug}/unidades.json`)]);
 } catch (e) {
   document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="band">No se pudieron cargar los datos (${esc(e.message)}). Si abriste el archivo directo, usá un servidor local: ver README.</p>`);
@@ -65,7 +66,7 @@ $('cEm').textContent = C.email; $('cEm').href = 'mailto:' + C.email;
 $('cWa').addEventListener('click', () => track('contact', { canal: 'whatsapp' }));
 
 const fin = p => /finaliz|entregad/i.test(p.entrega);
-$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug ? ' on' : ''}" data-slug="${esc(p.slug)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy">` : ''}<small class="pm">PATIO</small><b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug ? 'Estás en este showroom' : p.showroom ? 'Ver showroom' : fin(p) ? 'Ver fotos y ubicación' : 'Ver proyecto · showroom próximamente'}<br>${esc(p.entrega)}</span></button>`).join('');
+$('projs').innerHTML = PROJ.map(p => `<button class="proj${p.slug === P.slug && !HOME ? ' on' : ''}" data-slug="${esc(p.slug)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy">` : ''}<small class="pm">PATIO</small><b>${esc(p.nombre)}</b><span>${esc(p.barrio)}</span><span class="mut">${esc(p.direccion)}</span>${p.estado ? `<span class="mut">${esc(p.estado)} · ${p.unidades} unidades</span>` : ''}<span class="st">${p.slug === P.slug && !HOME ? 'Estás en este showroom' : p.showroom ? 'Ver showroom' : fin(p) ? 'Ver fotos y ubicación' : 'Ver proyecto · showroom próximamente'}<br>${esc(p.entrega)}</span></button>`).join('');
 const dP = $('dP');
 function openProj(p) {
   const addr = `${p.direccion}, ${p.cp ? p.cp + ' ' : ''}${p.barrio === 'CABA' ? 'Cdad. Autónoma de Buenos Aires' : p.barrio + ', Buenos Aires'}, Argentina`;
@@ -78,7 +79,7 @@ function openProj(p) {
   dP.showModal(); track('view_project', { proyecto: p.slug });
 }
 dP.addEventListener('click', e => { if (e.target === dP || e.target.closest('[data-close]')) dP.close(); });
-$('projs').addEventListener('click', e => { const b = e.target.closest('.proj'); if (!b) return; if (b.dataset.slug === P.slug) location.hash = 'elegir'; else if (PROJ.find(p => p.slug === b.dataset.slug)?.showroom) location.href = '?p=' + encodeURIComponent(b.dataset.slug); else openProj(PROJ.find(p => p.slug === b.dataset.slug)); });
+$('projs').addEventListener('click', e => { const b = e.target.closest('.proj'); if (!b) return; if (b.dataset.slug === P.slug && !HOME) location.hash = 'elegir'; else if (PROJ.find(p => p.slug === b.dataset.slug)?.showroom) location.href = '?p=' + encodeURIComponent(b.dataset.slug); else openProj(PROJ.find(p => p.slug === b.dataset.slug)); });
 
 // ---------- visor con transiciones en video ----------
 // Imagen fija del edificio en la portada y galería de todo el ancho debajo de los proyectos.
@@ -86,6 +87,14 @@ const V = P.vistas, img = $('vImg');
 $('vTag').hidden = true;
 const fach = V.find(v => /fachada/i.test(v.id + ' ' + v.titulo)) || V[0];
 img.src = P.imagenPortada || fach.imagen; img.alt = P.nombre + ' · ' + fach.titulo;
+if (HOME) {
+  // Pantalla de inicio: sin proyecto elegido.
+  const H = C.inicio || {};
+  img.src = H.imagen || 'assets/img/inicio.jpg'; img.alt = 'PATIO by JOIN';
+  $('pNom').hidden = true; $('pTit').textContent = H.titular || 'El futuro es urbano.';
+  document.querySelector('#inicio .facts').hidden = true;
+  document.querySelector('#inicio .btns').innerHTML = '<a class="btn pri" href="#proyectos">Ver proyectos</a>';
+}
 const gT = $('gTrack');
 gT.innerHTML = V.map((v, i) => `<figure data-i="${i}"><img src="${esc(v.imagen)}" alt="${esc(v.titulo)}" loading="${i < 2 ? 'eager' : 'lazy'}"><figcaption>${esc(v.titulo)}</figcaption></figure>`).join('');
 const gStep = d => { const f = gT.querySelector('figure'); gT.scrollBy({ left: d * (f ? f.offsetWidth + 12 : 600), behavior: reduce ? 'auto' : 'smooth' }); };
