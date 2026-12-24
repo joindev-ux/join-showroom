@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JOIN | Showroom</title>
+<meta name="description" content="Recorré el edificio, elegí piso y unidad.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/visor.css">
+</head>
+<body>
+<div id="stage" aria-live="polite">
+  <img id="still" alt="">
+  <img id="still2" alt="" aria-hidden="true">
+  <video id="clip" muted playsinline preload="auto" aria-hidden="true"></video>
+  <div id="plano" hidden><svg id="planoSvg" role="img" aria-label="Planta del piso"></svg></div>
+</div>
+
+<header class="bar">
+  <a class="logo" href="./" aria-label="Volver a JOIN"><svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0H100V28A22 22 0 0 1 78 50H50Z"/><path d="M0 50H50V78A22 22 0 0 1 28 100H0Z"/></svg></a>
+  <button class="ic" id="bBack" hidden aria-label="Volver a las vistas">←</button>
+  <div class="ttl"><b id="tMarca">PATIO</b><span id="tNom"></span></div>
+  <div class="tools">
+    <button class="ic" id="bGal" aria-label="Galería" title="Galería"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button class="ic" id="bFull" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </div>
+</header>
+
+<button class="nav prev" id="bPrev" aria-label="Vista anterior">‹</button>
+<button class="nav next" id="bNext" aria-label="Vista siguiente">›</button>
+<div class="vname" id="vName"></div>
+<button class="pill" id="bPisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Ver pisos</button>
+
+<nav class="floors" id="floors" hidden aria-label="Pisos"><b>Pisos</b><div id="fList"></div></nav>
+<div class="legend" id="legend" hidden></div>
+
+<aside class="panel" id="panel" hidden aria-label="Unidad">
+  <div class="phd"><b id="uTit"></b><span class="st" id="uSt"></span><button class="ic x" id="uX" aria-label="Cerrar">×</button></div>
+  <div class="pbd" id="uBody"></div>
+</aside>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Detalle">
+  <div class="vhd"><div class="tabs" id="vTabs"></div><button class="ic x" id="vX" aria-label="Cerrar">×</button></div>
+  <div class="vbd" id="vBody"></div>
+</div>
+
+<div class="intro" id="intro">
+  <img id="iImg" alt="">
+  <div class="ilock"><b>PATIO</b><span id="iNom"></span><small>BY JOIN</small></div>
+  <button class="enter" id="bEnter">Entrar</button>
+  <p class="draft" id="draft" hidden></p>
+</div>
+<div class="introv" id="introv" hidden><video id="iVid" muted playsinline></video><button class="pill skip" id="bSkip">Omitir intro</button></div>
+
+<a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm7.6 18.4c-.3.9-1.8 1.7-2.5 1.8-.6.1-1.4.1-2.3-.1-.5-.2-1.2-.4-2.1-.8-3.7-1.6-6.1-5.3-6.3-5.6-.2-.2-1.5-2-1.5-3.8s1-2.7 1.3-3.1c.3-.4.7-.5 1-.5h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.6.6c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.8 3.2 2 .4.2.6.2.8-.1l1.1-1.4c.3-.4.5-.3.9-.2l2.6 1.2c.4.2.6.3.7.4.1.2.1 1-.2 1.9z" fill="currentColor"/></svg></a>
+
+<script src="js/config.js"></script>
+<script src="js/visor.js"></script>
+</body>
+</html>

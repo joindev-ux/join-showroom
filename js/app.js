@@ -87,6 +87,7 @@ const V = P.vistas, img = $('vImg');
 $('vTag').hidden = true;
 const fach = V.find(v => /fachada/i.test(v.id + ' ' + v.titulo)) || V[0];
 img.src = P.imagenPortada || fach.imagen; img.style.objectPosition = P.portadaFoco || ''; img.alt = P.nombre + ' · ' + fach.titulo;
+if (P.experiencia && !HOME) document.querySelector('#inicio .btns').insertAdjacentHTML('afterbegin', `<a class="btn pri" href="visor.html?p=${encodeURIComponent(P.slug)}">Entrar al showroom 3D</a>`);
 if (HOME) {
   // Pantalla de inicio: sin proyecto elegido.
   const H = C.inicio || {};

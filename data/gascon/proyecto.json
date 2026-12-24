@@ -236,5 +236,52 @@
   }
  },
  "imagenPortada": "assets/img/gascon/portada.jpg",
- "proyecto": "Gascón"
+ "proyecto": "Gascón",
+ "experiencia": {
+  "_nota": "Visor inmersivo (visor.html). Completar con el material del estudio: videos MP4 2160x2160 y fondos/plantas cenitales 3000x3000. Campos vacíos = fundido sobre imágenes fijas.",
+  "provisorio": true,
+  "notaProvisoria": "Borrador: vistas, plantas e imágenes provisorias hasta tener el material final del estudio.",
+  "intro": {
+   "video": "",
+   "imagen": "assets/img/gascon/portada.jpg"
+  },
+  "vistas": [
+   {
+    "id": "v1",
+    "titulo": "Fachada",
+    "imagen": "assets/img/gascon/fachada.jpg"
+   },
+   {
+    "id": "v2",
+    "titulo": "Jardín y piscina",
+    "imagen": "assets/img/gascon/jardin.jpg"
+   },
+   {
+    "id": "v3",
+    "titulo": "Terraza",
+    "imagen": "assets/img/gascon/terraza.jpg"
+   }
+  ],
+  "transiciones": {
+   "v1>v2": "",
+   "v2>v1": "",
+   "v1>v3": "",
+   "v3>v1": "",
+   "v2>v3": "",
+   "v3>v2": ""
+  },
+  "cenital": {
+   "imagen": "",
+   "vuelos": {
+    "v1": "",
+    "v2": "",
+    "v3": ""
+   }
+  },
+  "pisos": {},
+  "renders": {},
+  "renderUnidad": "assets/img/gascon/living-1.jpg",
+  "tours": {},
+  "galeria": []
+ }
 }
